@@ -43,6 +43,7 @@ export type HomePage = {
     visitingHours?: string
     firstClass?: string
     firstClassCost?: string
+    dataNoticeUrl?: string
   }
   hero: {
     title: string
@@ -131,6 +132,7 @@ export type NewsPost = {
   excerpt: string
   heroImage?: string
   heroImageAlt?: string
+  archiveTarget?: string
   body: string
 }
 

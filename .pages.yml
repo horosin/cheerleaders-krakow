@@ -365,7 +365,8 @@ content:
             type: text
             required: false
           - name: visitingHours
-            label: Godziny kontaktu na sali
+            label: Potwierdzone godziny kontaktu na sali
+            description: Zostaw puste do czasu potwierdzenia przez klub.
             type: string
             required: false
           - name: firstClass
@@ -375,6 +376,11 @@ content:
           - name: firstClassCost
             label: Koszt pierwszego treningu
             description: Podaj potwierdzony koszt lub napisz, że pierwsze zajęcia są bezpłatne.
+            type: string
+            required: false
+          - name: dataNoticeUrl
+            label: Zatwierdzona informacja o przetwarzaniu danych
+            description: Link do informacji zatwierdzonej przez klub dla osób korzystających z formularza. Bez niego link do formularza pozostaje ukryty.
             type: string
             required: false
       - name: newsSection
@@ -585,6 +591,11 @@ content:
       - name: heroImageAlt
         label: Opis zdjęcia
         description: Krótko opisz, co przedstawia zdjęcie główne.
+        type: string
+        required: false
+      - name: archiveTarget
+        label: Link do aktualnych informacji
+        description: Wypełnij, aby oznaczyć wpis jako archiwalny i skierować czytelników do aktualnych informacji.
         type: string
         required: false
       - name: body

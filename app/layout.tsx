@@ -58,10 +58,9 @@ export default function RootLayout({
         )))}
       </head>
       <body className="club-site min-h-screen antialiased">
-        <GoogleAnalytics hostname={new URL(siteUrl).hostname} />
         <SiteHeader site={{ title: site.title, nav: resolvedNav, cta: site.cta }} />
         <div id="tresc" tabIndex={-1}>{children}</div>
-        <SiteFooter site={site} />
+        <SiteFooter site={site} analytics={<GoogleAnalytics hostname={new URL(siteUrl).hostname} />} />
       </body>
     </html>
   )

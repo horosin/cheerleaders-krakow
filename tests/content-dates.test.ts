@@ -53,3 +53,15 @@ test("news dates are calendar strings and sort across YAML representations", asy
   assert.equal(getNewsPostBySlug("b-nowsze")?.date, "2026-02-01")
   assert.deepEqual(getAllNewsPosts().map(({ date }) => date), ["2026-02-01", "2026-01-03", "2025-11-03"])
 })
+
+test("impossible calendar dates are rejected before YAML can roll them forward", async () => {
+  const { getFeaturedEvent, getHomePage, getNewsPostBySlug } = await import("../lib/content/index")
+  for (const date of ["2099-02-29", '"2099-02-29"', "2099-04-31", '"2099-04-31"']) {
+    writeFileSync(join(contentDirectory, "home.md"), `---\neventHighlight:\n  date: ${date}\n---\n`)
+    writeFileSync(join(contentDirectory, "news", "bledna.md"), `---\ndate: ${date}\n---\n`)
+    const home = getHomePage()
+    assert.equal(home.eventHighlight.date, "")
+    assert.equal(getFeaturedEvent(home, "2099-01-01"), undefined)
+    assert.equal(getNewsPostBySlug("bledna")?.date, "")
+  }
+})

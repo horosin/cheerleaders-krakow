@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import type { SiteConfig } from "@/lib/content/types"
 import { CurrentYear } from "@/components/current-year"
 
-export function SiteFooter({ site }: { site: SiteConfig }) {
+export function SiteFooter({ site, analytics }: { site: SiteConfig; analytics: React.ReactNode }) {
   const { email, phone, addressLines } = site.contact ?? {}
   return (
     <footer className="club-footer" id="kontakt">
@@ -29,6 +29,7 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
             </div>
           ))}
         </div>
+        {analytics}
         <div className="club-footer-bottom">
           <p><CurrentYear template={site.legal.copyright} /></p>
           <div>{site.socials?.map((social) => <a key={social.href} href={social.href}>{social.label}<ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>

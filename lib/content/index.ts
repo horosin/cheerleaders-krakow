@@ -3,6 +3,7 @@ import "server-only"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { CORE_SCHEMA, load } from "js-yaml"
 import type {
   BrandPage,
   ChampionshipPage,
@@ -23,7 +24,15 @@ const contentRoot = path.join(process.cwd(), "content")
 
 function readMarkdownFile<T>(filePath: string) {
   const raw = fs.readFileSync(filePath, "utf-8")
-  const parsed = matter(raw)
+  // Keep plain calendar dates as strings so invalid dates cannot roll into the next month.
+  const parsed = matter(raw, {
+    engines: {
+      yaml(value) {
+        const data = load(value, { schema: CORE_SCHEMA })
+        return data && typeof data === "object" ? data : {}
+      },
+    },
+  })
   return {
     data: parsed.data as T,
     content: parsed.content.trim(),
@@ -31,10 +40,6 @@ function readMarkdownFile<T>(filePath: string) {
 }
 
 function normalizeDate(value: unknown): string {
-  if (value instanceof Date) {
-    return Number.isFinite(value.getTime()) ? value.toISOString().slice(0, 10) : ""
-  }
-
   if (typeof value !== "string") return ""
   const date = value.trim()
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return ""

@@ -1,58 +1,84 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
+import { analyticsPageView, analyticsPreference } from "@/lib/analytics"
 
-const GA_MEASUREMENT_ID = "G-65V919H57H"
+const measurementId = "G-65V919H57H"
+const disabledFlag = `ga-disable-${measurementId}` as const
 
 declare global {
   interface Window {
+    [disabledFlag]?: boolean
     dataLayer: unknown[]
     gtag?: (
       command: "js" | "config" | "event",
-      targetIdOrName: string | Date,
+      target: string | Date,
       config?: Record<string, string | number | boolean>
     ) => void
   }
 }
 
-function trackPageView() {
-  window.gtag?.("event", "page_view", {
-    page_path: window.location.pathname + window.location.search,
-    page_location: window.location.href,
-    page_title: document.title,
-  })
+function syncAnalytics(hostname: string, preference: string | null) {
+  if (window.location.hostname.replace(/^www\./, "") !== hostname.replace(/^www\./, "")) return
+  const view = analyticsPageView(preference, window.location.href, document.title, document.referrer)
+  window[disabledFlag] = !view
+  if (!view) return
+
+  if (!window.gtag) {
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params -- The Google tag consumes the arguments object.
+      window.dataLayer.push(arguments)
+    }
+    window.gtag("js", new Date())
+    window.gtag("config", measurementId, { ...view, send_page_view: false, allow_google_signals: false })
+    const script = document.createElement("script")
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
+    script.async = true
+    document.head.append(script)
+  }
+
+  window.gtag("event", "page_view", view)
+}
+
+function savedPreference() {
+  try {
+    return localStorage.getItem(analyticsPreference)
+  } catch {
+    return null
+  }
 }
 
 export function GoogleAnalytics({ hostname }: { hostname: string }) {
   const pathname = usePathname()
+  const checkbox = useRef<HTMLInputElement>(null)
+  const preference = useRef<string | null>(null)
 
   useEffect(() => {
-    if (window.location.hostname.replace(/^www\./, "") !== hostname.replace(/^www\./, "")) return
-
-    const initialize = () => {
-      if (window.gtag) return
-      window.dataLayer = window.dataLayer || []
-      window.gtag = function () {
-        // eslint-disable-next-line prefer-rest-params -- The Google tag consumes the standard arguments object.
-        window.dataLayer.push(arguments)
-      }
-      window.gtag("js", new Date())
-      window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false })
-      trackPageView()
-
-      const script = document.createElement("script")
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
-      script.async = true
-      document.head.append(script)
-    }
-    const timer = window.setTimeout(initialize, 800)
-    return () => window.clearTimeout(timer)
-  }, [hostname])
+    preference.current = savedPreference()
+    if (checkbox.current) checkbox.current.checked = preference.current === "yes"
+  }, [])
 
   useEffect(() => {
-    if (pathname) trackPageView()
-  }, [pathname])
+    syncAnalytics(hostname, preference.current)
+  }, [hostname, pathname])
 
-  return null
+  return (
+    <details className="club-analytics">
+      <summary>Ustawienia analityki</summary>
+      <label>
+        <input ref={checkbox} type="checkbox" onChange={(event) => {
+          preference.current = event.currentTarget.checked ? "yes" : "no"
+          try {
+            localStorage.setItem(analyticsPreference, preference.current)
+          } catch {
+            // The choice still applies while the page is open.
+          }
+          syncAnalytics(hostname, preference.current)
+        }} />
+        Zezwalam na statystyki odwiedzin (Google Analytics)
+      </label>
+    </details>
+  )
 }

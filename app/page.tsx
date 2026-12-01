@@ -38,7 +38,7 @@ export default function HomePage() {
     ? `/${championship.slug}/` : "/championship/"
 
   return (
-    <main className="club-home">
+    <main className="club-home club-warm">
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": ["SportsTeam", "Organization"],
@@ -115,7 +115,6 @@ export default function HomePage() {
             <p className="club-lead">{home.ctaBand.description}</p>
             <div className="club-action-row">
               <Action href={home.ctaBand.secondaryCta.href}>{home.ctaBand.secondaryCta.label}</Action>
-              <TextLink href={home.ctaBand.primaryCta.href}>{home.ctaBand.primaryCta.label}</TextLink>
             </div>
           </div>
           <div className="club-home-roster">

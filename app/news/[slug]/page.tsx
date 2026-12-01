@@ -45,6 +45,12 @@ export default async function NewsDetailPage({ params }: PageProps) {
               {post.category && <span>{post.category}</span>}
             </div>
             <h1 className="club-display">{post.title}</h1>
+            {post.archiveTarget && (
+              <div className="article-archive">
+                <p>To ogłoszenie jest archiwalne.</p>
+                <TextLink href={post.archiveTarget}>Aktualne informacje o zapisach</TextLink>
+              </div>
+            )}
           </div>
         </header>
         <div className="club-wrap article-grid">

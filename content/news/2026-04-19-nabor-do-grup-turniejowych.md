@@ -1,13 +1,12 @@
 ---
 title: Nabór do grup turniejowych
 date: 2026-04-19
-category: Nabory
-excerpt: Zdobądź z nami szczyty i dołącz do drużyny wicemistrzyń Polski
+category: Archiwum naborów
+excerpt: Archiwalna informacja o naborze z kwietnia 2026. Aktualne informacje o zapisach znajdziesz na stronie „Dołącz do nas”.
 heroImage: /uploads/cheer.jpg
+archiveTarget: /dolacz/
 ---
-**Zdobądź z nami szczyty i dołącz do drużyny wicemistrzyń Polski**
-
-**Poszukujemy nowych pełnych energii osób w wieku od 5 lat do 30+, które chcą:**  
+**Nabór dotyczył osób, które chciały:**
 - rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne   
 - występować na turniejach i pokazach sportowych  
 - przeżywać niesamowite emocje w zgranym zespole
@@ -22,20 +21,3 @@ heroImage: /uploads/cheer.jpg
   
 **MIEJSCE TRENINGÓW**  
 os. Kalinowe 18 - sala gimnastyczna
-
-  
-**WYPEŁNIJ  ANKIETĘ ZAPISU**
-
-++[https://forms.gle/VwvemV7gYxaPT1ga7](https://forms.gle/VwvemV7gYxaPT1ga7)++
-
-
-
-**TERMINY CASTINGÓW**
-
-[https://www.instagram.com/cheerleaders_krakow/](https://www.instagram.com/cheerleaders_krakow/)
-
-  
-**INFO**   
-telefonicznie 690278117  
-mailowo  [cheerleaders.krakow@gmail.com](mailto:cheerleaders.krakow@gmail.com)  
-osobiście podczas zajęć  - środa, piątek od 15:30- 20:00 sala gimnastyczna    

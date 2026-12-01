@@ -31,7 +31,6 @@ teamsSection:
 recruitment:
   age: Nabór obejmuje dzieci, młodzież i dorosłych. Zapytaj nas o minimalny
     wiek przyjmowanych osób i dobór grupy.
-  visitingHours: Środa i piątek, 15:30–20:00
 newsSection:
   eyebrow: Bądź na bieżąco
   title: Aktualności

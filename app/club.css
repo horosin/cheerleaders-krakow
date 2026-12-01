@@ -203,23 +203,23 @@ body.club-site {
 .club-skip:focus { transform: translateY(0); }
 #tresc:focus { outline: none; }
 
-.club-site:has(.club-home) { --home-serif: Georgia, "Times New Roman", serif; }
-.club-site:has(.club-home) .club-header { border-top: 0; }
-.club-site:has(.club-home) .club-wordmark {
+.club-site:has(.club-warm) { --home-serif: Georgia, "Times New Roman", serif; }
+.club-site:has(.club-warm) .club-header { border-top: 0; }
+.club-site:has(.club-warm) .club-wordmark {
   font: 400 clamp(.95rem, 1.5vw, 1.3rem)/1.08 var(--home-serif);
   text-transform: none;
 }
-.club-site:has(.club-home) .club-wordmark > span:last-child { max-width: none; }
-.club-site:has(.club-home) .club-header-cta {
+.club-site:has(.club-warm) .club-wordmark > span:last-child { max-width: none; }
+.club-site:has(.club-warm) .club-header-cta {
   border-radius: .65rem;
   white-space: nowrap;
   color: var(--club-accent);
   background: transparent;
   border-color: var(--club-rule);
 }
-.club-site:has(.club-home) .club-header-cta:hover { background: var(--club-blush); }
+.club-site:has(.club-warm) .club-header-cta:hover { background: var(--club-blush); }
 @media (prefers-color-scheme: light) {
-  .club-site:has(.club-home) {
+  .club-site:has(.club-warm) {
     --club-paper: #fffaf5;
     --club-blush: #f7ede5;
     --club-rule: #e4d4cb;
@@ -230,7 +230,7 @@ body.club-site {
 .club-hero-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
 .club-home .club-wrap { --club-max: 87rem; }
 .club-hero-category { color: var(--club-accent); font-weight: 750; font-size: .88rem; }
-.club-home :is(.club-display, .club-heading, .news-row-title, .club-event-inner h2, .club-home-roster h3, .club-funding-brief h3) {
+.club-warm :is(.club-display, .club-heading, .news-row-title, .club-event-inner h2, .club-home-roster h3, .club-funding-brief h3, .join-steps h3, .join-practical h2) {
   font-family: var(--home-serif);
   font-weight: 400;
   line-height: 1.13;
@@ -240,10 +240,10 @@ body.club-site {
 .club-hero .club-display { font-size: clamp(2.4rem, 5.55vw, 5.4rem); margin-block-start: .7rem; text-wrap: wrap; }
 .club-hero .club-display em { display: block; color: var(--club-accent); font-weight: inherit; }
 .club-hero-copy .club-lead { max-width: 24em; }
-.club-home .club-action { border-radius: .65rem; }
+.club-warm .club-action { border-radius: .65rem; }
 .club-hero-photo img { width: 100%; height: auto; display: block; border-radius: 1.25rem; }
 .club-hero-photo figcaption { color: var(--club-muted); padding-block-start: .55rem; padding-inline-start: .2rem; font-size: .84rem; }
-.club-home .club-heading { font-size: clamp(2.2rem, 4vw, 3.85rem); }
+.club-warm .club-heading { font-size: clamp(2.2rem, 4vw, 3.85rem); }
 .club-home .news-row-title { font-size: clamp(1.35rem, 2.5vw, 2rem); }
 .club-home .news-rows { border-top: 1px solid var(--club-rule); }
 .club-home .club-kicker { text-transform: none; letter-spacing: .025em; font-size: .83rem; }
@@ -303,6 +303,8 @@ body.club-site {
 .page-intro .club-display { font-size: clamp(3.2rem, 7vw, 7rem); }
 .page-intro .club-lead { max-width: 45ch; }
 
+.article-archive { margin-top: 1.15rem; }
+.article-archive p { color: var(--club-muted); }
 .article-masthead { border-bottom: 1px solid var(--club-rule); background: var(--club-blush); }
 .article-masthead-inner { padding-block: clamp(1rem, 3vw, 2.35rem) clamp(1.75rem, 5vw, 4rem); }
 .article-date { margin-top: clamp(.85rem, 2vw, 1.5rem); }
@@ -343,9 +345,29 @@ body.club-site {
 .join-practical h3 { font-weight: 850; margin-top: 1rem; }
 .join-practical address span, .club-contact address span, .club-footer address span { display: block; }
 .join-practical .club-text-link { margin-top: .6rem; }
-.join-group-details > div { border-top: 1px solid var(--club-rule); margin-top: .55rem; padding-top: .55rem; }
-.join-group-details dt { font-weight: 800; }
-.join-group-details dd { font-size: .9rem; }
+.club-join-page .club-join-hero { background: var(--club-paper); }
+.club-join-page .club-join-hero-grid { align-items: start; }
+.club-join-page .club-join-hero .club-display {
+  max-width: none;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  margin-top: .7rem;
+}
+.club-join-page .club-join-photo { border: 0; border-radius: 1.15rem; }
+.club-join-page .join-practical { border-top: 1px solid var(--club-rule); border-radius: .85rem; }
+.club-join-page .club-join-photo img { height: auto; aspect-ratio: auto; }
+.join-signup-details { margin-top: 1.25rem; border-top: 1px solid var(--club-rule); }
+.join-signup-details > div { padding: .62rem 0 .18rem; border-bottom: 1px solid var(--club-rule); }
+.join-signup-details dt { font-weight: 750; }
+.join-signup-details dd { font-size: .9rem; color: var(--club-muted); }
+.join-unconfirmed { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; }
+.join-unconfirmed .club-text-link { color: var(--club-accent); font-size: .9rem; }
+.join-form-note { margin-top: .5rem; max-width: 48ch; line-height: 1.5; }
+.join-form-note a { text-decoration: underline; text-underline-offset: .15em; }
+.club-site .club-action:disabled { background: var(--club-blush); color: var(--club-muted); border-color: var(--club-rule); cursor: not-allowed; }
+.club-analytics { margin-top: 1rem; font-size: .9rem; }
+.club-analytics summary, .club-analytics label { min-height: 2.75rem; align-content: center; cursor: pointer; }
+.club-analytics input { margin-inline-end: .5rem; accent-color: var(--club-magenta); }
+.club-analytics input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .club-roster { border-top: 2px solid var(--club-ink); }
 .club-roster li { display: grid; grid-template-columns: 1fr 1.24fr; gap: .35rem 1rem; border-bottom: 1px solid var(--club-rule); padding: 1.05rem .3rem; }
 .club-roster h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
@@ -470,7 +492,7 @@ body.club-site {
 }
 
 @media (max-width: 360px) {
-  .club-site:has(.club-home) .club-header-cta { display: none; }
+  .club-site:has(.club-warm) .club-header-cta { display: none; }
 }
 
 @media (prefers-color-scheme: dark) {
