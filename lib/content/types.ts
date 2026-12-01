@@ -38,9 +38,17 @@ export type SiteConfig = {
 }
 
 export type HomePage = {
+  recruitment?: {
+    age?: string
+    visitingHours?: string
+    firstClass?: string
+  }
   hero: {
     title: string
     subtitle: string
+    image?: string
+    imageAlt?: string
+    imageCaption?: string
     primaryCta: { label: string; href: string }
     secondaryCta: { label: string; href: string }
   }
@@ -98,6 +106,8 @@ export type Team = {
   name: string
   coach: string
   icon: string
+  age?: string
+  schedule?: string
 }
 
 export type Sponsor = {
@@ -119,6 +129,7 @@ export type NewsPost = {
   category: string
   excerpt: string
   heroImage?: string
+  heroImageAlt?: string
   body: string
 }
 
@@ -205,7 +216,7 @@ export type BrandPage = {
     bodyFont: string
   }
   logoVariants: Array<{ title: string; variant: "light" | "dark" }>
-  downloads: Array<{ title: string; detail: string; format: string }>
+  downloads: Array<{ title: string; detail: string; format: string; file?: string }>
   visualTiles: Array<{ title: string; description: string; variant: string }>
   guidelines: {
     title: string

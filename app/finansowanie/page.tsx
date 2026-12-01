@@ -1,14 +1,17 @@
 import { FundingCard } from "@/components/cards"
 import { getFunding, getFundingIndex } from "@/lib/content"
 
+import { pageMetadata } from "@/lib/seo"
+
+const fundingIndex = getFundingIndex()
+export const metadata = pageMetadata({ title: fundingIndex.title, description: fundingIndex.description, path: "/finansowanie/" })
+
 export default function FundingPage() {
-  const fundingIndex = getFundingIndex()
   const grants = getFunding()
 
   return (
     <main>
       <section className="relative w-full border-b border-pink-100 overflow-hidden py-24 bg-hero-gradient">
-        <div className="absolute inset-0 grain-overlay pointer-events-none z-10" />
         <div className="relative z-20 max-w-5xl mx-auto px-4 text-center">
           <span className="inline-block py-1 px-3 rounded-full bg-white/60 border border-pink-200 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-6 backdrop-blur-sm shadow-sm">
             {fundingIndex.eyebrow}

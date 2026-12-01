@@ -7,35 +7,24 @@ import {
   getStowarzyszeniePages,
 } from "@/lib/content"
 
+import { siteUrl } from "@/lib/seo"
+
 export const dynamic = "force-static"
-
-const defaultSiteUrl = "https://cheerleaders-krakow.pl"
-
-function getBaseUrl() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL
-
-  if (!siteUrl) {
-    return defaultSiteUrl
-  }
-
-  return siteUrl.replace(/\/+$/, "")
-}
-
-function toAbsoluteUrl(pathname: string) {
-  return `${getBaseUrl()}${pathname}`
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/news/",
+    "/dolacz/",
+    "/zespoly/",
+    "/kontakt/",
     "/championship/",
     "/filmy/",
     "/finansowanie/",
     "/marka/",
   ]
 
-  const championshipRoutes = getChampionshipSlugs().map((slug) => `/${slug}/`)
+  const championshipRoutes = getChampionshipSlugs().slice(1).map((slug) => `/${slug}/`)
   const newsRoutes = getAllNewsPosts().map((post) => `/news/${post.slug}/`)
   const stowarzyszenieRoutes = getStowarzyszeniePages().map(
     (page) => `/stowarzyszenie/${page.slug}/`
@@ -51,6 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...stowarzyszenieRoutes,
     ...pozostaleRoutes,
   ].map((pathname) => ({
-    url: toAbsoluteUrl(pathname),
+    url: `${siteUrl}${pathname}`,
   }))
 }

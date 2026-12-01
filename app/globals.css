@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./club.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -62,8 +62,8 @@
   --card-foreground: #1f2937;
   --popover: #ffffff;
   --popover-foreground: #1f2937;
-  --primary: #ec4899;
-  --primary-hover: #db2777;
+  --primary: #a51453;
+  --primary-hover: #7d143f;
   --primary-foreground: #ffffff;
   --secondary: #fdf2f8;
   --secondary-foreground: #1f2937;
@@ -91,7 +91,7 @@
   --sidebar-border: #fce7f3;
   --sidebar-ring: #fbcfe8;
   --font-sans: "DM Sans", sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-serif: Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 }
@@ -178,28 +178,6 @@
 
 .bg-hero-gradient {
   background-image: linear-gradient(180deg, #ffffff 0%, #fff0f5 40%, #fce7f3 100%);
-}
-
-.shining-badge {
-  background-size: 200% auto;
-  animation: shine 3s linear infinite;
-}
-
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
-}
-
-.grain-overlay {
-  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDvKARdoDAmGG2VIdeLaKg_uEuDoDfsNN4S8OLWIUyI5LHgppihs4vTAusVEai6XDDaNYnROLf7q1dF6u8Eg90Nq-oheADZSlXhWts0D0Nq9ecyp4Kdnqf-i8tkxWsa-x6n5IRia_8-RegZB5InWeoHRrjjJ85VyvlScp64QSJH_fv7g3AvzUKfl_SgTCbC9zzp4Ut7I2FckrTbLX7jWSElruTSSDvCZKhQOoTm7uvG7_2nIK0Qb2fVSWpnD5oOE2WeLbKS9_CXg9dO);
-  opacity: 0.15;
-  mix-blend-mode: overlay;
-}
-
-
-.writing-mode-vertical-rl {
-  writing-mode: vertical-rl;
 }
 
 .prose {

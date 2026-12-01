@@ -276,6 +276,22 @@ content:
           - name: subtitle
             label: Podtytuł
             type: text
+          - name: image
+            label: Zdjęcie zespołu
+            description: Zostaw puste, aby użyć domyślnego zdjęcia z podium.
+            type: image
+            required: false
+            options:
+              rename: random
+          - name: imageAlt
+            label: Opis zdjęcia
+            description: Krótko opisz, co przedstawia wybrane zdjęcie.
+            type: string
+            required: false
+          - name: imageCaption
+            label: Podpis pod zdjęciem
+            type: string
+            required: false
           - name: primaryCta
             label: Przycisk główny
             type: object
@@ -330,6 +346,32 @@ content:
                 label: Ikona
                 description: "Nazwa ikony z mapy w 'components/icon.tsx'."
                 type: string
+              - name: age
+                label: Wiek grupy
+                type: string
+                required: false
+              - name: schedule
+                label: Godziny treningów grupy
+                type: string
+                required: false
+      - name: recruitment
+        label: Informacje dla chętnych
+        description: Treści widoczne na stronie „Dołącz do nas”.
+        type: object
+        required: false
+        fields:
+          - name: age
+            label: Dla kogo
+            type: text
+            required: false
+          - name: visitingHours
+            label: Godziny kontaktu na sali
+            type: string
+            required: false
+          - name: firstClass
+            label: Informacje o pierwszym treningu
+            type: text
+            required: false
       - name: newsSection
         label: Sekcja aktualności
         type: object
@@ -535,6 +577,11 @@ content:
         type: image
         options:
           rename: random
+      - name: heroImageAlt
+        label: Opis zdjęcia
+        description: Krótko opisz, co przedstawia zdjęcie główne.
+        type: string
+        required: false
       - name: body
         label: Treść
         type: rich-text

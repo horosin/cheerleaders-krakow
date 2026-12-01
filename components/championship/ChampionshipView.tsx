@@ -1,27 +1,22 @@
 "use client"
 
-import * as React from "react"
-import Link from "next/link"
-
+import { useState } from "react"
+import Image from "next/image"
+import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 import type { ChampionshipPage, ChampionshipSection } from "@/lib/content/types"
 import { formatDateRange } from "@/lib/content/date"
-import { Icon } from "@/components/icon"
-import { cn } from "@/lib/utils"
+import { Action, TextLink } from "@/components/club-ui"
 
 type SectionView = ChampionshipSection & { bodyHtml: string }
-
-type ChampionshipPageView = ChampionshipPage & {
-  richTextHtml?: string
-}
-
 type ChampionshipContent = {
-  page: ChampionshipPageView
+  page: ChampionshipPage & { richTextHtml?: string }
   sections: SectionView[]
 }
 
 type ChampionshipViewProps = {
   pl: ChampionshipContent
   en: ChampionshipContent
+  archive: { href: string; label: string; current: boolean }[]
 }
 
 function getYouTubeEmbedUrl(videoUrl?: string) {
@@ -52,380 +47,150 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
   }
 }
 
-export function ChampionshipView({ pl, en }: ChampionshipViewProps) {
-  const [lang, setLang] = React.useState<"pl" | "en">("pl")
-  const [copiedAddressSection, setCopiedAddressSection] = React.useState<
-    string | null
-  >(null)
-  const active = lang === "pl" ? pl : en
-  const locale = lang === "pl" ? "pl-PL" : "en-US"
-  const moreLabel = lang === "pl" ? "Więcej" : "More"
-  const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
-  const videoComingSoonLabel =
-    lang === "pl"
-      ? "Wideorelacja będzie dostępna wkrótce."
-      : "Video coverage will be available soon."
-  const openOnYoutubeLabel =
-    lang === "pl" ? "Otwórz na YouTube" : "Open on YouTube"
-  const addressLabel = lang === "pl" ? "Adres" : "Address"
-  const copyAddressLabel = lang === "pl" ? "Kopiuj adres" : "Copy address"
-  const copiedLabel = lang === "pl" ? "Skopiowano" : "Copied"
-  const videoSectionId = "video-report"
-  const configuredVideoUrl = (
-    active.page.videoUrl ?? (lang === "pl" ? en.page.videoUrl : pl.page.videoUrl)
-  )?.trim()
-  const videoEmbedUrl = getYouTubeEmbedUrl(configuredVideoUrl)
-  const sections = active.sections
+const labels = {
+  pl: {
+    language: "Język", polish: "Polski", english: "English", contents: "Na tej stronie",
+    archive: "Edycje mistrzostw", more: "Więcej informacji", video: "Wideorelacja",
+    soon: "Wideorelacja będzie dostępna wkrótce.", youtube: "Otwórz na YouTube",
+    address: "Adres", copy: "Kopiuj adres", copied: "Skopiowano", failed: "Nie udało się skopiować adresu.",
+    showMap: "Pokaż mapę", showVideo: "Odtwórz wideorelację",
+  },
+  en: {
+    language: "Language", polish: "Polski", english: "English", contents: "On this page",
+    archive: "Championship editions", more: "More information", video: "Video report",
+    soon: "Video coverage will be available soon.", youtube: "Open on YouTube",
+    address: "Address", copy: "Copy address", copied: "Copied", failed: "Could not copy the address.",
+    showMap: "Show map", showVideo: "Play the video",
+  },
+}
 
-  const navigationSections = [
-    ...sections.map((section) => ({
-      id: section.id,
-      navLabel: section.navLabel ?? section.title,
-      icon: section.icon,
-    })),
-    { id: videoSectionId, navLabel: videoLabel, icon: "play_circle" },
-    ...(active.page.richTextHtml
-      ? [{ id: "more", navLabel: moreLabel, icon: "notes" }]
-      : []),
-  ]
+function LazyEmbed({ src, title, action, video = false }: { src: string; title: string; action: string; video?: boolean }) {
+  const [shown, setShown] = useState(false)
+  return shown ? (
+    <iframe
+      className="champ-embed"
+      src={src}
+      title={title}
+      referrerPolicy={video ? "strict-origin-when-cross-origin" : "no-referrer-when-downgrade"}
+      allow={video ? "encrypted-media; picture-in-picture; web-share" : undefined}
+      allowFullScreen
+    />
+  ) : (
+    <button className="club-inline-button" type="button" onClick={() => setShown(true)}>{action} <ArrowDownRight size={17} aria-hidden="true" /></button>
+  )
+}
 
-  const proseClassName =
-    "prose prose-lg max-w-none font-normal leading-loose text-text-dark prose-headings:font-serif prose-headings:text-text-dark prose-h2:mt-10 prose-h2:text-3xl prose-h3:mt-8 prose-h3:text-2xl prose-p:text-text-dark prose-li:text-text-dark prose-strong:text-text-dark"
-
-  const copyAddress = React.useCallback(async (sectionId: string, text: string) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text)
-      } else {
-        const input = document.createElement("textarea")
-        input.value = text
-        document.body.appendChild(input)
-        input.select()
-        document.execCommand("copy")
-        document.body.removeChild(input)
-      }
-      setCopiedAddressSection(sectionId)
-      window.setTimeout(() => {
-        setCopiedAddressSection((current) =>
-          current === sectionId ? null : current
-        )
-      }, 1800)
-    } catch {
-      setCopiedAddressSection(null)
-    }
-  }, [])
-
+function Address({ address, language }: { address: string; language: "pl" | "en" }) {
+  const [status, setStatus] = useState<"copied" | "failed">()
+  const t = labels[language]
   return (
-    <>
-      <div className="w-full relative min-h-[60vh] flex flex-col justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-white via-pink-50 to-pink-100" />
-        <div
-          className="absolute inset-0 z-0 opacity-[0.03]"
-          style={{
-            backgroundImage: "radial-gradient(#db2777 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-pink-200/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-20 max-w-7xl mx-auto px-6 py-20 w-full flex flex-col justify-center items-center text-center gap-8">
-          <div className="flex flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-white border border-pink-100 shadow-sm">
-              <span className="text-[10px] font-bold text-text-dark uppercase tracking-widest px-2 opacity-60">
-                Lang
-              </span>
-              <div className="flex rounded-full bg-pink-50 p-1">
-                <button
-                  className={cn(
-                    "px-3 py-1 rounded-full text-[11px] font-bold transition-all",
-                    lang === "pl"
-                      ? "bg-white text-text-dark shadow-sm"
-                      : "text-gray-500 hover:text-text-dark"
-                  )}
-                  onClick={() => setLang("pl")}
-                >
-                  PL
-                </button>
-                <button
-                  className={cn(
-                    "px-3 py-1 rounded-full text-[11px] font-bold transition-all",
-                    lang === "en"
-                      ? "bg-white text-text-dark shadow-sm"
-                      : "text-gray-500 hover:text-text-dark"
-                  )}
-                  onClick={() => setLang("en")}
-                >
-                  EN
-                </button>
-              </div>
-            </div>
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-pink-100 text-primary text-xs font-bold uppercase tracking-widest shadow-sm">
-              <span className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_currentColor]" />
-              {active.page.eyebrow}
+    <div className="champ-address">
+      <address><strong>{t.address}</strong><br />{address}</address>
+      <button className="club-inline-button" type="button" onClick={async () => {
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(address)
+          } else {
+            const field = document.createElement("textarea")
+            field.value = address
+            document.body.append(field)
+            field.select()
+            const copied = document.execCommand("copy")
+            field.remove()
+            if (!copied) throw new Error(t.failed)
+          }
+          setStatus("copied")
+        } catch {
+          setStatus("failed")
+        }
+      }}>{t.copy}</button>
+      {status && <span role="status">{t[status]}</span>}
+    </div>
+  )
+}
+
+export function ChampionshipView({ pl, en, archive }: ChampionshipViewProps) {
+  const [lang, setLang] = useState<"pl" | "en">("pl")
+  const { page, sections } = lang === "pl" ? pl : en
+  const t = labels[lang]
+  const videoUrl = page.videoUrl?.trim() || (lang === "pl" ? en : pl).page.videoUrl?.trim()
+  const videoEmbed = getYouTubeEmbedUrl(videoUrl)
+  const date = page.dateStart && formatDateRange(
+    page.dateStart, page.dateEnd || page.dateStart, lang === "pl" ? "pl-PL" : "en-US",
+  )
+  return (
+    <div lang={lang}>
+      <header className="champ-banner">
+        <div className="club-wrap">
+          <div className="champ-banner-top">
+            {page.eyebrow && page.eyebrow !== page.title && <p className="club-kicker"><ArrowDownRight size={17} aria-hidden="true" />{page.eyebrow}</p>}
+            <div className="champ-language" role="group" aria-label={t.language}>
+              <button type="button" lang="pl" aria-pressed={lang === "pl"} onClick={() => setLang("pl")}>{t.polish}</button>
+              <button type="button" lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>{t.english}</button>
             </div>
           </div>
-          <h1 className="text-text-dark font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.1] tracking-tight max-w-5xl drop-shadow-sm">
-            {active.page.title}
-            <br />
-            <span className="text-primary font-bold">{active.page.subtitle}</span>
-          </h1>
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-text-dark/80 text-sm md:text-lg font-medium tracking-wide">
-            <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/60 backdrop-blur-md border border-white/50 shadow-sm">
-              <Icon
-                name="calendar_month"
-                className="size-5 text-primary"
-                strokeWidth={1.5}
-              />
-              {formatDateRange(
-                active.page.dateStart,
-                active.page.dateEnd,
-                locale
-              )}
-            </div>
-            <div className="hidden md:block w-px h-8 bg-text-dark/10" />
-            <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/60 backdrop-blur-md border border-white/50 shadow-sm">
-              <Icon
-                name="location_on"
-                className="size-5 text-primary"
-                strokeWidth={1.5}
-              />
-              {active.page.location}
-            </div>
+          <h1 className="club-display">{page.title}</h1>
+          <div className="champ-banner-date">
+            {page.subtitle ? <span>{page.subtitle}</span> : <>
+              {date && <time dateTime={page.dateStart}>{date}</time>}
+              {page.location && <span>{page.location}</span>}
+            </>}
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row gap-5 w-full justify-center">
-            {active.page.ctas.map((cta) => (
-              <a
-                key={cta.label}
-                href={cta.href}
-                className={cn(
-                  "h-14 px-10 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-3",
-                  cta.variant === "primary"
-                    ? "bg-primary hover:bg-primary-hover text-white shadow-[0_0_20px_rgba(219,39,119,0.25)]"
-                    : "bg-white hover:bg-pink-50 text-text-dark shadow-lg border border-pink-100"
-                )}
-              >
-                <span>{cta.label}</span>
-                <Icon
-                  name={cta.variant === "primary" ? "arrow_forward" : "play_circle"}
-                  className="size-5"
-                  strokeWidth={1.5}
-                />
-              </a>
-            ))}
-          </div>
+          {!!page.ctas?.length && <div className="club-action-row">{page.ctas.map((cta) => <Action key={cta.href} href={cta.href} secondary={cta.variant === "secondary"}>{cta.label}</Action>)}</div>}
+        </div>
+      </header>
+
+      {archive.length > 0 && <nav aria-label={t.archive} className="champ-archive">
+        <div className="club-wrap">
+          <p>{t.archive}</p>
+          <ul role="list">{archive.map((entry) => <li key={entry.href}><a href={entry.href} aria-current={entry.current ? "page" : undefined}>{entry.label}</a></li>)}</ul>
+        </div>
+      </nav>}
+
+      <div className="club-wrap club-section champ-grid">
+        <aside>
+          <nav aria-label={t.contents} className="champ-contents">
+            <h2>{t.contents}</h2>
+            {sections.map((section) => <TextLink key={section.id} href={`#${section.id}`}>{section.navLabel || section.title}</TextLink>)}
+            <TextLink href="#video-report">{t.video}</TextLink>
+            {page.richTextHtml && <TextLink href="#more">{t.more}</TextLink>}
+          </nav>
+          {page.sidebarHelp?.title && <div className="champ-help">
+            <h2>{page.sidebarHelp.title}</h2>
+            <p>{page.sidebarHelp.description}</p>
+            {page.sidebarHelp.ctaHref && <TextLink href={page.sidebarHelp.ctaHref}>{page.sidebarHelp.ctaLabel}</TextLink>}
+          </div>}
+        </aside>
+        <div className="champ-body">
+          {sections.map((section) => (
+            <section id={section.id} key={section.id} className="champ-section">
+              <h2 className="club-heading">{section.title}</h2>
+              {section.bodyHtml && <div className="prose club-prose" dangerouslySetInnerHTML={{ __html: section.bodyHtml }} />}
+              {!!section.cards?.length && <ul className="champ-files" role="list">
+                {section.cards.map((card) => {
+                  const href = card.file || card.href
+                  const details = <><strong>{card.title}</strong><span>{card.description}</span>{card.meta && <small>{card.meta}</small>}</>
+                  return <li key={card.title}>{href ? <a href={href}>{details}<ArrowUpRight size={19} aria-hidden="true" /></a> : <div>{details}</div>}</li>
+                })}
+              </ul>}
+              {section.address && <Address key={lang} address={section.address} language={lang} />}
+              {section.mapEmbed && <LazyEmbed key={section.mapEmbed} src={section.mapEmbed} title={section.title} action={t.showMap} />}
+              {section.image && <Image src={section.image} alt="" width={1000} height={600} unoptimized className="article-cms-photo" />}
+            </section>
+          ))}
+          <section className="champ-section" id="video-report">
+            <h2 className="club-heading">{t.video}</h2>
+            {videoEmbed && videoUrl ? <>
+              <LazyEmbed key={videoEmbed} src={videoEmbed} title={t.video} action={t.showVideo} video />
+              <TextLink href={videoUrl}>{t.youtube}</TextLink>
+            </> : <p>{t.soon}</p>}
+          </section>
+          {page.richTextHtml && <section className="champ-section" id="more">
+            <h2 className="club-heading">{t.more}</h2>
+            <div className="prose club-prose" dangerouslySetInnerHTML={{ __html: page.richTextHtml }} />
+          </section>}
         </div>
       </div>
-
-      <main className="flex-grow w-full max-w-7xl mx-auto px-6 py-12 md:py-20">
-        <div className="flex flex-col lg:flex-row gap-16">
-          <aside className="hidden lg:block w-72 shrink-0">
-            <div className="sticky top-28 flex flex-col gap-8">
-              <nav className="flex flex-col gap-3">
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest px-4 mb-2 opacity-70">
-                  Navigation
-                </p>
-                {navigationSections.map((section, index) => (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className={cn(
-                      "group flex items-center gap-4 px-5 py-3.5 rounded-full transition-all border",
-                      index === 0
-                        ? "bg-white shadow-sm text-primary font-bold border-pink-100"
-                        : "hover:bg-pink-50 text-text-dark hover:text-primary border-transparent"
-                    )}
-                  >
-                    <Icon
-                      name={section.icon ?? "arrow_forward"}
-                      className={cn(
-                        "size-5",
-                        index === 0
-                          ? "text-primary"
-                          : "text-gray-400 group-hover:text-primary"
-                      )}
-                      strokeWidth={index === 0 ? 2 : 1.5}
-                    />
-                    {section.navLabel}
-                  </a>
-                ))}
-              </nav>
-              <div className="p-8 bg-gradient-to-br from-primary to-pink-600 rounded-3xl text-white shadow-[0_0_20px_rgba(219,39,119,0.35)] mt-4 relative overflow-hidden group">
-                <div className="absolute -right-6 -top-6 size-32 bg-white/20 rounded-full blur-2xl group-hover:bg-white/30 transition-all" />
-                <p className="font-serif font-bold text-xl mb-2 relative z-10">
-                  {active.page.sidebarHelp.title}
-                </p>
-                <p className="text-sm text-white/90 mb-6 leading-relaxed relative z-10 font-normal">
-                  {active.page.sidebarHelp.description}
-                </p>
-                <a
-                  className="inline-flex items-center gap-2 text-sm font-bold bg-white text-primary hover:bg-pink-50 px-5 py-2.5 rounded-full transition-colors relative z-10 shadow-sm"
-                  href={active.page.sidebarHelp.ctaHref}
-                >
-                  {active.page.sidebarHelp.ctaLabel}
-                  <Icon name="arrow_outward" className="size-4" />
-                </a>
-              </div>
-            </div>
-          </aside>
-
-          <div className="flex-1 flex flex-col gap-24 min-w-0">
-            <div className="flex items-center flex-wrap gap-3 text-xs uppercase tracking-widest text-gray-400">
-              <Link className="hover:text-primary transition-colors" href="/">
-                Home
-              </Link>
-              <Icon name="arrow_forward" className="size-3 text-gray-400" />
-              <span className="text-primary font-bold">
-                {active.page.title}
-              </span>
-            </div>
-
-            {sections.map((section) => (
-              <section
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-32"
-              >
-                <h2 className="text-4xl md:text-5xl font-serif font-bold text-text-dark mb-8">
-                  {section.title}
-                </h2>
-                {section.bodyHtml && (
-                  <div
-                    className={proseClassName}
-                    dangerouslySetInnerHTML={{ __html: section.bodyHtml }}
-                  />
-                )}
-
-                {section.cards && section.cards.length > 0 && (
-                  <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {section.cards.map((card) => {
-                      const cardHref = card.file ?? card.href ?? "#"
-                      return (
-                        <a
-                          key={card.title}
-                          href={cardHref}
-                          className="group bg-white border border-pink-100 rounded-3xl p-6 flex flex-col gap-3 shadow-[0_10px_30px_-15px_rgba(219,39,119,0.15)] hover:shadow-[0_20px_40px_-15px_rgba(219,39,119,0.25)] transition-all"
-                        >
-                          <div className="flex items-center gap-3 text-primary">
-                            {card.icon && (
-                              <Icon name={card.icon} className="size-8 text-primary" />
-                            )}
-                            <h3 className="text-xl font-serif font-bold text-text-dark">
-                              {card.title}
-                            </h3>
-                          </div>
-                          <p className="text-gray-600 text-sm leading-relaxed">
-                            {card.description}
-                          </p>
-                          {card.meta && (
-                            <span className="text-xs uppercase tracking-widest text-gray-400 font-bold">
-                              {card.meta}
-                            </span>
-                          )}
-                        </a>
-                      )
-                    })}
-                  </div>
-                )}
-
-                {section.mapEmbed && (
-                  <div className="mt-10 flex flex-col gap-4">
-                    {section.address && (
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border border-pink-100 bg-white p-4 shadow-sm">
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                            {addressLabel}
-                          </p>
-                          <p className="text-sm md:text-base text-text-dark">
-                            {section.address}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            section.address && copyAddress(section.id, section.address)
-                          }
-                          className="inline-flex items-center justify-center rounded-full border border-pink-200 bg-pink-50 px-4 py-2 text-sm font-bold text-primary hover:bg-pink-100 transition-colors"
-                        >
-                          {copiedAddressSection === section.id
-                            ? copiedLabel
-                            : copyAddressLabel}
-                        </button>
-                      </div>
-                    )}
-                    <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden border border-pink-100 shadow-sm">
-                      <iframe
-                        src={section.mapEmbed}
-                        className="w-full h-full"
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title="Map"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {section.image && (
-                  <div className="mt-10 rounded-3xl overflow-hidden border border-pink-100 shadow-sm">
-                    <img
-                      src={section.image}
-                      alt={section.title}
-                      className="w-full object-cover"
-                    />
-                  </div>
-                )}
-              </section>
-            ))}
-
-            <section id={videoSectionId} className="scroll-mt-32">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-text-dark mb-8">
-                {videoLabel}
-              </h2>
-              {videoEmbedUrl ? (
-                <div className="flex flex-col gap-4">
-                  <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden border border-pink-100 shadow-sm">
-                    <iframe
-                      src={videoEmbedUrl}
-                      className="w-full h-full"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      title={videoLabel}
-                    />
-                  </div>
-                  <a
-                    href={configuredVideoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-5 py-2.5 text-sm font-bold text-primary hover:bg-pink-100 transition-colors"
-                  >
-                    {openOnYoutubeLabel}
-                    <Icon name="arrow_outward" className="size-4" />
-                  </a>
-                </div>
-              ) : (
-                <div className="rounded-3xl border border-pink-100 bg-white p-6 shadow-sm">
-                  <p className="text-base text-text-dark">{videoComingSoonLabel}</p>
-                </div>
-              )}
-            </section>
-
-            {active.page.richTextHtml && (
-              <section id="more" className="scroll-mt-32">
-                <h2 className="text-4xl md:text-5xl font-serif font-bold text-text-dark mb-8">
-                  {moreLabel}
-                </h2>
-                <div
-                  className={proseClassName}
-                  dangerouslySetInnerHTML={{
-                    __html: active.page.richTextHtml,
-                  }}
-                />
-              </section>
-            )}
-          </div>
-        </div>
-      </main>
-    </>
+    </div>
   )
 }

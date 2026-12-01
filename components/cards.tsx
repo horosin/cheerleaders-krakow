@@ -158,7 +158,7 @@ export function VideoCard({
         </div>
       </a>
       <div className="flex flex-col gap-3 px-1">
-        <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-gray-400 uppercase">
+        <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-gray-600 uppercase">
           <span className="text-primary">{date}</span>
           <span className="w-1 h-1 rounded-full bg-gray-300" />
           <span>{category}</span>
@@ -211,16 +211,16 @@ export function FundingCard({
             <span className="inline-block py-1 px-2.5 rounded bg-white text-primary text-[10px] font-bold uppercase tracking-wider border border-pink-100">
               {organization}
             </span>
-            <span className="text-sm text-gray-400 font-mono">
+            <span className="text-sm text-gray-600 font-mono">
               Realizacja: {period}
             </span>
           </div>
-          <h3 className="text-3xl font-serif font-bold text-gray-900 mb-4 leading-tight">
+          <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4 leading-tight">
             {title}
-          </h3>
+          </h2>
           {supportAmount && (
             <div className="mb-5 inline-flex flex-col rounded-2xl border border-pink-100 bg-white px-4 py-3 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
                 Kwota wsparcia
               </span>
               <span className="text-lg font-bold text-primary">
@@ -246,30 +246,29 @@ export function FundingCard({
   )
 }
 
-export function DownloadCard({
-  title,
-  detail,
-  format,
-}: {
+export function DownloadCard({ title, detail, format, href }: {
   title: string
   detail: string
   format: string
+  href?: string
 }) {
-  return (
-    <div className="flex items-center justify-between p-5 rounded-xl border border-gray-200 bg-white hover:border-primary hover:shadow-lg hover:shadow-pink-100/50 transition-all group">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-gray-50 text-gray-600 flex items-center justify-center font-bold text-xs border border-gray-100">
-          {format}
-        </div>
-        <div className="flex flex-col">
-          <span className="font-bold text-gray-800 text-sm">{title}</span>
-          <span className="text-[10px] text-gray-500">{detail}</span>
-        </div>
-      </div>
-      <button className="w-8 h-8 rounded-full bg-gray-50 text-gray-400 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-        <Icon name="download" className="size-4" />
-      </button>
-    </div>
+  const details = (
+    <>
+      <span className="shrink-0 rounded-lg bg-gray-50 px-2 py-2 text-xs font-bold text-gray-600">{format}</span>
+      <span className="flex flex-col">
+        <span className="text-sm font-bold text-gray-800">{title}</span>
+        <span className="text-xs text-gray-600">{href ? detail : "Plik niedostępny"}</span>
+      </span>
+    </>
+  )
+  const layout = "flex min-h-11 items-center gap-3 rounded-xl border border-gray-200 bg-white p-4"
+  return href ? (
+    <a href={href} className={cn(layout, "hover:border-primary")}>
+      {details}
+      <Icon name="download" className="ml-auto size-4 shrink-0 text-primary" />
+    </a>
+  ) : (
+    <div className={layout}>{details}</div>
   )
 }
 

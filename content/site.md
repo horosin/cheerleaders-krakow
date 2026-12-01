@@ -3,11 +3,12 @@ title: Cheerleaders Kraków
 tagline: Zespół cheerleaders z Krakowa rozwijający dyscyplinę od 25 lat oraz
   organizujący międzynarodowe mistrzostwa cheerleadingu.
 nav:
-  - label: Strona Główna
+  - label: Strona główna
     href: /
-  - label: Championship
+  - label: Zespoły
+    href: /zespoly/
+  - label: Mistrzostwa
     href: /championship/
-    badge: Intl
     autoChildren: championship
   - label: Aktualności
     href: /news/
@@ -23,6 +24,8 @@ nav:
         href: /stowarzyszenie/walne-zgromadzenie/
       - label: Standardy Ochrony Małoletnich
         href: /stowarzyszenie/standardy-ochrony-maloletnich/
+  - label: Kontakt
+    href: /kontakt/
   - label: Pozostałe
     autoChildren: pozostale
     children:
@@ -32,13 +35,13 @@ nav:
         href: /finansowanie/
 cta:
   label: Dołącz do nas
-  href: /#kontakt
+  href: /dolacz/
 footerColumns:
   - title: Na skróty
     links:
-      - label: Strona Główna
+      - label: Strona główna
         href: /
-      - label: Championship
+      - label: Mistrzostwa
         href: /championship/
       - label: Aktualności
         href: /news/

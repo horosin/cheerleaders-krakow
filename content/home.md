@@ -1,16 +1,16 @@
 ---
 hero:
   title: Cheerleaders Kraków
-  subtitle: Kształtujemy scenę polskiego cheerleadingu już od 25 lat
+  subtitle: Kształtujemy scenę polskiego cheerleadingu już od 25 lat
   primaryCta:
     label: Dołącz do nas
-    href: /#kontakt
+    href: /dolacz/
   secondaryCta:
     label: Poznaj nas
-    href: /#teams
+    href: /zespoly/
 teamsSection:
   eyebrow: Trenuj z nami
-  title: Nasze Zespoły
+  title: Nasze zespoły
   subtitle: Dopasowane do wieku, poziomu i ambicji.
   teams:
     - name: Chilli
@@ -28,10 +28,14 @@ teamsSection:
     - name: Show Dance II
       coach: Dorota Krzysztofik
       icon: celebration
+recruitment:
+  age: Nabór obejmuje dzieci, młodzież i dorosłych. Zapytaj nas o minimalny
+    wiek przyjmowanych osób i dobór grupy.
+  visitingHours: Środa i piątek, 15:30–20:00
 newsSection:
   eyebrow: Bądź na bieżąco
   title: Aktualności
-  ctaLabel: Archiwum
+  ctaLabel: Wszystkie aktualności
   ctaHref: /news/
 eventHighlight:
   eyebrow: Nadchodzące wydarzenie
@@ -58,18 +62,17 @@ videoHighlight:
 ctaBand:
   title: Dołącz do nas!
   description: >
-    Poszukujemy pełnych energii osób w wieku od 6 lat do 30+, które chcą:
-    rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne, występować na
-    turniejach i pokazach sportowych.
+    Trenuj z nami taniec, gimnastykę i akrobatykę. Występuj na turniejach
+    i pokazach sportowych w barwach Cheerleaders Kraków.
   primaryCta:
     label: Wypełnij formularz
     href: https://forms.gle/VwvemV7gYxaPT1ga7
   secondaryCta:
-    label: Więcej
-    href: /news/2026-04-19-nabor-do-grup-turniejowych/
+    label: Jak dołączyć
+    href: /dolacz/
 sponsorsSection:
   eyebrow: Wspierają nas
-  title: Nasi Przyjaciele i Sponsorzy
+  title: Nasi przyjaciele i sponsorzy
   sponsors:
     - name: Małopolska
       logo: /uploads/malopolska-bw.png
@@ -87,7 +90,7 @@ sponsorsSection:
       logo: /uploads/unnamed-1.jpg
 fundingSummarySection:
   eyebrow: Oficjalne wsparcie
-  title: Finansowanie Publiczne
+  title: Finansowanie publiczne
   description: Dzięki zaufaniu instytucji publicznych możemy rozwijać talenty
     młodych sportowców.
   ctaLabel: Zobacz wszystkie

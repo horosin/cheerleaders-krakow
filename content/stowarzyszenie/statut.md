@@ -35,7 +35,7 @@ Stowarzyszenie działające na podstawie niniejszego Statutu nosi nazwę STOWARZ
 
 **§ 3**
 
-### Stowarzyszenie po zarejestrowaniu będzie działało na podstawie ustawy z dnia 7 kwietnia 1989 r. - Prawo o stowarzyszeniach (T.j. Dz.U.2015.1393 z [późn.zm](http://późn.zm).) oraz postanowień niniejszego statutu.
+## Stowarzyszenie po zarejestrowaniu będzie działało na podstawie ustawy z dnia 7 kwietnia 1989 r. - Prawo o stowarzyszeniach (T.j. Dz.U.2015.1393 z [późn.zm](http://późn.zm).) oraz postanowień niniejszego statutu.
 
  
 
