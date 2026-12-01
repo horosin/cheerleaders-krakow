@@ -54,7 +54,7 @@ export default function RootLayout({
     <html lang="pl">
       <head>
         {["barlow", "dm-sans"].flatMap((font) => ["latin", "latin-ext"].map((subset) => (
-          <link key={`${font}-${subset}`} rel="preload" href={`/fonts/${font}-${subset}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link key={`${font}-${subset}`} rel="preload" href={`/fonts/${font}-${subset}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority={font === "dm-sans" ? "low" : "auto"} />
         )))}
       </head>
       <body className="club-site min-h-screen antialiased">

@@ -27,20 +27,25 @@ export function PodiumPhoto({ kind = "podium", priority = false, alt }: {
   priority?: boolean
   alt?: string
 }) {
-  const height = kind === "podium" ? 1050 : 920
+  const height = kind === "podium" ? 953 : 810
+  const srcSet = [480, 672, 800, 1200].map((width) => `/photos/${kind}-${width}.webp ${width}w`).join(", ")
+  const sizes = "(max-width: 760px) calc(100vw - 36px), (max-width: 1350px) 55vw, 740px"
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- Pre-encoded responsive assets for the static export.
-    <img
-      src={`/photos/${kind}-800.webp`}
-      srcSet={[480, 800, 1200].map((width) => `/photos/${kind}-${width}.webp ${width}w`).join(", ")}
-      sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1350px) 55vw, 740px"
-      width={1200}
-      height={height}
-      alt={alt || "Drużyna Cheerleaders Kraków z medalami i pucharem na podium mistrzostw Polski"}
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
-    />
+    <>
+      {priority && <link rel="preload" as="image" imageSrcSet={srcSet} imageSizes={sizes} fetchPriority="high" />}
+      {/* eslint-disable-next-line @next/next/no-img-element -- Pre-encoded responsive assets for the static export. */}
+      <img
+        src={`/photos/${kind}-800.webp`}
+        srcSet={srcSet}
+        sizes={sizes}
+        width={1200}
+        height={height}
+        alt={alt || "Drużyna Cheerleaders Kraków z medalami i pucharem na podium mistrzostw Polski"}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding={priority ? "sync" : "async"}
+      />
+    </>
   )
 }
 
