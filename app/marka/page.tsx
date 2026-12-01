@@ -2,13 +2,16 @@ import { DownloadCard } from "@/components/cards"
 import { getBrandPage } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
+import { pageMetadata } from "@/lib/seo"
+
+const brand = getBrandPage()
+export const metadata = pageMetadata({ title: brand.title, description: brand.description, path: "/marka/" })
+
 export default function BrandPage() {
-  const brand = getBrandPage()
 
   return (
     <main>
       <section className="relative w-full border-b border-pink-100 overflow-hidden py-24 bg-hero-gradient">
-        <div className="absolute inset-0 grain-overlay pointer-events-none z-10" />
         <div className="relative z-20 max-w-5xl mx-auto px-4 text-center">
           <span className="inline-block py-1 px-3 rounded-full bg-white/60 border border-pink-200 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-6 backdrop-blur-sm shadow-sm">
             {brand.eyebrow}
@@ -46,7 +49,7 @@ export default function BrandPage() {
                 <p className="text-sm text-gray-500 font-mono mb-0.5">
                   HEX: {color.hex}
                 </p>
-                <p className="text-xs text-gray-400 font-mono">RGB: {color.rgb}</p>
+                <p className="text-xs text-gray-600 font-mono">RGB: {color.rgb}</p>
               </div>
             ))}
           </div>
@@ -66,9 +69,6 @@ export default function BrandPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="bg-white p-10 rounded-2xl border border-pink-100 shadow-sm relative overflow-hidden">
-              <div className="absolute -right-10 -top-10 text-[200px] text-pink-50 font-serif opacity-50 select-none">
-                Aa
-              </div>
               <span className="inline-block py-1 px-3 rounded-full bg-pink-50 text-primary text-[10px] font-bold uppercase tracking-wider mb-6">
                 Nagłówki
               </span>
@@ -80,19 +80,19 @@ export default function BrandPage() {
               </p>
               <div className="space-y-4">
                 <div className="flex items-center gap-4 border-b border-gray-100 pb-2">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Regular
                   </span>
                   <span className="font-serif text-2xl">Aa Bb Cc Dd Ee</span>
                 </div>
                 <div className="flex items-center gap-4 border-b border-gray-100 pb-2">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Bold
                   </span>
                   <span className="font-serif font-bold text-2xl">Aa Bb Cc Dd Ee</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Italic
                   </span>
                   <span className="font-serif italic text-2xl">Aa Bb Cc Dd Ee</span>
@@ -100,9 +100,6 @@ export default function BrandPage() {
               </div>
             </div>
             <div className="bg-white p-10 rounded-2xl border border-pink-100 shadow-sm relative overflow-hidden">
-              <div className="absolute -right-10 -top-10 text-[200px] text-gray-50 font-sans opacity-50 select-none">
-                Aa
-              </div>
               <span className="inline-block py-1 px-3 rounded-full bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider mb-6">
                 Tekst Główny
               </span>
@@ -114,19 +111,19 @@ export default function BrandPage() {
               </p>
               <div className="space-y-4">
                 <div className="flex items-center gap-4 border-b border-gray-100 pb-2">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Regular
                   </span>
                   <span className="font-sans text-2xl">Aa Bb Cc Dd Ee</span>
                 </div>
                 <div className="flex items-center gap-4 border-b border-gray-100 pb-2">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Medium
                   </span>
                   <span className="font-sans font-medium text-2xl">Aa Bb Cc Dd Ee</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="w-24 text-gray-400 text-xs uppercase font-bold tracking-wider">
+                  <span className="w-24 text-gray-600 text-xs uppercase font-bold tracking-wider">
                     Bold
                   </span>
                   <span className="font-sans font-bold text-2xl">Aa Bb Cc Dd Ee</span>
@@ -153,17 +150,17 @@ export default function BrandPage() {
               <div
                 key={variant.title}
                 className={cn(
-                  "rounded-2xl p-16 flex flex-col items-center justify-center min-h-[300px] shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] relative group",
+                  "rounded-2xl p-8 md:p-16 flex flex-col items-center justify-center min-h-[300px] shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] relative group",
                   variant.variant === "dark"
                     ? "bg-primary text-white"
                     : "bg-white border border-gray-100"
                 )}
               >
-                <div className="absolute top-4 left-4 text-xs font-mono text-gray-400 uppercase tracking-widest">
+                <div className="absolute top-4 left-4 text-xs font-mono text-current uppercase tracking-widest">
                   {variant.title}
                 </div>
                 <div className="text-center transform group-hover:scale-105 transition-transform duration-500">
-                  <h2
+                  <p
                     className={cn(
                       "text-5xl font-serif font-bold tracking-tight",
                       variant.variant === "dark" ? "text-white" : "text-text-dark"
@@ -177,9 +174,9 @@ export default function BrandPage() {
                         variant.variant === "dark" ? "text-pink-100" : "text-primary"
                       )}
                     >
-                      Krakow
+                      Kraków
                     </span>
-                  </h2>
+                  </p>
                 </div>
               </div>
             ))}
@@ -196,6 +193,7 @@ export default function BrandPage() {
                 title={download.title}
                 detail={download.detail}
                 format={download.format}
+                href={download.file}
               />
             ))}
           </div>
@@ -214,11 +212,11 @@ export default function BrandPage() {
                 Język Wizualny
               </h3>
             </div>
-            <p className="text-gray-500 max-w-sm text-sm text-right mt-4 md:mt-0">
+            <p className="text-gray-700 max-w-sm text-sm text-right mt-4 md:mt-0">
               Przykłady zastosowania gradientów, typografii i elementów dekoracyjnych w materiałach promocyjnych.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[400px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 min-h-[18rem]">
             {brand.visualTiles.map((tile) => (
               <div
                 key={tile.title}
@@ -247,7 +245,7 @@ export default function BrandPage() {
                   <h4 className={cn("font-serif font-bold", tile.variant === "bold" ? "text-white" : "text-gray-800")}>
                     {tile.title}
                   </h4>
-                  <p className={cn("text-xs mt-2", tile.variant === "bold" ? "text-pink-100" : "text-gray-400")}>
+                  <p className={cn("text-xs mt-2", tile.variant === "bold" ? "text-pink-100" : "text-gray-600")}>
                     {tile.description}
                   </p>
                 </div>
@@ -259,15 +257,12 @@ export default function BrandPage() {
 
       <section className="py-16 bg-white border-t border-pink-100">
         <div className="max-w-[1000px] mx-auto px-4 text-center">
-          <h3 className="text-text-dark text-2xl font-serif font-bold mb-6">
+          <h2 className="text-text-dark text-2xl font-serif font-bold mb-6">
             {brand.guidelines.title}
-          </h3>
+          </h2>
           <p className="text-gray-600 leading-relaxed mb-8">
             {brand.guidelines.description}
           </p>
-          <button className="text-primary font-bold text-sm border-b border-primary pb-0.5 hover:opacity-70 transition-opacity">
-            {brand.guidelines.ctaLabel}
-          </button>
         </div>
       </section>
     </main>

@@ -5,6 +5,7 @@ import {
   getStowarzyszeniePageBySlug,
   getStowarzyszeniePages,
 } from "@/lib/content"
+import { pageMetadata } from "@/lib/seo"
 import { renderMarkdown } from "@/lib/markdown"
 
 export const dynamicParams = false
@@ -22,9 +23,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
   const page = getStowarzyszeniePageBySlug(slug)
   if (!page) return {}
-  return {
-    title: `${page.title} | Cheerleaders Krakow`,
-  }
+  return pageMetadata({ title: page.title, path: `/stowarzyszenie/${slug}/` })
 }
 
 export default async function StowarzyszeniePage({ params }: PageProps) {

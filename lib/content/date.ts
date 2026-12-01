@@ -39,6 +39,7 @@ export function formatDateLong(dateString: string, locale: string) {
     return dateString
   }
   return new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -71,17 +72,19 @@ export function formatDateRange(
 
   if (sameMonth) {
     const monthName = new Intl.DateTimeFormat(locale, {
+      timeZone: "UTC",
+      day: "numeric",
       month: "long",
-    }).format(startDate)
+    }).formatToParts(startDate).find((part) => part.type === "month")?.value
     const year = startDate.getUTCFullYear()
     const startDay = startDate.getUTCDate()
     const endDay = endDate.getUTCDate()
 
     if (locale.startsWith("en")) {
-      return `${monthName} ${startDay}-${endDay}, ${year}`
+      return `${monthName} ${startDay}–${endDay}, ${year}`
     }
 
-    return `${startDay}-${endDay} ${monthName} ${year}`
+    return `${startDay}–${endDay} ${monthName} ${year}`
   }
 
   return `${formatDateLong(start, locale)} - ${formatDateLong(end, locale)}`

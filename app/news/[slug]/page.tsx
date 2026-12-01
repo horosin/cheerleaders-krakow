@@ -1,19 +1,13 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-
-import { Icon } from "@/components/icon"
-import {
-  formatDateShort,
-  getAllNewsPosts,
-  getNewsPostBySlug,
-} from "@/lib/content"
+import { ArrowLeft } from "lucide-react"
+import { ArticlePhoto, TextLink } from "@/components/club-ui"
+import { formatDateLong, getAllNewsPosts, getNewsPostBySlug } from "@/lib/content"
 import { renderMarkdown } from "@/lib/markdown"
+import { pageMetadata } from "@/lib/seo"
 
 export const dynamicParams = false
-
-type PageProps = {
-  params: Promise<{ slug: string }>
-}
+type PageProps = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return getAllNewsPosts().map((post) => ({ slug: post.slug }))
@@ -23,65 +17,53 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
   const post = getNewsPostBySlug(slug)
   if (!post) return {}
-  return {
-    title: `${post.title} | Cheerleaders Krakow`,
+  return pageMetadata({
+    title: post.title,
     description: post.excerpt,
-  }
+    image: post.heroImage,
+    path: `/news/${post.slug}/`,
+    publishedTime: post.date,
+  })
 }
 
 export default async function NewsDetailPage({ params }: PageProps) {
   const { slug } = await params
   const post = getNewsPostBySlug(slug)
-
-  if (!post) {
-    notFound()
-  }
+  if (!post) notFound()
 
   const bodyHtml = await renderMarkdown(post.body)
+  const related = getAllNewsPosts().filter((entry) => entry.slug !== slug).slice(0, 2)
 
   return (
     <main>
-      <section className="relative w-full border-b border-pink-100 overflow-hidden py-20 bg-hero-gradient">
-        <div className="absolute inset-0 grain-overlay pointer-events-none z-10" />
-        {post.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={post.heroImage}
-              alt={post.title}
-              className="w-full h-full object-cover opacity-25"
-            />
+      <article>
+        <header className="article-masthead">
+          <div className="club-wrap article-masthead-inner">
+            <Link href="/news/" prefetch={false} className="club-text-link"><ArrowLeft size={17} aria-hidden="true" /> Aktualności</Link>
+            <div className="club-kicker article-date">
+              {post.date && <time dateTime={post.date}>{formatDateLong(post.date, "pl-PL")}</time>}
+              {post.category && <span>{post.category}</span>}
+            </div>
+            <h1 className="club-display">{post.title}</h1>
+            {post.archiveTarget && (
+              <div className="article-archive">
+                <p>To ogłoszenie jest archiwalne.</p>
+                <TextLink href={post.archiveTarget}>Aktualne informacje o zapisach</TextLink>
+              </div>
+            )}
           </div>
-        )}
-        <div className="relative z-20 max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block py-1 px-3 rounded-full bg-white/70 border border-pink-200 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-6 backdrop-blur-sm shadow-sm">
-            {post.category}
-          </span>
-          <h1 className="text-text-dark text-4xl sm:text-5xl md:text-6xl font-serif font-bold leading-[1.1] tracking-tight mb-6 drop-shadow-sm">
-            {post.title}
-          </h1>
-          <p className="text-gray-600 text-sm uppercase tracking-[0.2em]">
-            {formatDateShort(post.date)}
-          </p>
-        </div>
-      </section>
-
-      <section className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-4 lg:px-8">
-          <div
-            className="prose prose-lg max-w-none"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-          />
-          <div className="mt-12">
-            <Link
-              href="/news/"
-              className="inline-flex items-center gap-2 text-primary font-bold text-xs tracking-[0.15em] uppercase hover:gap-3 transition-all"
-            >
-              <Icon name="arrow_back" className="size-4" />
-              Wróć do aktualności
-            </Link>
+        </header>
+        <div className="club-wrap article-grid">
+          <div className="article-main">
+            {post.heroImage && <figure className="article-photo"><ArticlePhoto src={post.heroImage} alt={post.heroImageAlt} /></figure>}
+            <div className="prose club-prose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
           </div>
+          {related.length > 0 && <aside className="article-related">
+            <h2>Przeczytaj także</h2>
+            {related.map((entry) => <TextLink key={entry.slug} href={`/news/${entry.slug}/`}>{entry.title}</TextLink>)}
+          </aside>}
         </div>
-      </section>
+      </article>
     </main>
   )
 }

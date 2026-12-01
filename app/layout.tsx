@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import "./globals.css"
+import { pageMetadata, siteUrl } from "@/lib/seo"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GoogleAnalytics } from "@/components/google-analytics"
@@ -10,9 +11,9 @@ import {
 } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Cheerleaders Krakow",
-  description:
-    "Elegancja, pasja i przyjaźń. Cheerleaders Krakow — stowarzyszenie cheerleadingu w Krakowie.",
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({ title: getSiteConfig().title, path: "/" }),
+  alternates: undefined,
 }
 
 export default function RootLayout({
@@ -35,15 +36,13 @@ export default function RootLayout({
       }
     }
     if (item.autoChildren === "championship") {
-      const [latest, ...older] = championshipNavItems
+      const older = championshipNavItems.slice(1)
       return {
         ...item,
-        label: latest?.label ?? item.label,
-        href: latest?.href ?? item.href,
         children: [
           ...(item.children ?? []),
           ...older.map((entry) => ({
-            label: entry.label,
+            label: entry.year ? String(entry.year) : entry.slug,
             href: entry.href,
           })),
         ],
@@ -51,14 +50,17 @@ export default function RootLayout({
     }
     return item
   })
-  const resolvedSite = { ...site, nav: resolvedNav }
   return (
     <html lang="pl">
-      <body className="min-h-screen bg-background-soft text-text-dark font-sans antialiased selection:bg-primary selection:text-white">
-        <GoogleAnalytics />
-        <SiteHeader site={resolvedSite} />
-        {children}
-        <SiteFooter site={resolvedSite} />
+      <head>
+        {["barlow", "dm-sans"].flatMap((font) => ["latin", "latin-ext"].map((subset) => (
+          <link key={`${font}-${subset}`} rel="preload" href={`/fonts/${font}-${subset}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority={font === "dm-sans" ? "low" : "auto"} />
+        )))}
+      </head>
+      <body className="club-site min-h-screen antialiased">
+        <SiteHeader site={{ title: site.title, nav: resolvedNav, cta: site.cta }} />
+        <div id="tresc" tabIndex={-1}>{children}</div>
+        <SiteFooter site={site} analytics={<GoogleAnalytics hostname={new URL(siteUrl).hostname} />} />
       </body>
     </html>
   )

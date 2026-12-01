@@ -276,6 +276,22 @@ content:
           - name: subtitle
             label: Podtytuł
             type: text
+          - name: image
+            label: Zdjęcie zespołu
+            description: Zostaw puste, aby użyć domyślnego zdjęcia z podium.
+            type: image
+            required: false
+            options:
+              rename: random
+          - name: imageAlt
+            label: Opis zdjęcia
+            description: Krótko opisz, co przedstawia wybrane zdjęcie.
+            type: string
+            required: false
+          - name: imageCaption
+            label: Podpis pod zdjęciem
+            type: string
+            required: false
           - name: primaryCta
             label: Przycisk główny
             type: object
@@ -330,6 +346,43 @@ content:
                 label: Ikona
                 description: "Nazwa ikony z mapy w 'components/icon.tsx'."
                 type: string
+              - name: age
+                label: Wiek przyjmowanych osób
+                type: string
+                required: false
+              - name: schedule
+                label: Harmonogram treningów grupy
+                type: string
+                required: false
+      - name: recruitment
+        label: Informacje dla chętnych
+        description: Treści widoczne na stronie „Dołącz do nas”.
+        type: object
+        required: false
+        fields:
+          - name: age
+            label: Dla kogo
+            type: text
+            required: false
+          - name: visitingHours
+            label: Potwierdzone godziny kontaktu na sali
+            description: Zostaw puste do czasu potwierdzenia przez klub.
+            type: string
+            required: false
+          - name: firstClass
+            label: Informacje o pierwszym treningu
+            type: text
+            required: false
+          - name: firstClassCost
+            label: Koszt pierwszego treningu
+            description: Podaj potwierdzony koszt lub napisz, że pierwsze zajęcia są bezpłatne.
+            type: string
+            required: false
+          - name: dataNoticeUrl
+            label: Zatwierdzona informacja o przetwarzaniu danych
+            description: Link do informacji zatwierdzonej przez klub dla osób korzystających z formularza. Bez niego link do formularza pozostaje ukryty.
+            type: string
+            required: false
       - name: newsSection
         label: Sekcja aktualności
         type: object
@@ -535,6 +588,16 @@ content:
         type: image
         options:
           rename: random
+      - name: heroImageAlt
+        label: Opis zdjęcia
+        description: Krótko opisz, co przedstawia zdjęcie główne.
+        type: string
+        required: false
+      - name: archiveTarget
+        label: Link do aktualnych informacji
+        description: Wypełnij, aby oznaczyć wpis jako archiwalny i skierować czytelników do aktualnych informacji.
+        type: string
+        required: false
       - name: body
         label: Treść
         type: rich-text

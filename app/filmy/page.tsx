@@ -1,14 +1,17 @@
 import { VideoCard } from "@/components/cards"
 import { formatDateLong, getVideos, getVideosIndex } from "@/lib/content"
 
+import { pageMetadata } from "@/lib/seo"
+
+const videosIndex = getVideosIndex()
+export const metadata = pageMetadata({ title: videosIndex.title, description: videosIndex.description, path: "/filmy/" })
+
 export default function VideosPage() {
-  const videosIndex = getVideosIndex()
   const videos = getVideos()
 
   return (
     <main>
       <section className="relative w-full border-b border-pink-100 overflow-hidden py-24 bg-hero-gradient">
-        <div className="absolute inset-0 grain-overlay pointer-events-none z-10" />
         <div className="relative z-20 max-w-5xl mx-auto px-4 text-center">
           <span className="inline-block py-1 px-3 rounded-full bg-white/60 border border-pink-200 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-6 backdrop-blur-sm shadow-sm">
             {videosIndex.eyebrow}
