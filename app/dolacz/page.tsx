@@ -11,9 +11,15 @@ export const metadata = pageMetadata({
 })
 
 export default function JoinPage() {
-  const { ctaBand, recruitment } = getHomePage()
+  const { ctaBand, recruitment, teamsSection } = getHomePage()
   const { contact, socials } = getSiteConfig()
   const instagram = socials?.find((profile) => profile.label.toLowerCase() === "instagram")
+  const teams = teamsSection.teams ?? []
+  const cost = recruitment?.firstClassCost?.trim()
+  const hasGroupDetails = teams.some((team) => team.age?.trim() || team.schedule?.trim())
+  const hasMissingDetails = !cost || !teams.length || teams.some((team) => !team.age?.trim() || !team.schedule?.trim())
+  const unconfirmed = "Do potwierdzenia przez klub"
+
   return (
     <main>
       <section className="club-join-hero">
@@ -24,7 +30,9 @@ export default function JoinPage() {
             <p className="club-lead">{ctaBand.description}</p>
             <div className="club-action-row">
               <Action href={ctaBand.primaryCta.href}>{ctaBand.primaryCta.label}</Action>
-              <TextLink href="#pierwszy-trening">Pierwszy trening</TextLink>
+              {hasMissingDetails
+                ? <TextLink href="/kontakt/">Zapytaj klub</TextLink>
+                : <TextLink href="#pierwszy-trening">Pierwszy trening</TextLink>}
             </div>
           </div>
           <div className="club-join-photo"><PodiumPhoto kind="rekrutacja" priority /></div>
@@ -35,7 +43,7 @@ export default function JoinPage() {
         <div className="join-steps">
           <h2 className="club-heading" id="join-guide-title">Jak zacząć?</h2>
           <ol role="list">
-            <li><span aria-hidden="true">01</span><div><h3>Wypełnij formularz</h3><p>Wyślij zgłoszenie przez formularz zapisów.</p><TextLink href={ctaBand.primaryCta.href}>Otwórz formularz</TextLink></div></li>
+            <li><span aria-hidden="true">01</span><div><h3>Wypełnij formularz</h3><p>Po wysłaniu zgłoszenia następnym krokiem jest kontakt z klubem, żeby ustalić grupę i termin pierwszego treningu.</p></div></li>
             <li><span aria-hidden="true">02</span><div><h3>Zapytaj o grupę</h3><p>{recruitment?.age || "Skontaktuj się z nami, żeby potwierdzić wiek przyjmowanych osób i dobrać grupę."}</p><TextLink href="/zespoly/">Poznaj zespoły</TextLink></div></li>
             <li><span aria-hidden="true">03</span><div><h3>Ustal pierwszy trening</h3><p>{recruitment?.firstClass || "Przed przyjściem skontaktuj się z nami, żeby ustalić termin i dowiedzieć się, co zabrać na pierwsze zajęcia."}</p>{instagram && <TextLink href={instagram.href}>Terminy castingów na Instagramie</TextLink>}</div></li>
           </ol>
@@ -46,8 +54,22 @@ export default function JoinPage() {
             {contact?.addressLines?.map((line) => <span key={line}>{line.replace(/^Treningi:\s*/i, "")}</span>)}
             <span>Sala gimnastyczna</span>
           </address>
+          <h3>Koszt pierwszego treningu</h3>
+          <p>{cost || unconfirmed}</p>
+          <h3>Wiek i harmonogram grup</h3>
+          {hasGroupDetails ? (
+            <dl className="join-group-details">
+              {teams.map((team) => (
+                <div key={team.name}>
+                  <dt>{team.name}</dt>
+                  <dd>Wiek: {team.age?.trim() || unconfirmed}</dd>
+                  <dd>Treningi: {team.schedule?.trim() || unconfirmed}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : <p>{unconfirmed}</p>}
           {recruitment?.visitingHours && <><h3>Kontakt na sali</h3><p>{recruitment.visitingHours}</p><p className="club-small">Godziny, w których można zapytać o zapisy podczas zajęć.</p></>}
-          <TextLink href="/kontakt/">Zadzwoń lub napisz</TextLink>
+          {!hasMissingDetails && <TextLink href="/kontakt/">Zadzwoń lub napisz</TextLink>}
         </aside>
       </section>
     </main>

@@ -3,7 +3,7 @@ import Image from "next/image"
 import { ArrowDownRight, ArrowUpRight, Play } from "lucide-react"
 import { Action, NewsRows, PodiumPhoto, TextLink } from "@/components/club-ui"
 import { JsonLd } from "@/components/json-ld"
-import { formatDateLong, formatDateRange, getAllNewsPosts, getChampionshipContentBySlug, getChampionshipSlugs, getFunding, getHomePage, getSiteConfig } from "@/lib/content"
+import { formatDateLong, formatDateRange, getAllNewsPosts, getChampionshipContentBySlug, getChampionshipSlugs, getFunding, getFeaturedEvent, getHomePage, getSiteConfig } from "@/lib/content"
 import { pageMetadata, siteUrl, socialPhoto } from "@/lib/seo"
 
 const site = getSiteConfig()
@@ -30,11 +30,10 @@ export default function HomePage() {
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(new Date())
   const upcoming = championships.filter(({ page }) => page.dateStart && (page.dateEnd || page.dateStart) >= today).at(-1)
   const championship = upcoming ?? championships[0]
-  const highlight = home.eventHighlight
-  const hasFeaturedEvent = Boolean(highlight?.date && highlight.date >= today)
+  const highlight = getFeaturedEvent(home, today)
   const titleEnd = home.hero.title.lastIndexOf(" ")
   const photoCaption = home.hero.imageCaption || (!home.hero.image ? "Na podium mistrzostw Polski" : undefined)
-  const eventTitle = hasFeaturedEvent ? highlight.title : championship?.page.title
+  const eventTitle = highlight ? highlight.title : championship?.page.title
   const championshipHref = championship && championship.slug !== championships[0]?.slug
     ? `/${championship.slug}/` : "/championship/"
 
@@ -77,11 +76,11 @@ export default function HomePage() {
         <section className="club-event-strip">
           <div className="club-wrap club-event-inner">
             <div>
-              <p className="club-kicker">{hasFeaturedEvent ? highlight.eyebrow : upcoming ? "Nadchodzące zawody" : "Ostatnia edycja"}</p>
+              <p className="club-kicker">{highlight ? highlight.eyebrow : upcoming ? "Nadchodzące zawody" : "Ostatnia edycja"}</p>
               <h2>{eventTitle}</h2>
             </div>
             <div className="club-event-info">
-              {hasFeaturedEvent ? <>
+              {highlight ? <>
                 <time dateTime={highlight.date}>{formatDateLong(highlight.date, "pl-PL")}</time>
                 <span>{[highlight.venue, highlight.location, highlight.time].filter(Boolean).join(" · ")}</span>
               </> : championship && <>
@@ -90,8 +89,8 @@ export default function HomePage() {
               </>}
             </div>
             <div className="club-action-row">
-              <Action secondary href={hasFeaturedEvent ? highlight.primaryCta.href : championshipHref}>{hasFeaturedEvent ? highlight.primaryCta.label : "Informacje o zawodach"}</Action>
-              {hasFeaturedEvent && highlight.secondaryCta?.href && <TextLink href={highlight.secondaryCta.href}>{highlight.secondaryCta.label}</TextLink>}
+              <Action secondary href={highlight ? highlight.primaryCta.href : championshipHref}>{highlight ? highlight.primaryCta.label : "Informacje o zawodach"}</Action>
+              {highlight && highlight.secondaryCta?.href && <TextLink href={highlight.secondaryCta.href}>{highlight.secondaryCta.label}</TextLink>}
             </div>
           </div>
         </section>

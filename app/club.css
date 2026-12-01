@@ -315,6 +315,9 @@ body.club-site {
 .join-practical h3 { font-weight: 850; margin-top: 1rem; }
 .join-practical address span, .club-contact address span, .club-footer address span { display: block; }
 .join-practical .club-text-link { margin-top: .6rem; }
+.join-group-details > div { border-top: 1px solid var(--club-rule); margin-top: .55rem; padding-top: .55rem; }
+.join-group-details dt { font-weight: 800; }
+.join-group-details dd { font-size: .9rem; }
 .club-roster { border-top: 2px solid var(--club-ink); }
 .club-roster li { display: grid; grid-template-columns: 1fr 1.24fr; gap: .35rem 1rem; border-bottom: 1px solid var(--club-rule); padding: 1.05rem .3rem; }
 .club-roster h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
@@ -401,7 +404,7 @@ body.club-site {
   .club-wordmark { gap: .4rem; }
   .club-mark { width: 27px; height: 27px; }
   .club-hero-grid, .club-join-hero-grid, .club-join-inner, .join-guide, .article-grid, .champ-grid { grid-template-columns: minmax(0, 1fr); }
-  .club-hero .club-display { font-size: clamp(2.6rem, 13.2vw, 6.3rem); }
+  .club-hero .club-display { font-size: clamp(2.2rem, 11.6vw, 5.5rem); line-height: 1.04; }
   .club-heading { font-size: clamp(2.5rem, 9.2vw, 4.2rem); }
   .club-hero-photo img { aspect-ratio: 1.29; }
   .club-event-inner { grid-template-columns: 1fr; }

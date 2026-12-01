@@ -347,11 +347,11 @@ content:
                 description: "Nazwa ikony z mapy w 'components/icon.tsx'."
                 type: string
               - name: age
-                label: Wiek grupy
+                label: Wiek przyjmowanych osób
                 type: string
                 required: false
               - name: schedule
-                label: Godziny treningów grupy
+                label: Harmonogram treningów grupy
                 type: string
                 required: false
       - name: recruitment
@@ -371,6 +371,11 @@ content:
           - name: firstClass
             label: Informacje o pierwszym treningu
             type: text
+            required: false
+          - name: firstClassCost
+            label: Koszt pierwszego treningu
+            description: Podaj potwierdzony koszt lub napisz, że pierwsze zajęcia są bezpłatne.
+            type: string
             required: false
       - name: newsSection
         label: Sekcja aktualności

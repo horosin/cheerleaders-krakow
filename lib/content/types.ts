@@ -42,6 +42,7 @@ export type HomePage = {
     age?: string
     visitingHours?: string
     firstClass?: string
+    firstClassCost?: string
   }
   hero: {
     title: string

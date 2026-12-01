@@ -2,10 +2,11 @@
 title: Nabór do grup turniejowych
 date: 2026-04-19
 category: Nabory
-excerpt: Zdobądź z nami szczyty i dołącz do drużyny Wicemistrzyń Polski 2026
+excerpt: Zdobądź z nami szczyty i dołącz do drużyny wicemistrzyń Polski
 heroImage: /uploads/cheer.jpg
 ---
-**Zdobądź z nami szczyty i dołącz do drużyny Wicemistrzyń Polski 2025**  
+**Zdobądź z nami szczyty i dołącz do drużyny wicemistrzyń Polski**
+
 **Poszukujemy nowych pełnych energii osób w wieku od 5 lat do 30+, które chcą:**  
 - rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne   
 - występować na turniejach i pokazach sportowych  
