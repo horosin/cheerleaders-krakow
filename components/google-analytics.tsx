@@ -46,7 +46,7 @@ function savedPreference() {
   try {
     return localStorage.getItem(analyticsPreference)
   } catch {
-    return null
+    return undefined
   }
 }
 
@@ -56,12 +56,21 @@ export function GoogleAnalytics({ hostname }: { hostname: string }) {
   const preference = useRef<string | null>(null)
 
   useEffect(() => {
-    preference.current = savedPreference()
-    if (checkbox.current) checkbox.current.checked = preference.current === "yes"
-  }, [])
+    const refresh = () => {
+      const saved = savedPreference()
+      if (saved !== undefined) preference.current = saved
+      if (checkbox.current) checkbox.current.checked = preference.current === "yes"
+      syncAnalytics(hostname, preference.current)
+    }
 
-  useEffect(() => {
-    syncAnalytics(hostname, preference.current)
+    const onStorage = (event: StorageEvent) => {
+      if (event.storageArea === window.localStorage &&
+        (event.key === analyticsPreference || event.key === null)) refresh()
+    }
+
+    window.addEventListener("storage", onStorage)
+    refresh()
+    return () => window.removeEventListener("storage", onStorage)
   }, [hostname, pathname])
 
   return (

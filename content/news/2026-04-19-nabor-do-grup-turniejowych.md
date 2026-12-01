@@ -6,18 +6,21 @@ excerpt: Archiwalna informacja o naborze z kwietnia 2026. Aktualne informacje o 
 heroImage: /uploads/cheer.jpg
 archiveTarget: /dolacz/
 ---
-**Nabór dotyczył osób, które chciały:**
-- rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne   
-- występować na turniejach i pokazach sportowych  
-- przeżywać niesamowite emocje w zgranym zespole
+## Kogo dotyczył nabór?
 
-  
-**CO OFERUJEMY**  
--profesjonalne treningi  prowadzone przez  wykwalifikowanych instruktorów  
--możliwość startów w zawodach krajowych i zagranicznych  
-- przyjazną, motywująca atmosferę i niezapomniane wspomnienia   
-- udział w obozach sportowych- letnim i zimowym
+Nabór dotyczył osób, które chciały:
 
-  
-**MIEJSCE TRENINGÓW**  
-os. Kalinowe 18 - sala gimnastyczna
+- rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne,
+- występować na turniejach i pokazach sportowych,
+- przeżywać sportowe emocje w zespole.
+
+## Co obejmowała oferta?
+
+- Treningi prowadzone przez wykwalifikowanych instruktorów.
+- Możliwość startu w zawodach krajowych i zagranicznych.
+- Trening w przyjaznej, motywującej atmosferze.
+- Udział w letnim i zimowym obozie sportowym.
+
+## Gdzie odbywały się treningi?
+
+Sala gimnastyczna na os. Kalinowym 18.

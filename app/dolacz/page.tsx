@@ -21,7 +21,7 @@ function SignupDetail({ label, missing, children }: { label: string; missing: bo
       <dt>{label}</dt>
       <dd>
         {children}
-        {missing && <div className="join-unconfirmed"><span>Do potwierdzenia przez klub</span><TextLink href="/kontakt/">Zapytaj klub<span className="sr-only"> o {label.toLowerCase()}</span></TextLink></div>}
+        {missing && <p>Do potwierdzenia przez klub</p>}
       </dd>
     </div>
   )
@@ -36,6 +36,7 @@ export default function JoinPage() {
   const notice = approvedNotice(recruitment?.dataNoticeUrl)
   const ages = teams.filter((team) => team.age?.trim())
   const schedules = teams.filter((team) => team.schedule?.trim())
+  const missingDetails = !teams.length || ages.length !== teams.length || schedules.length !== teams.length || !cost
 
   return (
     <main className="club-warm club-join-page">
@@ -56,14 +57,12 @@ export default function JoinPage() {
             </dl>
             <div className="club-action-row">
               {notice ? <Action href={ctaBand.primaryCta.href}>{ctaBand.primaryCta.label}</Action> :
-                <>
-                  <button className="club-action" type="button" disabled>{ctaBand.primaryCta.label}</button>
-                  <TextLink href="/kontakt/">Zadzwoń lub napisz</TextLink>
-                </>}
+                <Action href="/kontakt/">Zadzwoń lub napisz</Action>}
+              {notice && missingDetails && <TextLink href="/kontakt/">Zapytaj klub</TextLink>}
             </div>
             <p className="club-small join-form-note">
-              Formularz Google Forms.{" "}
-              {notice ? <a href={notice}>Informacja o przetwarzaniu danych</a> : "Zapisy przez formularz ruszą, gdy klub udostępni zatwierdzoną informację o przetwarzaniu danych."}
+              {notice ? <>Formularz Google Forms. <a href={notice}>Informacja o przetwarzaniu danych</a></> :
+                "Zapisy przez Google Forms będą dostępne po udostępnieniu przez klub zatwierdzonej informacji o przetwarzaniu danych."}
             </p>
           </div>
           <div className="club-join-photo"><PodiumPhoto kind="rekrutacja" priority /></div>
@@ -76,7 +75,7 @@ export default function JoinPage() {
           <ol role="list">
             <li><span aria-hidden="true">01</span><div><h3>{notice ? "Wypełnij formularz" : "Skontaktuj się z klubem"}</h3><p>{notice ? "Po wysłaniu zgłoszenia następnym krokiem jest kontakt z klubem, żeby ustalić grupę i termin pierwszego treningu." : "Zapytaj klub, jak zgłosić się na pierwszy trening."}</p></div></li>
             <li><span aria-hidden="true">02</span><div><h3>Zapytaj o grupę</h3><p>{recruitment?.age || "Skontaktuj się z nami, żeby potwierdzić wiek przyjmowanych osób i dobrać grupę."}</p><TextLink href="/zespoly/">Poznaj zespoły</TextLink></div></li>
-            <li><span aria-hidden="true">03</span><div><h3>Ustal pierwszy trening</h3><p>{recruitment?.firstClass || "Przed przyjściem skontaktuj się z nami, żeby ustalić termin i dowiedzieć się, co zabrać na pierwsze zajęcia."}</p>{instagram && <TextLink href={instagram.href}>Terminy castingów na Instagramie</TextLink>}</div></li>
+            <li><span aria-hidden="true">03</span><div><h3>Ustal pierwszy trening</h3><p>{recruitment?.firstClass || "Przed przyjściem skontaktuj się z nami, żeby ustalić termin i dowiedzieć się, co zabrać na pierwsze zajęcia."}</p>{instagram && <TextLink href={instagram.href}>Profil klubu na Instagramie</TextLink>}</div></li>
           </ol>
         </div>
         <aside className="join-practical">
@@ -86,7 +85,7 @@ export default function JoinPage() {
             <span>Sala gimnastyczna</span>
           </address>
           {recruitment?.visitingHours?.trim() && <><h3>Kontakt na sali</h3><p>{recruitment.visitingHours}</p></>}
-          <TextLink href="/kontakt/">Zadzwoń lub napisz</TextLink>
+
         </aside>
       </section>
     </main>

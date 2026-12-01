@@ -28,9 +28,6 @@ teamsSection:
     - name: Show Dance II
       coach: Dorota Krzysztofik
       icon: celebration
-recruitment:
-  age: Nabór obejmuje dzieci, młodzież i dorosłych. Zapytaj nas o minimalny
-    wiek przyjmowanych osób i dobór grupy.
 newsSection:
   eyebrow: Bądź na bieżąco
   title: Aktualności

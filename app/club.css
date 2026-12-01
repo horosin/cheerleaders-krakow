@@ -356,11 +356,9 @@ body.club-site {
 .club-join-page .join-practical { border-top: 1px solid var(--club-rule); border-radius: .85rem; }
 .club-join-page .club-join-photo img { height: auto; aspect-ratio: auto; }
 .join-signup-details { margin-top: 1.25rem; border-top: 1px solid var(--club-rule); }
-.join-signup-details > div { padding: .62rem 0 .18rem; border-bottom: 1px solid var(--club-rule); }
+.join-signup-details > div { padding: .62rem 0; border-bottom: 1px solid var(--club-rule); }
 .join-signup-details dt { font-weight: 750; }
 .join-signup-details dd { font-size: .9rem; color: var(--club-muted); }
-.join-unconfirmed { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; }
-.join-unconfirmed .club-text-link { color: var(--club-accent); font-size: .9rem; }
 .join-form-note { margin-top: .5rem; max-width: 48ch; line-height: 1.5; }
 .join-form-note a { text-decoration: underline; text-underline-offset: .15em; }
 .club-site .club-action:disabled { background: var(--club-blush); color: var(--club-muted); border-color: var(--club-rule); cursor: not-allowed; }
