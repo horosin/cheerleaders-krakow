@@ -27,7 +27,7 @@ export function PodiumPhoto({ kind = "podium", priority = false, alt }: {
   priority?: boolean
   alt?: string
 }) {
-  const height = kind === "podium" ? 953 : 810
+  const height = kind === "podium" ? 1100 : 810
   const srcSet = [480, 672, 800, 1200].map((width) => `/photos/${kind}-${width}.webp ${width}w`).join(", ")
   const sizes = "(max-width: 760px) calc(100vw - 36px), (max-width: 1350px) 55vw, 740px"
   return (

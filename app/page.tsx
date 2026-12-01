@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowDownRight, ArrowUpRight, Play } from "lucide-react"
+import { ArrowUpRight, CalendarDays, Play } from "lucide-react"
 import { Action, NewsRows, PodiumPhoto, TextLink } from "@/components/club-ui"
 import { JsonLd } from "@/components/json-ld"
 import { formatDateLong, formatDateRange, getAllNewsPosts, getChampionshipContentBySlug, getChampionshipSlugs, getFunding, getFeaturedEvent, getHomePage, getSiteConfig } from "@/lib/content"
@@ -38,7 +38,7 @@ export default function HomePage() {
     ? `/${championship.slug}/` : "/championship/"
 
   return (
-    <main>
+    <main className="club-home">
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": ["SportsTeam", "Organization"],
@@ -55,7 +55,7 @@ export default function HomePage() {
       <section className="club-hero">
         <div className="club-wrap club-hero-grid">
           <div className="club-hero-copy">
-            <p className="club-kicker"><ArrowDownRight size={17} aria-hidden="true" /> Cheerleading sportowy</p>
+            <p className="club-hero-category">Cheerleading sportowy</p>
             <h1 className="club-display">{titleEnd < 0 ? home.hero.title : <>{home.hero.title.slice(0, titleEnd)} <em>{home.hero.title.slice(titleEnd + 1)}</em></>}</h1>
             <p className="club-lead">{home.hero.subtitle}</p>
             <div className="club-action-row">
@@ -73,11 +73,14 @@ export default function HomePage() {
       </section>
 
       {eventTitle && (
-        <section className="club-event-strip">
-          <div className="club-wrap club-event-inner">
-            <div>
-              <p className="club-kicker">{highlight ? highlight.eyebrow : upcoming ? "Nadchodzące zawody" : "Ostatnia edycja"}</p>
-              <h2>{eventTitle}</h2>
+        <section className="club-wrap club-event-strip" aria-labelledby="home-event">
+          <div className="club-event-inner">
+            <div className="club-event-heading">
+              <CalendarDays size={23} strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <p className="club-kicker">{highlight ? highlight.eyebrow : upcoming ? "Nadchodzące zawody" : "Ostatnia edycja"}</p>
+                <h2 id="home-event">{eventTitle}</h2>
+              </div>
             </div>
             <div className="club-event-info">
               {highlight ? <>
@@ -89,7 +92,7 @@ export default function HomePage() {
               </>}
             </div>
             <div className="club-action-row">
-              <Action secondary href={highlight ? highlight.primaryCta.href : championshipHref}>{highlight ? highlight.primaryCta.label : "Informacje o zawodach"}</Action>
+              <TextLink href={highlight ? highlight.primaryCta.href : championshipHref}>{highlight ? highlight.primaryCta.label : "Informacje o zawodach"}</TextLink>
               {highlight && highlight.secondaryCta?.href && <TextLink href={highlight.secondaryCta.href}>{highlight.secondaryCta.label}</TextLink>}
             </div>
           </div>

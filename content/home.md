@@ -1,7 +1,7 @@
 ---
 hero:
   title: Cheerleaders Kraków
-  subtitle: Kształtujemy scenę polskiego cheerleadingu już od 25 lat
+  subtitle: Trenujemy cheerleading w Krakowie od 25 lat. Łączymy taniec, gimnastykę i akrobatykę.
   primaryCta:
     label: Dołącz do nas
     href: /dolacz/
