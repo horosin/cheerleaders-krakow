@@ -5,13 +5,22 @@ import { getChampionshipContentBySlug } from "@/lib/content"
 import { renderMarkdown } from "@/lib/markdown"
 
 export async function renderChampionshipPageBySlug(slug: string) {
-  const plContent = getChampionshipContentBySlug(slug, "pl")
-  const enContent = getChampionshipContentBySlug(slug, "en")
+  const content = getChampionshipContentBySlug(slug)
+  if (!content) return null
 
-  if (!plContent || !enContent) {
-    return null
+  if (content.redirectUrl !== undefined) {
+    // GitHub Pages serves static HTML, so the redirect must work without a server.
+    return (
+      <main className="px-4 py-16 text-center">
+        <meta httpEquiv="refresh" content={`0;url=${content.redirectUrl}`} />
+        <a className="font-semibold underline" href={content.redirectUrl}>
+          {content.redirectUrl}
+        </a>
+      </main>
+    )
   }
 
+  const { pl: plContent, en: enContent } = content
   const plRichTextHtml = plContent.page.richText
     ? await renderMarkdown(plContent.page.richText)
     : ""
