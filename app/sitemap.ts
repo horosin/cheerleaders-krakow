@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 import {
   getAllNewsPosts,
-  getChampionshipSlugs,
+  getChampionshipNavItems,
   getPozostalePages,
   getStowarzyszeniePages,
 } from "@/lib/content"
@@ -29,13 +29,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/news/",
-    "/championship/",
     "/filmy/",
     "/finansowanie/",
     "/marka/",
   ]
 
-  const championshipRoutes = getChampionshipSlugs().map((slug) => `/${slug}/`)
+  const championships = getChampionshipNavItems()
+  const championshipRoutes = championships
+    .map(({ href }) => href)
+    .filter((href) => href.startsWith("/"))
+  if (championships[0]?.href.startsWith("/")) {
+    championshipRoutes.unshift("/championship/")
+  }
   const newsRoutes = getAllNewsPosts().map((post) => `/news/${post.slug}/`)
   const stowarzyszenieRoutes = getStowarzyszeniePages().map(
     (page) => `/stowarzyszenie/${page.slug}/`

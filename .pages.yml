@@ -557,6 +557,11 @@ content:
         description: "Adres strony i nazwa pliku, np. 'championship-2026'. Używaj małych liter, cyfr i myślników."
         type: string
         pattern: "^[a-z0-9-]+$"
+      - name: redirectUrl
+        label: Przekierowanie na stronę wydarzenia
+        description: "Opcjonalny adres HTTPS dla obu języków. Zostaw puste, aby wyświetlić treść tej edycji."
+        type: string
+        pattern: "^(https://.+)?$"
       - name: pl
         label: Wersja PL
         type: object

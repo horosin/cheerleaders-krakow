@@ -53,7 +53,9 @@ type ChampionshipLocalizedContent = ChampionshipPage & {
   sections?: ChampionshipSection[] | FixedChampionshipSections
 }
 
-type ChampionshipRecord = Record<"pl" | "en", ChampionshipLocalizedContent>
+type ChampionshipRecord = Record<"pl" | "en", ChampionshipLocalizedContent> & {
+  redirectUrl?: string
+}
 
 type ChampionshipFileEntry = {
   slug: string
@@ -147,6 +149,9 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
       const { data } = readMarkdownFile<ChampionshipRecord>(
         path.join(dirPath, file)
       )
+      if (data.redirectUrl && new URL(data.redirectUrl).protocol !== "https:") {
+        throw new Error(`Championship redirect must use HTTPS in ${file}`)
+      }
       const parsedYearFromDate = data.pl?.dateStart
         ? Number(data.pl.dateStart.slice(0, 4))
         : null
@@ -237,31 +242,28 @@ export function getLatestChampionshipSlug(): string | null {
 export function getChampionshipNavItems() {
   return getChampionshipEntries().map((entry) => ({
     slug: entry.slug,
-    href: `/${entry.slug}/`,
+    href: entry.data.redirectUrl || `/${entry.slug}/`,
     year: entry.year,
     label: entry.year ? `Championship ${entry.year}` : entry.slug,
   }))
 }
 
-export function getChampionshipContentBySlug(
-  slug: string,
-  lang: "pl" | "en"
-) {
+export function getChampionshipContentBySlug(slug: string) {
   const entry = getChampionshipEntries().find((item) => item.slug === slug)
   if (!entry) return null
-  return normalizeChampionshipContent(entry.data[lang])
+  if (entry.data.redirectUrl) return { redirectUrl: entry.data.redirectUrl }
+  return {
+    pl: normalizeChampionshipContent(entry.data.pl),
+    en: normalizeChampionshipContent(entry.data.en),
+  }
 }
 
 export function getChampionshipContent(lang: "pl" | "en") {
-  const latestSlug = getLatestChampionshipSlug()
-  if (!latestSlug) {
+  const [latest] = getChampionshipEntries()
+  if (!latest) {
     throw new Error("Missing championship content files.")
   }
-  const content = getChampionshipContentBySlug(latestSlug, lang)
-  if (!content) {
-    throw new Error(`Championship content not found for slug: ${latestSlug}`)
-  }
-  return content
+  return normalizeChampionshipContent(latest.data[lang])
 }
 
 export function getVideosIndex(): VideoIndex {
