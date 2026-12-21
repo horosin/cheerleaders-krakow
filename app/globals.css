@@ -185,16 +185,7 @@
 }
 
 .bg-hero-gradient {
-  background-image:
-    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(246, 185, 59, 0.22), transparent 70%),
-    radial-gradient(ellipse 60% 70% at 10% 90%, rgba(236, 72, 153, 0.2), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #fff0f5 45%, #fbd5e8 100%);
-}
-
-/* Screen-print halftone dots. Colour via `color`, fade via mask. */
-.halftone {
-  background-image: radial-gradient(currentColor 1.4px, transparent 1.6px);
-  background-size: 11px 11px;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fff0f5 40%, #fce7f3 100%);
 }
 
 /* Original logo, inked via CSS mask (see components/brand-logo.tsx) */
@@ -209,33 +200,15 @@
   -webkit-mask-position: center;
 }
 
-.brand-logo-misprint {
-  transform: translate(var(--misprint, 2px), calc(var(--misprint, 2px) * 0.75));
-  opacity: 0.9;
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.group:hover .brand-logo-misprint,
-.group:focus-visible .brand-logo-misprint {
-  transform: translate(calc(var(--misprint, 2px) * 2), calc(var(--misprint, 2px) * 1.5));
-}
-
 /* Masks paint with background-color, which forced-colors mode would drop. */
 @media (forced-colors: active) {
   .brand-logo-layer {
     forced-color-adjust: none;
     background-color: CanvasText !important;
   }
-  .brand-logo-misprint {
-    display: none;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .brand-logo-misprint {
-    transition: none;
-  }
-}
+
 
 .shining-badge {
   background-size: 200% auto;

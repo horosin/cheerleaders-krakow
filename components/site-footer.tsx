@@ -20,19 +20,13 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-pink-100/75 border-t-4 border-primary pt-20 pb-12 mt-auto">
-      <div
-        aria-hidden
-        className="halftone absolute -top-16 -right-16 h-[380px] w-[560px] text-primary/30 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
-      />
       <div className="relative max-w-[1280px] mx-auto px-4 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="flex flex-col gap-6">
             <Link href="/" className="group block w-[220px] rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
               <BrandLogo
                 ink="#fce7f3"
-                misprint="var(--primary)"
                 label={site.title}
-                className="[--misprint:2.5px]"
               />
             </Link>
             <p className="text-pink-100/70 text-sm leading-relaxed max-w-xs">

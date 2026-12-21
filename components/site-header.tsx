@@ -67,9 +67,8 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           className="group relative h-full w-[140px] lg:w-[184px] shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <BrandLogo
-            misprint="var(--primary)"
             label={site.title}
-            className="pointer-events-none absolute left-0 top-1 w-full [--misprint:1px] lg:[--misprint:1.5px]"
+            className="pointer-events-none absolute left-0 top-1 w-full"
           />
         </Link>
         <div className="hidden xl:flex flex-1 justify-end gap-6 items-center">

@@ -21,10 +21,6 @@ export function TeamCard({
       style={{ "--team": accent } as React.CSSProperties}
       className="snap-start shrink-0 w-[260px] flex flex-col items-center justify-center p-10 rounded-2xl border border-[color-mix(in_srgb,var(--team)_18%,transparent)] bg-[color-mix(in_srgb,var(--team)_9%,white)] hover:bg-[color-mix(in_srgb,var(--team)_65%,#2a0b1d)] hover:border-transparent hover:shadow-xl hover:shadow-[color-mix(in_srgb,var(--team)_30%,transparent)] motion-safe:hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
     >
-      <div
-        aria-hidden
-        className="halftone absolute -top-6 -right-6 size-28 text-(--team) opacity-25 group-hover:text-white group-hover:opacity-20 transition-colors [mask-image:radial-gradient(closest-side,black,transparent)]"
-      />
       <div className="mb-6 transform motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6 transition-transform duration-500">
         <Icon
           name={icon}

@@ -24,14 +24,6 @@ export default function HomePage() {
   return (
     <main>
       <section className="relative w-full border-b border-pink-100 overflow-hidden min-h-[600px] lg:min-h-[85vh] flex items-center justify-center bg-hero-gradient">
-        <div
-          aria-hidden
-          className="halftone absolute -top-10 -right-10 h-[420px] w-[520px] text-marigold/40 sm:text-marigold/60 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
-        />
-        <div
-          aria-hidden
-          className="halftone absolute -bottom-16 -left-16 h-[380px] w-[560px] text-primary/35 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
-        />
         <div className="relative z-20 flex flex-col gap-8 w-full min-w-0 max-w-5xl px-4 text-center">
           <div className="flex flex-col items-center">
             <h1 className="text-text-dark text-[min(15vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-[7rem] font-serif font-bold leading-[0.95] tracking-tight mb-6 drop-shadow-sm">
@@ -119,14 +111,6 @@ export default function HomePage() {
       </section>
 
       <section className="bg-ink text-white py-20 relative overflow-hidden">
-        <div
-          aria-hidden
-          className="halftone absolute -top-12 -left-12 h-[360px] w-[520px] text-primary/40 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
-        />
-        <div
-          aria-hidden
-          className="halftone absolute -bottom-12 -right-12 h-[340px] w-[480px] text-marigold/35 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
-        />
         <div className="max-w-[1000px] mx-auto px-4 lg:px-10 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-marigold/40 w-fit mx-auto mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-marigold animate-pulse motion-reduce:animate-none" />
@@ -228,10 +212,6 @@ export default function HomePage() {
 
       <section id="kontakt" className="bg-primary py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary to-[#be185d]" />
-        <div
-          aria-hidden
-          className="halftone absolute inset-y-0 right-0 w-1/2 text-white/15 pointer-events-none [mask-image:linear-gradient(to_left,black,transparent)]"
-        />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
         <div className="max-w-[960px] mx-auto px-4 text-center relative z-10">
