@@ -32,18 +32,9 @@ newsSection:
   ctaLabel: Archiwum
   ctaHref: /news/
 eventHighlight:
-  eyebrow: Nadchodzące wydarzenie
-  title: International Cheerleading Championship in Krakow
-  date: 2026-03-07
-  time: "Start zawodów: 10:00"
-  location: Suche Stawy
-  venue: Hala Widowiskowo-Sportowa
-  primaryCta:
-    label: Zarejestruj się
-    href: /championship/
-  secondaryCta:
-    label: Więcej informacji
-    href: /championship/
+  infoLabel: Informacje o zawodach
+  registrationLabel: Jak zgłosić drużynę?
+  englishLabel: ICCK in English
 videoHighlight:
   eyebrow: Wideorelacja
   title: Mistrzostwa w Krakowie

@@ -1,15 +1,15 @@
 ---
 slug: championship-2024
 pl:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "Archiwum ICCK"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
   subtitle: "Kraków, 9 marca 2024"
   dateStart: "2024-03-09"
   dateEnd: "2024-03-09"
   location: "Kraków"
   ctas:
-    - label: "Archiwum wideo"
-      href: "/filmy/"
+    - label: "Regulamin 2024 (PDF)"
+      href: "https://www.mdkkorczak.pl/wp-content/uploads/2024/02/Regulamin-GPP-PSCh-2024-zawody-Krakow-9.03.2024.pdf"
       variant: "secondary"
   sidebarHelp:
     title: "Archiwum 2024"
@@ -34,6 +34,11 @@ pl:
       body: |
         Materiały i kontakty organizacyjne z edycji 2024.
       cards:
+        - title: "Regulamin zawodów 2024"
+          description: "Polska wersja regulaminu Grand Prix Polski PSCh w Krakowie."
+          href: "https://www.mdkkorczak.pl/wp-content/uploads/2024/02/Regulamin-GPP-PSCh-2024-zawody-Krakow-9.03.2024.pdf"
+          meta: "PDF"
+          icon: "gavel"
         - title: "Kontakt: a.polatowska-zegar@psch.pl"
           description: "Kontakt organizacyjny (PSCh)."
           href: "mailto:a.polatowska-zegar@psch.pl"
@@ -64,18 +69,17 @@ pl:
 
     ### Archiwum
 
-    Część historycznych materiałów z tej edycji może być dostępna wyłącznie przez linki archiwalne lub kontakt z organizatorem.
-
+    [Regulamin i kontakty organizacyjne](#files) znajdziesz w materiałach z zawodów.
 en:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
   subtitle: "Kraków, March 9, 2024"
   dateStart: "2024-03-09"
   dateEnd: "2024-03-09"
   location: "Kraków"
   ctas:
-    - label: "Video archive"
-      href: "/filmy/"
+    - label: "2024 rules (PDF, Polish)"
+      href: "https://www.mdkkorczak.pl/wp-content/uploads/2024/02/Regulamin-GPP-PSCh-2024-zawody-Krakow-9.03.2024.pdf"
       variant: "secondary"
   sidebarHelp:
     title: "2024 archive"
@@ -100,6 +104,11 @@ en:
       body: |
         Materials and organizer contacts from the 2024 edition.
       cards:
+        - title: "2024 competition rules"
+          description: "Rules for the Kraków round of the Polish Grand Prix, in Polish."
+          href: "https://www.mdkkorczak.pl/wp-content/uploads/2024/02/Regulamin-GPP-PSCh-2024-zawody-Krakow-9.03.2024.pdf"
+          meta: "PDF"
+          icon: "gavel"
         - title: "Contact: a.polatowska-zegar@psch.pl"
           description: "Organizer contact (PSCh)."
           href: "mailto:a.polatowska-zegar@psch.pl"
@@ -130,5 +139,5 @@ en:
 
     ### Archive note
 
-    Some historical documents from this edition may only be available via archived links or direct organizer contact.
+    See [files and documents](#files) for the competition rules and organiser contacts.
 ---

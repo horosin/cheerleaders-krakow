@@ -4,11 +4,13 @@ export type NavItem = {
   badge?: string
   children?: NavItemChild[]
   autoChildren?: string
+  archive?: NavItemChild[]
 }
 
 export type NavItemChild = {
   label: string
   href: string
+  lang?: "en"
 }
 
 export type SiteConfig = {
@@ -58,14 +60,9 @@ export type HomePage = {
     ctaHref: string
   }
   eventHighlight: {
-    eyebrow: string
-    title: string
-    date: string
-    time: string
-    location: string
-    venue: string
-    primaryCta: { label: string; href: string }
-    secondaryCta: { label: string; href: string }
+    infoLabel: string
+    registrationLabel: string
+    englishLabel: string
   }
   videoHighlight: {
     eyebrow: string

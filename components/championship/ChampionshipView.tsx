@@ -4,7 +4,6 @@ import * as React from "react"
 import Link from "next/link"
 
 import type { ChampionshipPage, ChampionshipSection } from "@/lib/content/types"
-import { formatDateRange } from "@/lib/content/date"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
 import { IntroRibbon } from "@/components/club-ribbon"
@@ -12,6 +11,7 @@ import { IntroRibbon } from "@/components/club-ribbon"
 type SectionView = ChampionshipSection & { bodyHtml: string }
 
 type ChampionshipPageView = ChampionshipPage & {
+  dateLabel: string
   richTextHtml?: string
 }
 
@@ -23,6 +23,7 @@ type ChampionshipContent = {
 type ChampionshipViewProps = {
   pl: ChampionshipContent
   en: ChampionshipContent
+  currentEdition: { label: string; href: string; englishUrl?: string } | null
 }
 
 function getYouTubeEmbedUrl(videoUrl?: string) {
@@ -53,19 +54,21 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
   }
 }
 
-export function ChampionshipView({ pl, en }: ChampionshipViewProps) {
+export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewProps) {
   const [lang, setLang] = React.useState<"pl" | "en">("pl")
   const [copiedAddressSection, setCopiedAddressSection] = React.useState<
     string | null
   >(null)
   const active = lang === "pl" ? pl : en
-  const locale = lang === "pl" ? "pl-PL" : "en-US"
+  const ctas = active.page.ctas ?? []
   const moreLabel = lang === "pl" ? "Więcej" : "More"
   const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
-  const videoComingSoonLabel =
-    lang === "pl"
-      ? "Wideorelacja będzie dostępna wkrótce."
-      : "Video coverage will be available soon."
+  const videoUnavailableLabel = currentEdition
+    ? (lang === "pl" ? "W archiwum tej edycji nie ma nagrania." : "No video is available in this edition’s archive.")
+    : (lang === "pl" ? "Wideorelacja będzie dostępna wkrótce." : "Video coverage will be available soon.")
+  const currentHref = lang === "en" && currentEdition?.englishUrl
+    ? currentEdition.englishUrl
+    : currentEdition?.href
   const openOnYoutubeLabel =
     lang === "pl" ? "Otwórz na YouTube" : "Open on YouTube"
   const addressLabel = lang === "pl" ? "Adres" : "Address"
@@ -141,21 +144,33 @@ export function ChampionshipView({ pl, en }: ChampionshipViewProps) {
           )}
           <h1 className="page-title max-w-5xl lg:w-[74vw]">
             {active.page.title}
-            <span className="mt-3 block text-primary">{active.page.subtitle}</span>
+            <span className="mt-3 block text-2xl text-primary min-[360px]:text-[28px] sm:text-[0.85em]">
+              {active.page.subtitle}
+            </span>
           </h1>
-          <div className="flex flex-wrap items-center justify-center gap-4 font-medium sm:gap-8">
-            <span className="flex items-center gap-2">
-              <Icon name="calendar_month" className="size-5 text-primary" />
-              {formatDateRange(active.page.dateStart, active.page.dateEnd, locale)}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icon name="location_on" className="size-5 text-primary" />
-              {active.page.location}
-            </span>
-          </div>
-          {active.page.ctas.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-4">
-              {active.page.ctas.map((cta) => (
+          {!currentEdition && (
+            <div className="flex flex-wrap items-center justify-center gap-4 font-medium sm:gap-8">
+              <span className="flex items-center gap-2">
+                <Icon name="calendar_month" className="size-5 text-primary" />
+                {active.page.dateLabel}
+              </span>
+              <span className="flex items-center gap-2">
+                <Icon name="location_on" className="size-5 text-primary" />
+                {active.page.location}
+              </span>
+            </div>
+          )}
+          {(currentEdition || ctas.length > 0) && (
+            <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              {currentEdition && currentHref && (
+                <Button asChild size="lg">
+                  <a href={currentHref}>
+                    {lang === "pl" ? `Zawody ${currentEdition.label}` : `${currentEdition.label} event details`}
+                    <Icon name={currentHref.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-5" />
+                  </a>
+                </Button>
+              )}
+              {ctas.map((cta) => (
                 <Button
                   key={cta.label}
                   asChild
@@ -165,7 +180,7 @@ export function ChampionshipView({ pl, en }: ChampionshipViewProps) {
                   <a href={cta.href}>
                     {cta.label}
                     <Icon
-                      name={cta.variant === "primary" ? "arrow_forward" : "play_circle"}
+                      name={cta.href.startsWith("https://") ? "arrow_outward" : "arrow_forward"}
                       className="size-5"
                     />
                   </a>
@@ -352,7 +367,7 @@ export function ChampionshipView({ pl, en }: ChampionshipViewProps) {
                 </div>
               ) : (
                 <div className="rounded-xl border bg-white p-6">
-                  <p className="text-base text-text-dark">{videoComingSoonLabel}</p>
+                  <p className="text-base text-text-dark">{videoUnavailableLabel}</p>
                 </div>
               )}
             </section>

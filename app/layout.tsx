@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import {
-  getChampionshipNavItems,
+  getChampionshipOverview,
   getPozostalePages,
   getSiteConfig,
 } from "@/lib/content"
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   const site = getSiteConfig()
   const pozostalePages = getPozostalePages()
-  const championshipNavItems = getChampionshipNavItems()
+  const championship = getChampionshipOverview()
   const resolvedNav = site.nav.map((item) => {
     if (item.autoChildren === "pozostale") {
       const dynamicChildren = pozostalePages.map((page) => ({
@@ -36,24 +36,35 @@ export default function RootLayout({
         children: [...(item.children ?? []), ...dynamicChildren],
       }
     }
-    if (item.autoChildren === "championship") {
-      const [latest, ...older] = championshipNavItems
+    if (item.autoChildren === "championship" && championship) {
+      const { year, href, registration, english, archive } = championship
       return {
         ...item,
-        label: latest?.label ?? item.label,
-        href: latest?.href ?? item.href,
+        label: year ? `${item.label} ${year}` : item.label,
+        href,
         children: [
+          ...(registration ? [registration] : []),
+          ...(english ? [english] : []),
           ...(item.children ?? []),
-          ...older.map((entry) => ({
-            label: entry.label,
-            href: entry.href,
-          })),
         ],
+        archive,
       }
     }
     return item
   })
-  const resolvedSite = { ...site, nav: resolvedNav }
+  const footerColumns = (site.footerColumns ?? []).map((column) => ({
+    ...column,
+    links: column.links?.flatMap((link) => {
+      if (link.href === "/#archiwum-zawodow" && !championship?.archive.length) return []
+      if (link.href !== "/championship/" || !championship) return [link]
+      const { year, href, registration } = championship
+      return [
+        { label: year ? `${link.label} ${year}` : link.label, href },
+        ...(registration ? [registration] : []),
+      ]
+    }),
+  }))
+  const resolvedSite = { ...site, nav: resolvedNav, footerColumns }
   return (
     <html lang="pl">
       <body className="min-h-screen font-sans antialiased selection:bg-primary selection:text-primary-foreground">

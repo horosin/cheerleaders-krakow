@@ -1,114 +1,117 @@
 ---
 slug: championship-2023
 pl:
-  eyebrow: "Championship Archive"
-  title: "Mistrzostwa Cheerleaders"
-  subtitle: "Kraków, 2023 (archiwum)"
-  dateStart: "2023-01-01"
-  dateEnd: "2023-01-01"
+  eyebrow: "Archiwum ICCK"
+  title: "Międzynarodowe Mistrzostwa Cheerleadingu"
+  subtitle: "Kraków, 4 marca 2023"
+  dateStart: "2023-03-04"
+  dateEnd: "2023-03-04"
   location: "Kraków"
   ctas:
-    - label: "Zobacz filmy"
-      href: "/filmy/"
+    - label: "Zdjęcia z 2023 roku"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
       variant: "secondary"
   sidebarHelp:
     title: "Archiwum 2023"
-    description: "Strona źródłowa 2023 zawierała bardzo krótki komunikat. Zebraliśmy dostępne minimum informacji i linki pomocnicze."
-    ctaLabel: "Przejdź do plików"
+    description: "Sprawdź wyniki, pobierz regulamin lub obejrzyj zdjęcia z zawodów."
+    ctaLabel: "Zobacz materiały"
     ctaHref: "#files"
   sections:
     description:
-      title: "Opis wydarzenia"
+      title: "O zawodach"
       icon: "celebration"
       body: |
-        W archiwum źródłowym edycja 2023 została opisana bardzo skrótowo jako **"Mistrzostwa 2023"** z zapowiedzią: **"Więcej wkrótce"**.
-
-        Nie opublikowano tam pełnych danych organizacyjnych (harmonogram, regulamin, szczegółowe kategorie).
-
-        Tę podstronę traktujemy jako uporządkowane archiwum i punkt odniesienia dla kolejnych roczników.
+        **4 marca 2023 roku** w hali Suche Stawy w Krakowie odbyły się zawody z cyklu Grand Prix Polski PSCh. W programie znalazły się Performance Cheer, Pom Dance i Cheer.
     files:
-      title: "Pliki i materiały"
+      title: "Materiały z zawodów"
       icon: "folder_open"
-      body: |
-        Dostępne są materiały pokrewne oraz kontakt do organizatora.
+      body: ""
       cards:
-        - title: "Filmy i materiały zespołu"
-          description: "Aktualny dział wideo i materiałów wizualnych."
-          href: "/filmy/"
-          meta: "WIDEO"
-          icon: "play_circle"
-        - title: "Kontakt stowarzyszenia"
-          description: "Jeśli szukasz szczegółów z rocznika 2023, napisz do organizatora."
-          href: "mailto:kontakt@cheerkrakow.pl"
+        - title: "Wyniki zawodów 2023"
+          description: "Protokół końcowy PSCh z wynikami i punktacją w każdej kategorii."
+          href: "https://psch.pl/wp-content/uploads/2023/03/protolol-gp-psch-krakow-2023.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Regulamin zawodów 2023"
+          description: "Dywizje, konkurencje i kategorie wiekowe krakowskiego turnieju."
+          href: "https://psch.pl/wp-content/uploads/2023/01/turniej-krakow-2023-regulamin-do-publikacji.pdf"
+          meta: "PDF"
+          icon: "gavel"
+        - title: "Zdjęcia z mistrzostw"
+          description: "Galeria Młodzieżowego Domu Kultury im. Janusza Korczaka w Krakowie."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Kontakt ze stowarzyszeniem"
+          description: "Napisz do nas, jeśli szukasz innych materiałów z 2023 roku."
+          href: "mailto:cheerleaders.krakow@gmail.com"
           meta: "E-MAIL"
           icon: "mail"
     venue:
       title: "Miejsce"
       icon: "location_on"
-      body: |
-        Edycja była wydarzeniem krakowskim, jednak w zachowanym archiwum nie podano pełnego adresu hali.
-
-        W razie potrzeby dokładnych danych historycznych najlepiej skontaktować się bezpośrednio ze stowarzyszeniem.
-      address: "Kraków, Polska (dokładny adres nie został podany w archiwum 2023)"
-      mapEmbed: "https://www.google.com/maps?q=Krakow%20Poland&output=embed"
+      body: ""
+      address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
+      mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Notatka archiwalna
+    ### Organizatorzy
 
-    Rocznik 2023 jest obecnie najmniej opisanym wpisem w dawnym archiwum strony. Ten wpis porządkuje historię wydarzeń i zachowuje ciągłość lat pomiędzy edycjami 2021, 2024, 2025 i 2026.
-
+    Organizatorami zawodów byli Stowarzyszenie Cheerleaders Kraków i Młodzieżowy Dom Kultury im. Janusza Korczaka w Krakowie.
 en:
-  eyebrow: "Championship Archive"
-  title: "Cheerleading Championship"
-  subtitle: "Kraków, 2023 (archive)"
-  dateStart: "2023-01-01"
-  dateEnd: "2023-01-01"
+  eyebrow: "ICCK archive"
+  title: "International Cheerleading Championship"
+  subtitle: "Kraków, March 4, 2023"
+  dateStart: "2023-03-04"
+  dateEnd: "2023-03-04"
   location: "Kraków"
   ctas:
-    - label: "Watch videos"
-      href: "/filmy/"
+    - label: "2023 photo gallery"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
       variant: "secondary"
   sidebarHelp:
     title: "2023 archive"
-    description: "The original 2023 source page had only a very short note. This page preserves the available minimum and useful links."
-    ctaLabel: "Go to files"
+    description: "Check the results, download the rules or browse the photo gallery."
+    ctaLabel: "View materials"
     ctaHref: "#files"
   sections:
     description:
-      title: "Event description"
+      title: "About the competition"
       icon: "celebration"
       body: |
-        In the original archive, the 2023 edition was presented very briefly as **"Championship 2023"** with the note **"More soon"**.
-
-        No full organizational details were published there (schedule, regulations, full category list).
-
-        This page serves as a structured archive placeholder that keeps the yearly championship timeline complete.
+        On **March 4, 2023**, Suche Stawy Sports Hall in Kraków hosted a round of the PSCh Polish Grand Prix. Teams competed in Performance Cheer, Pom Dance and Cheer.
     files:
-      title: "Files and materials"
+      title: "Competition materials"
       icon: "folder_open"
-      body: |
-        Currently available resources include related team materials and organizer contact.
+      body: ""
       cards:
-        - title: "Team videos and media"
-          description: "Current video section with visual materials."
-          href: "/filmy/"
-          meta: "VIDEO"
-          icon: "play_circle"
-        - title: "Association contact"
-          description: "Contact us if you need additional historical details for the 2023 edition."
-          href: "mailto:kontakt@cheerkrakow.pl"
-          meta: "E-MAIL"
+        - title: "2023 results"
+          description: "Final standings and scores by category, published by PSCh in Polish."
+          href: "https://psch.pl/wp-content/uploads/2023/03/protolol-gp-psch-krakow-2023.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "2023 competition rules"
+          description: "Divisions, events and age groups for the Kraków competition, in Polish."
+          href: "https://psch.pl/wp-content/uploads/2023/01/turniej-krakow-2023-regulamin-do-publikacji.pdf"
+          meta: "PDF"
+          icon: "gavel"
+        - title: "Championship photos"
+          description: "Gallery from the Janusz Korczak Youth Cultural Centre in Kraków."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "Contact the club"
+          description: "Get in touch if you need other materials from 2023."
+          href: "mailto:cheerleaders.krakow@gmail.com"
+          meta: "EMAIL"
           icon: "mail"
     venue:
       title: "Venue"
       icon: "location_on"
-      body: |
-        The edition was held in Kraków, but the preserved archive does not include the full venue address.
-
-        For detailed historical confirmation, please contact the association directly.
-      address: "Kraków, Poland (exact venue address not published in the 2023 archive)"
-      mapEmbed: "https://www.google.com/maps?q=Krakow%20Poland&output=embed"
+      body: ""
+      address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
+      mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Archive note
+    ### Organisers
 
-    The 2023 season is currently the least detailed entry in the old archive. This page keeps continuity between the 2021, 2024, 2025, and 2026 editions.
+    The event was organised by the Cheerleaders Kraków Association and the Janusz Korczak Youth Cultural Centre in Kraków.
 ---

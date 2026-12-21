@@ -1,15 +1,15 @@
 ---
 slug: championship-2021
 pl:
-  eyebrow: "Championship Archive"
+  eyebrow: "Archiwum ICCK"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
   subtitle: "Kraków, 13 listopada 2021"
   dateStart: "2021-11-13"
   dateEnd: "2021-11-13"
   location: "Kraków"
   ctas:
-    - label: "Zobacz filmy"
-      href: "/filmy/"
+    - label: "Zdjęcia z 2021 roku"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
       variant: "secondary"
   sidebarHelp:
     title: "Archiwum 2021"
@@ -34,7 +34,7 @@ pl:
       cards:
         - title: "Kontakt stowarzyszenia"
           description: "Zapytania o starsze materiały i dokumenty rocznika 2021."
-          href: "mailto:kontakt@cheerkrakow.pl"
+          href: "mailto:cheerleaders.krakow@gmail.com"
           meta: "E-MAIL"
           icon: "mail"
         - title: "Profil Facebook"
@@ -61,17 +61,16 @@ pl:
     - Foto relacja: **Foto Gans**
 
     Edycja 2021 pokazała silną, ogólnopolską frekwencję i była jednym z ważnych punktów rozwoju krakowskich mistrzostw.
-
 en:
-  eyebrow: "Championship Archive"
+  eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
   subtitle: "Kraków, November 13, 2021"
   dateStart: "2021-11-13"
   dateEnd: "2021-11-13"
   location: "Kraków"
   ctas:
-    - label: "Watch videos"
-      href: "/filmy/"
+    - label: "2021 photo gallery"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
       variant: "secondary"
   sidebarHelp:
     title: "2021 archive"
@@ -96,7 +95,7 @@ en:
       cards:
         - title: "Association contact"
           description: "Contact for additional historical files from the 2021 edition."
-          href: "mailto:kontakt@cheerkrakow.pl"
+          href: "mailto:cheerleaders.krakow@gmail.com"
           meta: "E-MAIL"
           icon: "mail"
         - title: "Facebook profile"

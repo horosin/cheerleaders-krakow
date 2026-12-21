@@ -1,7 +1,7 @@
 import "server-only"
 
 import { ChampionshipView } from "@/components/championship/ChampionshipView"
-import { getChampionshipContentBySlug } from "@/lib/content"
+import { formatDateRange, getChampionshipContentBySlug } from "@/lib/content"
 import { renderMarkdown } from "@/lib/markdown"
 
 export async function renderChampionshipPageBySlug(slug: string) {
@@ -45,9 +45,11 @@ export async function renderChampionshipPageBySlug(slug: string) {
   return (
     <main>
       <ChampionshipView
+        currentEdition={content.currentEdition}
         pl={{
           page: {
             ...plContent.page,
+            dateLabel: formatDateRange(plContent.page.dateStart, plContent.page.dateEnd, "pl-PL"),
             richTextHtml: plRichTextHtml,
           },
           sections: plSections,
@@ -55,6 +57,7 @@ export async function renderChampionshipPageBySlug(slug: string) {
         en={{
           page: {
             ...enContent.page,
+            dateLabel: formatDateRange(enContent.page.dateStart, enContent.page.dateEnd, "en-US"),
             richTextHtml: enRichTextHtml,
           },
           sections: enSections,

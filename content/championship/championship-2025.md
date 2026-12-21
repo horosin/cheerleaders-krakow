@@ -1,15 +1,15 @@
 ---
 slug: championship-2025
 pl:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "Archiwum ICCK"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
   subtitle: "Kraków, 1 marca 2025"
   dateStart: "2025-03-01"
   dateEnd: "2025-03-01"
   location: "Kraków"
   ctas:
-    - label: "Archiwum wideo"
-      href: "/filmy/"
+    - label: "Regulamin 2025 (PDF)"
+      href: "/uploads/championship/regulamin-gpp-psch-2025-krakow.pdf"
       variant: "secondary"
   sidebarHelp:
     title: "Szybki dostęp"
@@ -81,17 +81,16 @@ pl:
     ### Strefa gastronomiczna i koszulki
 
     W trakcie wydarzenia działał bufet oraz dostępne były zamówienia dań obiadowych dla ekip. Organizator udostępnił także możliwość zamówienia pamiątkowych koszulek w kolorze fuksji.
-
 en:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
   subtitle: "Kraków, March 1, 2025"
   dateStart: "2025-03-01"
   dateEnd: "2025-03-01"
   location: "Kraków"
   ctas:
-    - label: "Video archive"
-      href: "/filmy/"
+    - label: "2025 rules (PDF, Polish)"
+      href: "/uploads/championship/regulamin-gpp-psch-2025-krakow.pdf"
       variant: "secondary"
   sidebarHelp:
     title: "Quick access"

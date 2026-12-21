@@ -1,16 +1,16 @@
 ---
 slug: championship-2026
 pl:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "Archiwum ICCK"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
-  subtitle: "Kraków, 7 marca 2026"
+  subtitle: "Kraków, 7–8 marca 2026"
   dateStart: "2026-03-07"
-  dateEnd: "2026-03-07"
+  dateEnd: "2026-03-08"
   location: "Kraków"
   ctas:
-    - label: "Bilety dla publiczności"
-      href: "https://sklep.ebilet.pl/559853728677494785"
-      variant: "primary"
+    - label: "Zdjęcia z 2026 roku"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+      variant: "secondary"
   sidebarHelp:
     title: "Szybki dostęp"
     description: "Regulaminy, pliki i dodatkowe informacje organizacyjne znajdziesz poniżej."
@@ -21,9 +21,7 @@ pl:
       title: "Opis wydarzenia"
       icon: "celebration"
       body: |
-        Międzynarodowe Mistrzostwa Cheerleadingu – Kraków, 7 marca 2026.
-
-        Najlepsze drużyny, niesamowite akrobacje i energia, która porwie całe miasto.
+        **7 i 8 marca 2026 roku** w krakowskiej hali Suche Stawy spotkały się drużyny z Polski i zagranicy. W sobotę rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
     files:
       title: "Pliki i dokumenty"
       icon: "folder_open"
@@ -43,23 +41,15 @@ pl:
       title: "Miejsce"
       icon: "location_on"
       body: |
-        Wydarzenie odbywa się w Krakowie, **7 marca 2026**.
-
-        Szczegółowe informacje organizacyjne znajdują się w plikach regulaminu.
+        Zawody odbyły się w hali Suche Stawy w Nowej Hucie.
       address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### O zawodach
+    ### Wyniki Cheerleaders Kraków
 
-    Rozpalmy Kraków energią cheerleadingu! Międzynarodowe Mistrzostwa Cheerleadingu – już 7 marca 2026.
+    Teen Dancers zajęły trzecie miejsce w Cheer Jazz w kategorii młodzik. Chilli zdobyły brąz w Freestyle Pom.
 
-    7 marca 2026 roku Kraków stanie się stolicą światowego cheerleadingu. Tego dnia do historycznego miasta zawitają najlepsze drużyny cheerleaderek i cheerleaderów z różnych krajów, by zmierzyć się w pełnej emocji rywalizacji o tytuł mistrza. Arena wypełni się niesamowitą energią – akrobatyczne ewolucje, perfekcyjne układy taneczne i rytmiczne okrzyki poniosą się echem po hali, a atmosfera sportowej walki udzieli się każdemu. To **międzynarodowe święto sportu** będzie pokazem pasji, talentu i drużynowego ducha, jakiego **Kraków jeszcze nie widział**.
-
-    Międzynarodowe Mistrzostwa Cheerleadingu w Krakowie to wydarzenie otwarte dla **wszystkich miłośników sportu i tańca**. Dla zawodników będzie to niepowtarzalna okazja zaprezentowania swoich umiejętności na **międzynarodowej scenie** i poczucia adrenaliny w starciu z czołowymi ekipami świata. Dla publiczności – szansa, by z bliska podziwiać widowiskowe pokazy akrobacji, synchroniczne choreografie i **poczucie jedności**, które tworzy się między drużynami a kibicami. Wspólnie stworzymy atmosferę, która na długo pozostanie w pamięci wszystkich uczestników.
-
-    Nie może Cię tam zabraknąć! Impreza odbywa się w ramach prestiżowego cyklu Grand Prix Polski Cheerleadingu 2026, co gwarantuje najwyższy poziom organizacji i sportowej rywalizacji.
-
-    Zaznacz datę w kalendarzu – **7 marca 2026** – i dołącz do nas w Krakowie. Niezależnie czy będziesz dopingować z trybun, czy walczyć o medale na scenie, czeka Cię prawdziwa eksplozja pozytywnej energii. Przyjdź przeżyć ten niezapomniany spektakl i poczuj moc cheerleadingu na własnej skórze.
+    [Zobacz wyniki naszych zespołów w sezonie 2025/2026](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 
     ### Nocleg / Accommodation
 
@@ -77,16 +67,16 @@ pl:
     2. Schronisko młodzieżowe PTTK, Bulwarowa - <https://pttkhts.hg.pl/schronisko/schronisko.html>
     3. Schronisko Młodzieżowe, Oleandry - <https://www.smkrakow.pl/nocleg-krakow-kontakt>
 en:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
-  subtitle: "Kraków, March 7, 2026"
+  subtitle: "Kraków, March 7–8, 2026"
   dateStart: "2026-03-07"
-  dateEnd: "2026-03-07"
+  dateEnd: "2026-03-08"
   location: "Kraków"
   ctas:
-    - label: "Bilety dla publiczności"
-      href: "https://sklep.ebilet.pl/559853728677494785"
-      variant: "primary"
+    - label: "2026 photo gallery"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+      variant: "secondary"
   sidebarHelp:
     title: "Quick access"
     description: "Find regulations, files, and extra event information below."
@@ -97,9 +87,7 @@ en:
       title: "Event description"
       icon: "celebration"
       body: |
-        International Cheerleading Championships – Kraków, March 7, 2026.
-
-        The best teams, breathtaking stunts, and energy that will electrify the whole city.
+        On **March 7 and 8, 2026**, teams from Poland and abroad competed at Suche Stawy Sports Hall in Kraków. Dance events took place on Saturday and the Cheer division followed on Sunday.
     files:
       title: "Files and documents"
       icon: "folder_open"
@@ -119,21 +107,15 @@ en:
       title: "Venue"
       icon: "location_on"
       body: |
-        The event takes place in Kraków on **March 7, 2026**.
-
-        Detailed organizational information is available in the regulation files.
+        The competition took place at Suche Stawy Sports Hall in the Nowa Huta district of Kraków.
       address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### About the championship
+    ### Cheerleaders Kraków results
 
-    Let’s set Kraków on fire with the energy of cheerleading! The International Cheerleading Championships – March 7, 2026.
+    Teen Dancers took third place in Cheer Jazz. Chilli won bronze in Freestyle Pom.
 
-    On March 7, 2026, Kraków will become the world capital of cheerleading. On that day, the best cheerleading teams from around the globe will arrive in this historic city to compete for the championship title. The arena will be filled with incredible energy – acrobatic stunts, flawless dance routines, and rhythmic chants will echo throughout the hall, while the spirit of competition will grip everyone present. This international celebration of sport will be a showcase of passion, talent, and team spirit like Kraków has never seen before.
-
-    The International Cheerleading Championships in Kraków is an event open to all fans of sport and dance. For the athletes, it’s a unique chance to perform on an international stage and feel the adrenaline of competing against the world’s best teams. For the audience, it’s the opportunity to witness breathtaking acrobatics, perfectly synchronized choreographies, and the sense of unity created between the teams and their fans. Together, we will create an atmosphere that will remain in the memory of all participants for years to come.
-
-    You can’t miss it! The event is part of the prestigious 2026 Polish Cheerleading Grand Prix series, guaranteeing top-level organization and fierce competition. Mark your calendar – **March 7, 2026** – and join us in Kraków. Whether you’re cheering from the stands or fighting for medals on stage, you’ll experience a true explosion of positive energy. Come live this unforgettable spectacle and feel the power of cheerleading firsthand!
+    [Club results for the 2025/2026 season (in Polish)](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 
     ### Accommodation
 
