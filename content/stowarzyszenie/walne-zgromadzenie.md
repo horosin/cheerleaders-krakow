@@ -3,6 +3,20 @@ title: Walne zgromadzenie
 navLabel: Walne zgromadzenie
 order: 4
 ---
+### Nadzwyczajne Walne Zebranie Członków Stowarzyszenia (28.12.2026 r.)
+
+Na wniosek Zarządu Stowarzyszenia Cheerleaders Kraków (Uchwała Zarządu nr 4/12/2026 z dnia 16.12.2026) zwołuję w dniu **28.12.2026 r. o godzinie 17:30** Nadzwyczajne Walne Zebranie Członków Stowarzyszenia.
+
+Powodem zwołania Nadzwyczajnego Walnego Zebrania Członków Stowarzyszenia są wybory Zarządu i Komisji Rewizyjnej oraz udzielenie absolutorium Zarządowi za 2025 r. oraz 2026 r., jak również Komisji Rewizyjnej za 2025 r. i 2026 r.
+
+Zebranie odbędzie się w **MDK im. Janusza Korczaka, os. Kalinowe 18**.
+
+Serdecznie zapraszamy wszystkich członków.
+
+---
+
+### Archiwum
+
 Sprawozdawczo-Wyborcze Walne Zgromadzenie Członków Stowarzyszenia Cheerleaders Kraków
 
 **** 
