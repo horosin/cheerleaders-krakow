@@ -72,8 +72,8 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             className="pointer-events-none absolute left-0 top-1 w-full [--misprint:1px] lg:[--misprint:1.5px]"
           />
         </Link>
-        <div className="hidden lg:flex flex-1 justify-end gap-6 items-center">
-          <nav className="ml-6 flex items-center gap-8 whitespace-nowrap">
+        <div className="hidden xl:flex flex-1 justify-end gap-6 items-center">
+          <nav className="ml-6 flex items-center gap-6 min-[1360px]:gap-8 whitespace-nowrap">
             {site.nav.map((item) => {
               if (item.children?.length) {
                 const itemActive = isItemActive(item)
@@ -168,7 +168,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             })}
           </nav>
           {socials.length > 0 && (
-            <div className="flex items-center gap-1.5 border-l border-pink-100 pl-3">
+            <div className="hidden min-[1360px]:flex items-center gap-1.5 border-l border-pink-100 pl-3">
               {socials.map((social) => (
                 <Link
                   key={social.label}
@@ -196,7 +196,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           )}
         </div>
         <button
-          className="lg:hidden text-gray-800 p-2"
+          className="xl:hidden text-gray-800 p-2"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label="Toggle menu"
         >
@@ -204,7 +204,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         </button>
       </div>
       {menuOpen && (
-        <div className="lg:hidden mt-6 mb-4 rounded-2xl border border-pink-100 bg-white shadow-lg p-4">
+        <div className="xl:hidden mt-6 mb-4 rounded-2xl border border-pink-100 bg-white shadow-lg p-4">
           <nav className="flex flex-col gap-4">
             {site.nav.map((item) => (
               <div key={item.label} className="flex flex-col gap-2">

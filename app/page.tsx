@@ -26,15 +26,15 @@ export default function HomePage() {
       <section className="relative w-full border-b border-pink-100 overflow-hidden min-h-[600px] lg:min-h-[85vh] flex items-center justify-center bg-hero-gradient">
         <div
           aria-hidden
-          className="halftone absolute -top-10 -right-10 h-[420px] w-[520px] text-marigold/60 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
+          className="halftone absolute -top-10 -right-10 h-[420px] w-[520px] text-marigold/40 sm:text-marigold/60 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
         />
         <div
           aria-hidden
           className="halftone absolute -bottom-16 -left-16 h-[380px] w-[560px] text-primary/35 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
         />
-        <div className="relative z-20 flex flex-col gap-8 max-w-5xl px-4 text-center">
+        <div className="relative z-20 flex flex-col gap-8 w-full min-w-0 max-w-5xl px-4 text-center">
           <div className="flex flex-col items-center">
-            <h1 className="text-text-dark text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-serif font-bold leading-[0.95] tracking-tight mb-6 drop-shadow-sm">
+            <h1 className="text-text-dark text-[min(15vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-[7rem] font-serif font-bold leading-[0.95] tracking-tight mb-6 drop-shadow-sm">
               {prefix} <br />
               <span className="italic text-primary-hover relative inline-block">
                 {highlight}

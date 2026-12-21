@@ -110,7 +110,7 @@ export function TeamsCarousel({ eyebrow, title, teams }: TeamsCarouselProps) {
               onPointerUp={stopDrag}
               onPointerLeave={stopDrag}
               onPointerCancel={stopDrag}
-              className="flex overflow-x-auto pb-12 gap-6 snap-x snap-proximity -mx-4 px-4 lg:mx-0 lg:px-0 no-scrollbar cursor-grab active:cursor-grabbing select-none"
+              className="flex overflow-x-auto pt-2 -mt-2 pb-12 gap-6 snap-x snap-proximity -mx-4 px-4 lg:mx-0 lg:px-0 no-scrollbar cursor-grab active:cursor-grabbing select-none"
             >
               {teams.map((team, index) => (
                 <TeamCard

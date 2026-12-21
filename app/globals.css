@@ -220,6 +220,17 @@
   transform: translate(calc(var(--misprint, 2px) * 2), calc(var(--misprint, 2px) * 1.5));
 }
 
+/* Masks paint with background-color, which forced-colors mode would drop. */
+@media (forced-colors: active) {
+  .brand-logo-layer {
+    forced-color-adjust: none;
+    background-color: CanvasText !important;
+  }
+  .brand-logo-misprint {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-logo-misprint {
     transition: none;
