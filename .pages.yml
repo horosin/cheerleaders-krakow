@@ -214,8 +214,8 @@ content:
                 description: "Nazwa ikony z mapy w 'components/icon.tsx'."
                 type: string
       - name: videosIndex
-        label: Filmy - strona główna
-        description: "Treści i listę filmów z sekcji na stronie głównej edytujesz tutaj."
+        label: Filmy
+        description: "Treść podstrony /filmy/. Film na stronie głównej wybierzesz osobno w sekcji „Wyróżnione wideo”."
         type: object
         fields:
           - name: eyebrow
@@ -239,8 +239,7 @@ content:
                 label: Tytuł
                 type: string
               - name: date
-                label: Data
-                description: "Wybierz datę filmu z kalendarza."
+                label: Data publikacji na YouTube
                 type: date
                 default: ""
                 options:
@@ -250,11 +249,9 @@ content:
                 description: "Krótka kategoria wyświetlana przy filmie."
                 type: string
               - name: thumbnail
-                label: Miniatura
-                description: "Obraz miniatury filmu (zalecane proporcje 16:9)."
-                type: image
-                options:
-                  rename: random
+                label: Adres miniatury
+                description: "W adresie https://i.ytimg.com/vi/ID/hqdefault.jpg zastąp ID identyfikatorem filmu. Możesz też podać ścieżkę do własnego pliku w /uploads/."
+                type: string
               - name: youtubeId
                 label: ID YouTube
                 description: "Podaj tylko ID filmu, bez pełnego URL."
@@ -426,10 +423,10 @@ content:
             type: string
           - name: youtubeId
             label: ID YouTube
-            description: "Podaj tylko ID filmu (np. 'dQw4w9WgXcQ'), bez pełnego URL."
+            description: "Podaj tylko ID filmu z kanału klubu, np. 'BnQwIy1CGLU'."
             type: string
       - name: ctaBand
-        label: Sekcja CTA
+        label: Kontakt w sprawie treningów
         type: object
         fields:
           - name: title
@@ -447,7 +444,7 @@ content:
                 type: string
               - name: href
                 label: Link
-                description: "Link wewnętrzny: '/#kontakt' lub '/podstrona/'."
+                description: "Wpisz adres z prefiksem mailto: lub tel: albo ścieżkę do podstrony."
                 type: string
           - name: secondaryCta
             label: Przycisk dodatkowy
@@ -458,7 +455,7 @@ content:
                 type: string
               - name: href
                 label: Link
-                description: "Link wewnętrzny: '/#kontakt' lub '/podstrona/'."
+                description: "Wpisz adres z prefiksem mailto: lub tel: albo ścieżkę do podstrony."
                 type: string
       - name: sponsorsSection
         label: Sekcja sponsorów

@@ -1,8 +1,8 @@
 ---
 title: Cheerleaders Kraków
 logo: /uploads/logos/cheerleaders-krakow.svg
-tagline: Zespół cheerleaders z Krakowa rozwijający dyscyplinę od 25 lat oraz
-  organizujący międzynarodowe mistrzostwa cheerleadingu.
+tagline: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Kraków
+  na zawodach w Polsce i za granicą.
 nav:
   - label: Strona Główna
     href: /
@@ -57,7 +57,9 @@ contact:
   email: cheerleaders.krakow@gmail.com
   phone: +48 690 278 117
   addressLines:
-    - "Treningi: os. Kalinowe 18, 31-814 Kraków"
+    - Treningi w sali gimnastycznej
+    - MDK im. Janusza Korczaka
+    - os. Kalinowe 18, 31-814 Kraków
 socials:
   - label: Facebook
     href: https://www.facebook.com/cheerleaderskrakow1/
@@ -70,16 +72,15 @@ socials:
 legal:
   copyright: © {{year}} Cheerleaders Kraków. Wszystkie prawa zastrzeżone.
 newsIndex:
-  eyebrow: Aktualności
+  eyebrow: Z życia klubu
   title: Aktualności
-  description: Sukcesy naszych zespołów, wyniki turniejów i najważniejsze
-    wydarzenia Cheerleaders Kraków.
+  description: Tu znajdziesz wyniki naszych zespołów i duetów, podsumowania
+    sezonów i ogłoszenia o naborach. O wolne miejsca zapytaj nas bezpośrednio.
 fundingIndex:
   eyebrow: Finansowanie publiczne
-  title: Programy i wsparcie
-  description: Jawność i transparentność to fundamenty naszego działania.
-    Zebraliśmy tu informacje o wsparciu pokazanym na dotychczasowej stronie
-    Cheerleaders Kraków.
+  title: Programy i dotacje
+  description: Zobacz, z jakich programów korzystaliśmy i jakie wsparcie
+    otrzymaliśmy z budżetu miasta, województwa i państwa.
   entries:
     - organization: Gmina Miejska Kraków
       period: "2026"
@@ -101,7 +102,7 @@ fundingIndex:
     - organization: Budżet Państwa
       period: "2026"
       title: Program "Klub" 2026
-      summary: Projekt dofinasowany ze środków Budżetu Państwa. Wartość projektu
+      summary: Projekt dofinansowany ze środków Budżetu Państwa. Wartość projektu
         wynosi 13 000 zł.
       supportAmount: 12 000 zł
       accentColor: "#b91c1c"
@@ -131,8 +132,46 @@ fundingIndex:
       accentColor: "#7c3aed"
       icon: badge
 videosIndex:
-  eyebrow: Wideo
-  title: Zobacz nasze mistrzostwa
-  description: Na starej stronie publikowaliśmy transmisje i materiały z wybranych
-    edycji International Cheerleading Championship in Kraków.
+  eyebrow: Cheerleaders Kraków na YouTube
+  title: Występy naszych zespołów
+  description: Zobacz dwa układy Mini Stars, występy Chilli, Małych Gwiazdek
+    i V.I.P oraz skrót z mistrzostw w Krakowie. Pod każdym filmem znajdziesz
+    datę publikacji na YouTube.
+  videos:
+    - title: Mini Stars (freestyle pom)
+      date: 2025-04-20
+      category: Występ
+      thumbnail: https://i.ytimg.com/vi/BnQwIy1CGLU/hqdefault.jpg
+      youtubeId: BnQwIy1CGLU
+      order: 1
+    - title: Mini Stars (cheer jazz)
+      date: 2025-04-20
+      category: Występ
+      thumbnail: https://i.ytimg.com/vi/TtxJm-wcySM/hqdefault.jpg
+      youtubeId: TtxJm-wcySM
+      order: 2
+    - title: Chilli (freestyle pom)
+      date: 2025-04-20
+      category: Występ
+      thumbnail: https://i.ytimg.com/vi/LXzkdNP_bC0/hqdefault.jpg
+      youtubeId: LXzkdNP_bC0
+      order: 3
+    - title: Małe Gwiazdki (pom dance elite)
+      date: 2025-04-20
+      category: Występ
+      thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/hqdefault.jpg
+      youtubeId: 4PhnO9vL164
+      order: 4
+    - title: V.I.P (pom dance elite masters)
+      date: 2025-04-20
+      category: Występ
+      thumbnail: https://i.ytimg.com/vi/8lsagRoZwBg/hqdefault.jpg
+      youtubeId: 8lsagRoZwBg
+      order: 5
+    - title: Międzynarodowe mistrzostwa w Krakowie (2024)
+      date: 2025-02-28
+      category: Relacja
+      thumbnail: https://i.ytimg.com/vi/r92KW5TyMhA/hqdefault.jpg
+      youtubeId: r92KW5TyMhA
+      order: 6
 ---
