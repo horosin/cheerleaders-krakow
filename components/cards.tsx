@@ -1,3 +1,4 @@
+import type * as React from "react"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
@@ -7,27 +8,37 @@ export function TeamCard({
   name,
   coach,
   icon,
+  accent = "var(--primary)",
 }: {
   name: string
   coach: string
   icon: string
+  /** Team colour (any CSS colour). Tints the card and fills it on hover. */
+  accent?: string
 }) {
   return (
-    <div className="snap-start shrink-0 w-[260px] flex flex-col items-center justify-center p-10 bg-gray-50 rounded-2xl border border-transparent hover:border-pink-200 hover:shadow-xl hover:shadow-pink-100/40 hover:bg-white transition-all duration-300 group cursor-pointer relative">
-      <div className="mb-6 transform group-hover:scale-110 transition-transform duration-500">
+    <div
+      style={{ "--team": accent } as React.CSSProperties}
+      className="snap-start shrink-0 w-[260px] flex flex-col items-center justify-center p-10 rounded-2xl border border-[color-mix(in_srgb,var(--team)_18%,transparent)] bg-[color-mix(in_srgb,var(--team)_9%,white)] hover:bg-[color-mix(in_srgb,var(--team)_84%,#2a0b1d)] hover:border-transparent hover:shadow-xl hover:shadow-[color-mix(in_srgb,var(--team)_30%,transparent)] hover:-translate-y-1 transition-all duration-300 group cursor-pointer relative overflow-hidden"
+    >
+      <div
+        aria-hidden
+        className="halftone absolute -top-6 -right-6 size-28 text-(--team) opacity-25 group-hover:text-white group-hover:opacity-20 transition-colors [mask-image:radial-gradient(closest-side,black,transparent)]"
+      />
+      <div className="mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500">
         <Icon
           name={icon}
-          className="size-16 text-primary/80 group-hover:text-primary drop-shadow-sm"
+          className="size-16 text-(--team) group-hover:text-white transition-colors"
           strokeWidth={1.5}
         />
       </div>
-      <h4 className="text-2xl font-serif font-bold text-text-dark group-hover:text-primary transition-colors text-center">
+      <h4 className="text-2xl font-serif font-bold text-text-dark group-hover:text-white transition-colors text-center">
         {name}
       </h4>
-      <p className="text-sm font-serif italic text-gray-500 mt-2 text-center">
+      <p className="text-sm font-serif italic text-gray-600 group-hover:text-white/85 mt-2 text-center transition-colors">
         trener {coach}
       </p>
-      <div className="absolute bottom-6 w-8 h-1 bg-gray-200 rounded-full group-hover:w-16 group-hover:bg-primary transition-all duration-500" />
+      <div className="absolute bottom-6 w-8 h-1 bg-(--team) rounded-full group-hover:w-16 group-hover:bg-white transition-all duration-500" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import type { SiteConfig } from "@/lib/content/types"
 import { Icon } from "@/components/icon"
+import { BrandLogo } from "@/components/brand-logo"
 
 type SiteHeaderProps = {
   site: SiteConfig
@@ -57,15 +58,22 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-pink-100 bg-white/90 backdrop-blur-md px-4 lg:px-10 py-4 transition-all duration-300">
-      <div className="max-w-[1280px] mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <h2 className="text-text-dark text-2xl font-serif font-bold tracking-tight">
-            {site.title}
-          </h2>
+    <header className="sticky top-0 z-50 w-full border-b-2 border-primary bg-white/90 backdrop-blur-md px-4 lg:px-10">
+      <div className="max-w-[1280px] mx-auto flex h-[72px] lg:h-[90px] items-center justify-between">
+        {/* The wordmark's flourishes and ink drips hang below the header bar on purpose. */}
+        <Link
+          href="/"
+          aria-label={`${site.title}, strona główna`}
+          className="group relative h-full w-[140px] lg:w-[184px] shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <BrandLogo
+            misprint="var(--primary)"
+            label={site.title}
+            className="pointer-events-none absolute left-0 top-1 w-full [--misprint:1px] lg:[--misprint:1.5px]"
+          />
         </Link>
         <div className="hidden lg:flex flex-1 justify-end gap-6 items-center">
-          <nav className="ml-6 flex items-center gap-8">
+          <nav className="ml-6 flex items-center gap-8 whitespace-nowrap">
             {site.nav.map((item) => {
               if (item.children?.length) {
                 const itemActive = isItemActive(item)
@@ -87,7 +95,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                         <span className="flex items-center gap-2">
                           {item.label}
                           {item.badge && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-sans not-italic font-bold uppercase tracking-wider shadow-md shining-badge">
                               {item.badge}
                             </span>
                           )}
@@ -105,7 +113,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                         <span className="flex items-center gap-2">
                           {item.label}
                           {item.badge && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-sans not-italic font-bold uppercase tracking-wider shadow-md shining-badge">
                               {item.badge}
                             </span>
                           )}
@@ -150,7 +158,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                   <span className="flex items-center gap-2">
                     {item.label}
                     {item.badge && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-sans not-italic font-bold uppercase tracking-wider shadow-md shining-badge">
                         {item.badge}
                       </span>
                     )}
@@ -181,7 +189,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           {site.cta && (
             <Link
               href={site.cta.href}
-              className="group flex items-center justify-center overflow-hidden rounded-full h-11 px-8 bg-primary text-white text-sm font-semibold tracking-wide hover:bg-primary-hover transition-all shadow-lg shadow-pink-200 hover:shadow-pink-300 hover:-translate-y-0.5"
+              className="flex items-center justify-center overflow-hidden whitespace-nowrap rounded-full h-11 px-8 bg-primary text-white text-sm font-semibold tracking-wide hover:bg-primary-hover transition-all shadow-lg shadow-pink-200 hover:shadow-pink-300 hover:-translate-y-0.5"
             >
               <span>{site.cta.label}</span>
             </Link>
@@ -196,7 +204,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         </button>
       </div>
       {menuOpen && (
-        <div className="lg:hidden mt-4 rounded-2xl border border-pink-100 bg-white shadow-lg p-4">
+        <div className="lg:hidden mt-6 mb-4 rounded-2xl border border-pink-100 bg-white shadow-lg p-4">
           <nav className="flex flex-col gap-4">
             {site.nav.map((item) => (
               <div key={item.label} className="flex flex-col gap-2">

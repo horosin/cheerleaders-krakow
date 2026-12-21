@@ -6,6 +6,15 @@ import { Icon } from "@/components/icon"
 import { TeamCard } from "@/components/cards"
 import type { Team } from "@/lib/content/types"
 
+// Each team gets its own colour, like squad uniforms. Cycles if there are more teams.
+const TEAM_ACCENTS = [
+  "var(--chilli)",
+  "var(--primary)",
+  "var(--lagoon)",
+  "#e09a12",
+  "var(--ink)",
+]
+
 type TeamsCarouselProps = {
   eyebrow: string
   title: string
@@ -103,9 +112,10 @@ export function TeamsCarousel({ eyebrow, title, teams }: TeamsCarouselProps) {
               onPointerCancel={stopDrag}
               className="flex overflow-x-auto pb-12 gap-6 snap-x snap-proximity -mx-4 px-4 lg:mx-0 lg:px-0 no-scrollbar cursor-grab active:cursor-grabbing select-none"
             >
-              {teams.map((team) => (
+              {teams.map((team, index) => (
                 <TeamCard
                   key={team.name}
+                  accent={TEAM_ACCENTS[index % TEAM_ACCENTS.length]}
                   name={team.name}
                   coach={team.coach}
                   icon={team.icon}

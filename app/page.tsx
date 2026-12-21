@@ -24,7 +24,14 @@ export default function HomePage() {
   return (
     <main>
       <section className="relative w-full border-b border-pink-100 overflow-hidden min-h-[600px] lg:min-h-[85vh] flex items-center justify-center bg-hero-gradient">
-        <div className="absolute inset-0 grain-overlay pointer-events-none z-10" />
+        <div
+          aria-hidden
+          className="halftone absolute -top-10 -right-10 h-[420px] w-[520px] text-marigold/60 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
+        />
+        <div
+          aria-hidden
+          className="halftone absolute -bottom-16 -left-16 h-[380px] w-[560px] text-primary/35 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
+        />
         <div className="relative z-20 flex flex-col gap-8 max-w-5xl px-4 text-center">
           <div className="flex flex-col items-center">
             <h1 className="text-text-dark text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-serif font-bold leading-[0.95] tracking-tight mb-6 drop-shadow-sm">
@@ -32,15 +39,17 @@ export default function HomePage() {
               <span className="italic text-primary-hover relative inline-block">
                 {highlight}
                 <svg
-                  className="absolute -bottom-2 w-full h-3 text-pink-300 opacity-60"
+                  aria-hidden
+                  className="absolute -bottom-1 left-[4%] w-[92%] h-4 text-marigold -z-10"
                   preserveAspectRatio="none"
-                  viewBox="0 0 100 10"
+                  viewBox="0 0 100 12"
                 >
                   <path
-                    d="M0 5 Q 50 10 100 5"
+                    d="M1 8 C 20 3, 45 10, 62 6 S 90 4, 99 7"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="3"
+                    strokeWidth="5"
+                    strokeLinecap="round"
                   />
                 </svg>
               </span>
@@ -109,63 +118,69 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-bl from-pink-50 to-transparent opacity-50 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-gradient-to-tr from-pink-50 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-ink text-white py-20 relative overflow-hidden">
+        <div
+          aria-hidden
+          className="halftone absolute -top-12 -left-12 h-[360px] w-[520px] text-primary/40 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
+        />
+        <div
+          aria-hidden
+          className="halftone absolute -bottom-12 -right-12 h-[340px] w-[480px] text-marigold/35 pointer-events-none [mask-image:radial-gradient(closest-side,black,transparent)]"
+        />
         <div className="max-w-[1000px] mx-auto px-4 lg:px-10 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-100 w-fit mx-auto mb-6 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#ec4899]" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-marigold/40 w-fit mx-auto mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-marigold animate-pulse motion-reduce:animate-none" />
+            <span className="text-marigold text-xs font-bold uppercase tracking-[0.2em]">
               {home.eventHighlight.eyebrow}
             </span>
           </div>
-          <h2 className="text-text-dark text-3xl md:text-5xl font-serif font-bold leading-tight mb-10">
+          <h2 className="text-white text-3xl md:text-5xl font-serif font-bold leading-tight mb-10 text-balance">
             {home.eventHighlight.title}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-10">
-            <div className="bg-white border border-pink-100 p-0 rounded-2xl flex overflow-hidden hover:shadow-lg transition-all group cursor-default shadow-sm">
-              <div className="bg-pink-50 w-16 md:w-20 flex items-center justify-center border-r border-pink-100">
-                <Icon name="calendar_month" className="size-7 text-primary" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+            {[
+              {
+                icon: "calendar_month",
+                label: "Data i godzina",
+                value: formatDateLong(home.eventHighlight.date, "pl-PL"),
+                detail: home.eventHighlight.time,
+              },
+              {
+                icon: "location_on",
+                label: "Lokalizacja",
+                value: home.eventHighlight.location,
+                detail: home.eventHighlight.venue,
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="flex overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06]"
+              >
+                <div className="w-16 md:w-20 flex items-center justify-center bg-primary">
+                  <Icon name={item.icon} className="size-7 text-white" />
+                </div>
+                <div className="p-6 text-left flex flex-col justify-center">
+                  <span className="text-pink-200/80 text-[10px] font-bold uppercase tracking-wider mb-1">
+                    {item.label}
+                  </span>
+                  <h3 className="text-white font-serif font-bold text-2xl">
+                    {item.value}
+                  </h3>
+                  <p className="text-pink-100/75 text-sm mt-1">{item.detail}</p>
+                </div>
               </div>
-              <div className="p-6 text-left flex flex-col justify-center">
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-1">
-                  Data & Czas
-                </span>
-                <h4 className="text-gray-800 font-serif font-bold text-2xl">
-                  {formatDateLong(home.eventHighlight.date, "pl-PL")}
-                </h4>
-                <p className="text-gray-500 text-sm font-light opacity-80 mt-1">
-                  {home.eventHighlight.time}
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-pink-100 p-0 rounded-2xl flex overflow-hidden hover:shadow-lg transition-all group cursor-default shadow-sm">
-              <div className="bg-pink-50 w-16 md:w-20 flex items-center justify-center border-r border-pink-100">
-                <Icon name="location_on" className="size-7 text-primary" />
-              </div>
-              <div className="p-6 text-left flex flex-col justify-center">
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-1">
-                  Lokalizacja
-                </span>
-                <h4 className="text-gray-800 font-serif font-bold text-2xl">
-                  {home.eventHighlight.location}
-                </h4>
-                <p className="text-gray-500 text-sm font-light opacity-80 mt-1">
-                  {home.eventHighlight.venue}
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={home.eventHighlight.primaryCta.href}
-              className="inline-flex h-10 items-center justify-center px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-colors shadow-lg shadow-pink-200"
+              className="inline-flex h-11 items-center justify-center px-7 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-colors"
             >
               {home.eventHighlight.primaryCta.label}
             </Link>
             <Link
               href={home.eventHighlight.secondaryCta.href}
-              className="inline-flex h-10 items-center justify-center px-6 rounded-full bg-transparent border border-gray-200 text-gray-700 text-sm font-bold hover:bg-gray-50 transition-colors"
+              className="inline-flex h-11 items-center justify-center px-7 rounded-full border border-white/30 text-white text-sm font-bold hover:bg-white/10 transition-colors"
             >
               {home.eventHighlight.secondaryCta.label}
             </Link>
@@ -213,7 +228,10 @@ export default function HomePage() {
 
       <section id="kontakt" className="bg-primary py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary to-[#be185d]" />
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay" />
+        <div
+          aria-hidden
+          className="halftone absolute inset-y-0 right-0 w-1/2 text-white/15 pointer-events-none [mask-image:linear-gradient(to_left,black,transparent)]"
+        />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
         <div className="max-w-[960px] mx-auto px-4 text-center relative z-10">
@@ -274,7 +292,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {funding.map((grant) => (
               <div
-                key={grant.title}
+                key={`${grant.title}-${grant.organization}`}
                 className="bg-white p-6 rounded-2xl shadow-sm border border-pink-50 hover:shadow-lg hover:border-pink-100 transition-all duration-300 group"
               >
                 <div className="flex items-center gap-4 mb-4">
