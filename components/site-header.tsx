@@ -3,299 +3,234 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { NavigationMenu } from "radix-ui"
+import { X } from "lucide-react"
 
-import { cn } from "@/lib/utils"
-import type { SiteConfig } from "@/lib/content/types"
 import { Icon } from "@/components/icon"
+import { Button } from "@/components/ui/button"
+import type { NavItem, SiteConfig } from "@/lib/content/types"
+import { cn } from "@/lib/utils"
 
-type SiteHeaderProps = {
-  site: SiteConfig
+function NavLabel({ item }: { item: NavItem }) {
+  return (
+    <>
+      {item.label}
+      {item.badge && (
+        <span className="rounded-full bg-secondary px-2 py-1 text-[10px] leading-none font-bold tracking-wider text-primary uppercase">
+          {item.badge}
+        </span>
+      )}
+    </>
+  )
 }
 
-export function SiteHeader({ site }: SiteHeaderProps) {
+function SocialLinks({ site }: { site: SiteConfig }) {
+  if (!site.socials?.length) return null
+  return (
+    <div className="flex items-center">
+      {site.socials.map(({ label, href }) => {
+        const name = label.trim().toLowerCase()
+        return (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-background-soft hover:text-primary"
+          >
+            <Icon name={name === "tiktok" ? "music_note" : name} className="size-[18px]" />
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
+export function SiteHeader({ site }: { site: SiteConfig }) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = React.useState(false)
-  const socials = site.socials ?? []
+  const header = React.useRef<HTMLElement>(null)
+  const toggle = React.useRef<HTMLButtonElement>(null)
+  const closeMenu = () => setMenuOpen(false)
 
-  const getSocialIconName = (label: string) => {
-    const normalizedLabel = label.trim().toLowerCase()
+  React.useEffect(() => {
+    if (!menuOpen) return
 
-    switch (normalizedLabel) {
-      case "facebook":
-        return "facebook"
-      case "instagram":
-        return "instagram"
-      case "youtube":
-        return "youtube"
-      case "tiktok":
-        return "music_note"
-      default:
-        return "arrow_outward"
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        setMenuOpen(false)
+      }
     }
-  }
 
-  const normalizePath = (value?: string) => {
-    if (!value) return ""
-    const base = value.split("#")[0] || ""
-    if (base === "/") return "/"
-    return base.endsWith("/") ? base.slice(0, -1) : base
-  }
+    function dismissEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        toggle.current?.focus()
+      }
+    }
 
-  const normalizedPathname = normalizePath(pathname ?? "")
+    document.addEventListener("pointerdown", dismissOutside)
+    document.addEventListener("keydown", dismissEscape)
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside)
+      document.removeEventListener("keydown", dismissEscape)
+    }
+  }, [menuOpen])
 
   const isActive = (href?: string) => {
-    if (!href || href.startsWith("#")) return false
-    const normalizedHref = normalizePath(href)
-    if (!normalizedHref) return false
-    if (normalizedHref === "/") return normalizedPathname === "/"
-    return normalizedPathname.startsWith(normalizedHref)
-  }
-
-  const isItemActive = (item: SiteConfig["nav"][number]) => {
-    if (isActive(item.href)) return true
-    return item.children?.some((child) => isActive(child.href)) ?? false
+    if (!href?.startsWith("/")) return false
+    const path = href.replace(/\/$/, "")
+    return pathname.replace(/\/$/, "") === path || (!!path && pathname.startsWith(path + "/"))
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-pink-100 bg-white/90 backdrop-blur-md px-4 lg:px-10 py-4 transition-all duration-300">
-      <div className="max-w-[1280px] mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <h2 className="text-text-dark text-2xl font-serif font-bold tracking-tight">
-            {site.title}
-          </h2>
+    <header
+      ref={header}
+      className="sticky top-0 z-50 bg-white shadow-[0_1px_0_var(--border)]"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          closeMenu()
+        }
+      }}
+    >
+      <div className="mx-auto flex h-(--header-height) max-w-[1360px] items-center justify-between gap-2 px-(--gutter)">
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="relative z-10 flex h-full w-[min(42vw,10.25rem)] shrink-0 items-center lg:w-51"
+        >
+          {site.logo ? (
+            <img
+              src={site.logo}
+              alt={site.title}
+              width={204}
+              height={114}
+              className="pointer-events-none absolute -top-1.5 aspect-[767/430] w-full object-contain min-[360px]:-top-2.5 lg:-top-3.5"
+            />
+          ) : (
+            <span className="text-xl font-extrabold tracking-tight">{site.title}</span>
+          )}
         </Link>
-        <div className="hidden lg:flex flex-1 justify-end gap-6 items-center">
-          <nav className="ml-6 flex items-center gap-8">
-            {site.nav.map((item) => {
-              if (item.children?.length) {
-                const itemActive = isItemActive(item)
-                return (
-                  <div
-                    key={item.label}
-                    className="group relative flex items-center gap-1 cursor-pointer py-2"
-                  >
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          "text-[15px] transition-colors font-serif italic",
-                          itemActive
-                            ? "text-primary font-bold"
-                            : "text-gray-600 font-medium group-hover:text-primary"
-                        )}
-                      >
-                        <span className="flex items-center gap-2">
-                          {item.label}
-                          {item.badge && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
-                              {item.badge}
-                            </span>
-                          )}
-                        </span>
-                      </Link>
-                    ) : (
-                      <span
-                        className={cn(
-                          "text-[15px] transition-colors font-serif italic",
-                          itemActive
-                            ? "text-primary font-bold"
-                            : "text-gray-600 font-medium group-hover:text-primary"
-                        )}
-                      >
-                        <span className="flex items-center gap-2">
-                          {item.label}
-                          {item.badge && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
-                              {item.badge}
-                            </span>
-                          )}
-                        </span>
-                      </span>
-                    )}
-                    <Icon
-                      name="expand_more"
-                      className="size-4 text-gray-400 group-hover:text-primary transition-colors"
-                    />
-                    <div className="absolute top-full left-0 mt-2 w-60 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 p-2 border border-pink-50">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.label}
-                          href={child.href}
-                          className={cn(
-                            "block px-4 py-2.5 text-sm rounded-lg transition-colors",
-                            isActive(child.href)
-                              ? "bg-pink-50 text-primary font-semibold"
-                              : "text-gray-600 hover:bg-pink-50 hover:text-primary"
-                          )}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )
-              }
 
+        <NavigationMenu.Root
+          aria-label="Nawigacja główna"
+          className="hidden min-[1120px]:block"
+          skipDelayDuration={0}
+        >
+          <NavigationMenu.List className="flex items-center gap-[clamp(1rem,1.8vw,2rem)]">
+            {site.nav.map((item) => {
+              const active = isActive(item.href) || item.children?.some((child) => isActive(child.href))
               return (
-                <Link
+                <NavigationMenu.Item
                   key={item.label}
-                  href={item.href ?? "#"}
                   className={cn(
-                    "text-[15px] font-serif italic transition-colors",
-                    isActive(item.href)
-                      ? "text-primary font-bold"
-                      : "text-gray-600 font-medium hover:text-primary"
+                    "relative flex items-center text-sm font-semibold whitespace-nowrap",
+                    active && "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary"
                   )}
                 >
-                  <span className="flex items-center gap-2">
-                    {item.label}
-                    {item.badge && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider shadow-md shining-badge">
-                        {item.badge}
-                      </span>
-                    )}
-                  </span>
-                </Link>
+                  {item.href && (
+                    <NavigationMenu.Link asChild active={isActive(item.href)}>
+                      <Link href={item.href} className="flex min-h-11 items-center gap-2 hover:text-primary">
+                        <NavLabel item={item} />
+                      </Link>
+                    </NavigationMenu.Link>
+                  )}
+                  {!!item.children?.length && (
+                    <>
+                      <NavigationMenu.Trigger
+                        className={cn(
+                          "group flex min-h-11 items-center gap-1 hover:text-primary data-[state=open]:text-primary",
+                          item.href && "min-w-7 justify-center pointer-coarse:min-w-11"
+                        )}
+                        aria-label={item.href ? `Rozwiń menu: ${item.label}` : undefined}
+                      >
+                        {!item.href && <NavLabel item={item} />}
+                        <Icon
+                          name="expand_more"
+                          className="size-4 transition-transform group-data-[state=open]:rotate-180"
+                        />
+                      </NavigationMenu.Trigger>
+                      <NavigationMenu.Content className="absolute top-full -left-4 w-64 rounded-xl border bg-white p-2 text-foreground shadow-(--shadow-menu)">
+                        {item.children.map(({ label, href }) => (
+                          <NavigationMenu.Link key={href} asChild active={isActive(href)}>
+                            <Link
+                              href={href}
+                              className="flex min-h-11 items-center rounded-lg px-3 py-2 font-medium whitespace-normal hover:bg-background-soft hover:text-primary aria-current:text-primary"
+                            >
+                              {label}
+                            </Link>
+                          </NavigationMenu.Link>
+                        ))}
+                      </NavigationMenu.Content>
+                    </>
+                  )}
+                </NavigationMenu.Item>
               )
             })}
-          </nav>
-          {socials.length > 0 && (
-            <div className="flex items-center gap-1.5 border-l border-pink-100 pl-3">
-              {socials.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className="flex size-8 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-pink-50 hover:text-primary"
-                >
-                  <Icon
-                    name={getSocialIconName(social.label)}
-                    className="size-4"
-                  />
-                </Link>
-              ))}
-            </div>
-          )}
+          </NavigationMenu.List>
+        </NavigationMenu.Root>
+
+        <div className="flex items-center gap-1 sm:gap-4">
+          <div className="hidden min-[1340px]:block">
+            <SocialLinks site={site} />
+          </div>
           {site.cta && (
-            <Link
-              href={site.cta.href}
-              className="group flex items-center justify-center overflow-hidden rounded-full h-11 px-8 bg-primary text-white text-sm font-semibold tracking-wide hover:bg-primary-hover transition-all shadow-lg shadow-pink-200 hover:shadow-pink-300 hover:-translate-y-0.5"
-            >
-              <span>{site.cta.label}</span>
-            </Link>
+            <Button asChild className="px-2.5 text-xs min-[360px]:px-4 min-[360px]:text-[13px] sm:px-6 sm:text-sm">
+              <Link href={site.cta.href} onClick={closeMenu}>
+                {site.cta.label}
+              </Link>
+            </Button>
           )}
+          <Button
+            ref={toggle}
+            size="icon"
+            variant="ghost"
+            className="-mr-2 min-[1120px]:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X className="size-6" /> : <Icon name="menu" className="size-6" />}
+          </Button>
         </div>
-        <button
-          className="lg:hidden text-gray-800 p-2"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-label="Toggle menu"
-        >
-          <Icon name="menu" className="size-5" />
-        </button>
       </div>
-      {menuOpen && (
-        <div className="lg:hidden mt-4 rounded-2xl border border-pink-100 bg-white shadow-lg p-4">
-          <nav className="flex flex-col gap-4">
-            {site.nav.map((item) => (
-              <div key={item.label} className="flex flex-col gap-2">
-                {item.children?.length ? (
-                  <div>
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          "text-sm font-semibold",
-                          isItemActive(item)
-                            ? "text-primary"
-                            : "text-gray-700 hover:text-primary"
-                        )}
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {item.label}
-                        {item.badge && (
-                          <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider">
-                            {item.badge}
-                          </span>
-                        )}
-                      </Link>
-                    ) : (
-                      <p className="text-sm font-bold text-gray-700">
-                        {item.label}
-                      </p>
-                    )}
-                    <div className="mt-2 flex flex-col gap-2 pl-2">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.label}
-                          href={child.href}
-                          className={cn(
-                            "text-sm hover:text-primary",
-                            isActive(child.href)
-                              ? "text-primary font-semibold"
-                              : "text-gray-600"
-                          )}
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <Link
-                    href={item.href ?? "#"}
-                    className={cn(
-                      "text-sm font-semibold",
-                      isActive(item.href)
-                        ? "text-primary"
-                        : "text-gray-700 hover:text-primary"
-                    )}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                    {item.badge && (
-                      <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-wider">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                )}
-              </div>
+      <nav
+        id="mobile-nav"
+        hidden={!menuOpen}
+        aria-label="Nawigacja główna"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-white px-(--gutter) py-6 shadow-(--shadow-menu) min-[1120px]:hidden"
+      >
+        {site.nav.map((item) => (
+          <div key={item.label} className="border-b py-1 last:mb-2">
+            {item.href ? (
+              <Link
+                href={item.href}
+                className="flex min-h-11 items-center gap-2 font-bold aria-current:text-primary"
+                onClick={closeMenu}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                <NavLabel item={item} />
+              </Link>
+            ) : (
+              <p className="py-2 font-bold">{item.label}</p>
+            )}
+            {item.children?.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex min-h-11 items-center pl-4 text-sm text-muted-foreground aria-current:text-primary"
+                onClick={closeMenu}
+                aria-current={isActive(href) ? "page" : undefined}
+              >
+                {label}
+              </Link>
             ))}
-          </nav>
-          {socials.length > 0 && (
-            <div className="mt-5 flex items-center gap-2 border-t border-pink-100 pt-4">
-              {socials.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className="flex size-8 items-center justify-center rounded-full border border-pink-100/70 text-gray-500 transition-colors hover:border-pink-200 hover:text-primary"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Icon
-                    name={getSocialIconName(social.label)}
-                    className="size-4"
-                  />
-                </Link>
-              ))}
-            </div>
-          )}
-          {site.cta && (
-            <Link
-              href={site.cta.href}
-              className="mt-6 flex items-center justify-center rounded-full h-11 px-8 bg-primary text-white text-sm font-semibold tracking-wide hover:bg-primary-hover transition-all"
-              onClick={() => setMenuOpen(false)}
-            >
-              {site.cta.label}
-            </Link>
-          )}
-        </div>
-      )}
+          </div>
+        ))}
+        <SocialLinks site={site} />
+      </nav>
     </header>
   )
 }

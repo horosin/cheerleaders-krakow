@@ -1,34 +1,32 @@
 import Link from "next/link"
 
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
+import type { Team } from "@/lib/content/types"
 
-export function TeamCard({
-  name,
-  coach,
-  icon,
-}: {
-  name: string
-  coach: string
-  icon: string
-}) {
+export function TeamCard({ name, coach, logo, icon }: Team) {
   return (
-    <div className="snap-start shrink-0 w-[260px] flex flex-col items-center justify-center p-10 bg-gray-50 rounded-2xl border border-transparent hover:border-pink-200 hover:shadow-xl hover:shadow-pink-100/40 hover:bg-white transition-all duration-300 group cursor-pointer relative">
-      <div className="mb-6 transform group-hover:scale-110 transition-transform duration-500">
-        <Icon
-          name={icon}
-          className="size-16 text-primary/80 group-hover:text-primary drop-shadow-sm"
-          strokeWidth={1.5}
-        />
-      </div>
-      <h4 className="text-2xl font-serif font-bold text-text-dark group-hover:text-primary transition-colors text-center">
-        {name}
-      </h4>
-      <p className="text-sm font-serif italic text-gray-500 mt-2 text-center">
-        trener {coach}
+    <article className="flex snap-start flex-col items-center justify-center gap-4 px-2 text-center">
+      <h3 className="flex h-24 w-full items-center justify-center gap-2 text-xl leading-none font-extrabold tracking-tight text-balance xl:text-2xl">
+        {logo ? (
+          <img
+            src={logo}
+            alt={name}
+            draggable={false}
+            className="h-full w-full max-w-36 object-contain"
+          />
+        ) : (
+          <>
+            {icon && <Icon name={icon} className="size-6 shrink-0 text-primary" />}
+            {name}
+          </>
+        )}
+      </h3>
+      <p className="text-[13px] text-muted-foreground xl:text-sm">
+        <span className="block text-xs">Trener</span>
+        {coach}
       </p>
-      <div className="absolute bottom-6 w-8 h-1 bg-gray-200 rounded-full group-hover:w-16 group-hover:bg-primary transition-all duration-500" />
-    </div>
+    </article>
   )
 }
 
@@ -42,19 +40,15 @@ export function SponsorCard({
   href?: string
 }) {
   const content = (
-    <div className="h-24 w-56 flex items-center justify-center">
+    <div className="flex h-24 items-center justify-center px-4">
       {logo ? (
         <img
           src={logo}
           alt={`${name} logo`}
-          className="max-h-full w-full object-contain"
+          className="h-full w-full object-contain"
         />
       ) : (
-        <Icon
-          name="photo_library"
-          className="size-10 text-gray-300"
-          strokeWidth={1.75}
-        />
+        <span className="text-center font-bold">{name}</span>
       )}
     </div>
   )
@@ -69,7 +63,7 @@ export function SponsorCard({
       target="_blank"
       rel="noreferrer"
       aria-label={`Otwórz stronę sponsora ${name} w nowej karcie`}
-      className="snap-start shrink-0 block"
+      className="block snap-start focus-visible:-outline-offset-4"
     >
       {content}
     </a>
@@ -82,44 +76,30 @@ export function NewsCard({
   date,
   category,
   href,
-  tagClassName,
 }: {
   title: string
   excerpt: string
   date: string
-  category: string
+  category?: string
   href: string
-  tagClassName?: string
 }) {
-  const safeHref = href.endsWith("/") ? href : `${href}/`
   return (
-    <article className="group bg-white p-8 rounded-2xl border border-pink-50 hover:border-pink-200 transition-all duration-300 hover:shadow-xl hover:shadow-pink-100/50 flex flex-col h-full">
-      <div className="flex items-center gap-3 mb-4">
-        <span
-          className={cn(
-            "px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full border",
-            tagClassName ?? "bg-pink-50 text-primary border-pink-100"
-          )}
-        >
-          {category}
-        </span>
-        <span className="text-gray-400 text-[11px] font-medium">{date}</span>
+    <article className="group relative flex flex-col rounded-xl bg-white p-6 lg:p-8">
+      <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
+        {category && <span className="font-bold text-primary">{category}</span>}
+        <span className="text-muted-foreground">{date}</span>
       </div>
-      <h3 className="text-xl font-serif font-bold text-gray-900 group-hover:text-primary transition-colors leading-tight mb-4">
+      <h3 className="mb-4 text-2xl leading-tight font-bold tracking-tight group-hover:text-primary">
         {title}
       </h3>
-      <p className="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-4 flex-grow">
-        {excerpt}
-      </p>
-      <div className="mt-auto">
-        <Link
-          href={safeHref}
-          className="text-sm font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all"
-        >
-          Czytaj więcej
-          <Icon name="arrow_forward" className="size-4" />
-        </Link>
-      </div>
+      <p className="mb-5 line-clamp-4 leading-relaxed text-muted-foreground">{excerpt}</p>
+      <Link
+        href={href}
+        className="text-link mt-auto text-sm after:absolute after:inset-0"
+      >
+        Czytaj więcej<span className="sr-only"> w artykule „{title}”</span>
+        <Icon name="arrow_forward" className="size-4" />
+      </Link>
     </article>
   )
 }
@@ -143,27 +123,27 @@ export function VideoCard({
         href={`https://www.youtube.com/watch?v=${youtubeId}`}
         target="_blank"
         rel="noreferrer"
-        className="relative aspect-video bg-gray-100 rounded-2xl overflow-hidden shadow-sm group-hover:shadow-[0_20px_40px_-15px_rgba(236,72,153,0.3)] transition-all duration-500 border border-pink-50 ring-1 ring-black/5"
+        className="relative aspect-video overflow-hidden rounded-xl bg-muted"
       >
         <img
           src={thumbnail}
           alt={title}
-          className="object-cover w-full h-full opacity-95 group-hover:scale-105 transition-all duration-700"
+          className="h-full w-full object-cover transition-transform motion-safe:group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-300" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-20 h-20 bg-primary/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg shadow-pink-500/30 group-hover:scale-110 group-hover:bg-primary transition-all duration-300 border border-white/20">
-        <Icon name="play_arrow" className="size-9 text-white" />
-      </div>
+          <div className="flex size-16 items-center justify-center rounded-full bg-primary group-hover:bg-primary-hover">
+            <Icon name="play_arrow" className="size-8 text-white" />
+          </div>
         </div>
       </a>
       <div className="flex flex-col gap-3 px-1">
-        <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-gray-400 uppercase">
+        <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-muted-foreground uppercase">
           <span className="text-primary">{date}</span>
-          <span className="w-1 h-1 rounded-full bg-gray-300" />
+          <span className="w-1 h-1 rounded-full bg-input" />
           <span>{category}</span>
         </div>
-        <h2 className="text-3xl font-serif font-bold text-gray-900 group-hover:text-primary transition-colors leading-tight">
+        <h2 className="text-2xl font-bold tracking-tight group-hover:text-primary">
           {title}
         </h2>
       </div>
@@ -191,36 +171,36 @@ export function FundingCard({
   icon: string
 }) {
   return (
-    <div className="bg-background-soft rounded-2xl p-8 md:p-12 mb-12 border border-pink-100 shadow-sm hover:shadow-md transition-all duration-300">
+    <div className="mb-8 rounded-xl bg-background-soft p-6 last:mb-0 md:p-10">
       <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
-        <div className="w-full md:w-48 flex-shrink-0 flex items-center justify-center bg-white rounded-xl p-6 h-48 border border-pink-50">
+        <div className="hidden size-44 shrink-0 items-center justify-center rounded-xl bg-white p-5 md:flex">
           <div className="text-center">
             <Icon
               name={icon}
-              className="size-12 mb-2"
+              className="mx-auto mb-2 size-12"
               style={{ color: accentColor }}
               strokeWidth={1.5}
             />
-            <div className="text-xs font-bold uppercase tracking-widest text-gray-500">
+            <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {organization}
             </div>
           </div>
         </div>
         <div className="flex-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <span className="inline-block py-1 px-2.5 rounded bg-white text-primary text-[10px] font-bold uppercase tracking-wider border border-pink-100">
+            <span className="eyebrow">
               {organization}
             </span>
-            <span className="text-sm text-gray-400 font-mono">
+            <span className="text-sm whitespace-nowrap text-muted-foreground">
               Realizacja: {period}
             </span>
           </div>
-          <h3 className="text-3xl font-serif font-bold text-gray-900 mb-4 leading-tight">
+          <h2 className="mb-4 text-2xl leading-tight font-bold tracking-tight md:text-3xl">
             {title}
-          </h3>
+          </h2>
           {supportAmount && (
-            <div className="mb-5 inline-flex flex-col rounded-2xl border border-pink-100 bg-white px-4 py-3 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+            <div className="mb-5 inline-flex flex-col rounded-lg bg-white px-4 py-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
                 Kwota wsparcia
               </span>
               <span className="text-lg font-bold text-primary">
@@ -228,83 +208,17 @@ export function FundingCard({
               </span>
             </div>
           )}
-          <p className="text-gray-600 leading-relaxed mb-8">{summary}</p>
+          <p className="leading-relaxed text-muted-foreground">{summary}</p>
           {reportUrl && (
-            <div className="flex items-center">
-              <a
-                href={reportUrl}
-                className="group flex items-center justify-center gap-2 rounded-full h-11 px-6 bg-primary text-white text-sm font-semibold tracking-wide hover:bg-primary-hover transition-all shadow-lg shadow-pink-200 hover:shadow-pink-300 hover:-translate-y-0.5"
-              >
+            <Button asChild className="mt-6">
+              <a href={reportUrl}>
                 <Icon name="download" className="size-4" />
-                <span>Pobierz sprawozdanie</span>
+                Pobierz sprawozdanie
               </a>
-            </div>
+            </Button>
           )}
         </div>
       </div>
     </div>
   )
-}
-
-export function DownloadCard({
-  title,
-  detail,
-  format,
-}: {
-  title: string
-  detail: string
-  format: string
-}) {
-  return (
-    <div className="flex items-center justify-between p-5 rounded-xl border border-gray-200 bg-white hover:border-primary hover:shadow-lg hover:shadow-pink-100/50 transition-all group">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-gray-50 text-gray-600 flex items-center justify-center font-bold text-xs border border-gray-100">
-          {format}
-        </div>
-        <div className="flex flex-col">
-          <span className="font-bold text-gray-800 text-sm">{title}</span>
-          <span className="text-[10px] text-gray-500">{detail}</span>
-        </div>
-      </div>
-      <button className="w-8 h-8 rounded-full bg-gray-50 text-gray-400 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-        <Icon name="download" className="size-4" />
-      </button>
-    </div>
-  )
-}
-
-export function InfoCard({
-  title,
-  description,
-  icon,
-  href,
-}: {
-  title: string
-  description: string
-  icon: string
-  href?: string
-}) {
-  const content = (
-    <div className="bg-white border border-pink-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-[0_10px_40px_-10px_rgba(219,39,119,0.12)] transition-all duration-300">
-      <div className="size-20 flex items-center justify-center bg-pink-50 rounded-2xl text-primary shrink-0">
-        <Icon name={icon} className="size-10" strokeWidth={1.5} />
-      </div>
-      <div>
-        <h3 className="text-2xl font-serif font-bold text-text-dark mb-2">
-          {title}
-        </h3>
-        <p className="text-gray-600">{description}</p>
-      </div>
-    </div>
-  )
-
-  if (href) {
-    return (
-      <Link href={href} className="block">
-        {content}
-      </Link>
-    )
-  }
-
-  return content
 }

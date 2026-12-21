@@ -1,5 +1,6 @@
 ---
 title: Cheerleaders Kraków
+logo: /uploads/logos/cheerleaders-krakow.svg
 tagline: Zespół cheerleaders z Krakowa rozwijający dyscyplinę od 25 lat oraz
   organizujący międzynarodowe mistrzostwa cheerleadingu.
 nav:
@@ -46,6 +47,8 @@ footerColumns:
         href: /filmy/
   - title: Informacje
     links:
+      - label: Materiały marki
+        href: /marka/
       - label: 1,5% podatku
         href: /pozostale/1-5-podatku/
       - label: Finansowanie

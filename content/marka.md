@@ -1,61 +1,32 @@
 ---
-eyebrow: "Brand Assets"
-title: "Nasza Tożsamość"
-description: "Zbiór oficjalnych materiałów graficznych, logotypów oraz wytycznych dotyczących identyfikacji wizualnej Cheerleaders Krakow."
-palette:
-  - name: "Brand Magenta"
-    hex: "#EC4899"
-    rgb: "236, 72, 153"
-  - name: "Blush Pink"
-    hex: "#FBCFE8"
-    rgb: "251, 207, 232"
-  - name: "Off-White"
-    hex: "#FFFFFF"
-    rgb: "255, 255, 255"
-  - name: "Charcoal"
-    hex: "#333333"
-    rgb: "51, 51, 51"
-  - name: "Soft Grey"
-    hex: "#F3F4F6"
-    rgb: "243, 244, 246"
-typography:
-  title: "Krój Pisma"
-  description: "Elegancki i nowoczesny zestaw typografii wspierający komunikację marki."
-  headingFont: "Playfair Display"
-  bodyFont: "DM Sans"
-logoVariants:
-  - title: "Wersja Podstawowa"
-    variant: "light"
-  - title: "Wersja Negatywowa"
-    variant: "dark"
-downloads:
-  - title: "Logo Vector"
-    detail: "Skalowalne"
-    format: "SVG"
-  - title: "Logo Transparent"
-    detail: "2000x2000px"
-    format: "PNG"
-  - title: "Logo White BG"
-    detail: "2000x2000px"
-    format: "JPG"
-  - title: "Brand Book"
-    detail: "Dokumentacja"
-    format: "PDF"
-visualTiles:
-  - title: "Minimal Card"
-    description: "Gradienty, miękkie światło, subtelny layout."
-    variant: "minimal"
-  - title: "Bold"
-    description: "Mocny kontrast i gradientowe akcenty."
-    variant: "bold"
-  - title: "Editorial"
-    description: "Układ oparty o fotografie i typografię."
-    variant: "editorial"
-  - title: "Soft Accents"
-    description: "Delikatne tła i świetliste akcenty."
-    variant: "soft"
+eyebrow: Cheerleaders Kraków
+title: Identyfikacja wizualna
+description: Logo klubu i zespołów, kolory oraz przykłady typografii do wykorzystania w materiałach o Cheerleaders Kraków.
 guidelines:
-  title: "Wytyczne"
-  description: "Prosimy o nieedytowanie kolorów logo, zachowanie odpowiedniego pola ochronnego oraz stosowanie wyłącznie oficjalnych fontów marki."
-  ctaLabel: "Pobierz pełny PDF z wytycznymi (2.4 MB)"
+  title: Logo klubu i zespołów
+  description: Umieść logo na białym tle i zachowaj jego proporcje. Zostaw wolne miejsce wokół całego znaku, także przy ozdobnych zakończeniach liter.
+paletteIntro:
+  title: Kolory
+  description: Do tekstu na białym i jasnoróżowym tle stosujemy dwa kolory, atrament i malinę. Róż i koral podkreślają łuki inspirowane literami w logo.
+palette:
+  - name: Atrament
+    hex: "#231F20"
+    rgb: "35, 31, 32"
+  - name: Malina
+    hex: "#CF0754"
+    rgb: "207, 7, 84"
+  - name: Róż
+    hex: "#FF557D"
+    rgb: "255, 85, 125"
+  - name: Koral
+    hex: "#FF926E"
+    rgb: "255, 146, 110"
+  - name: Jasny róż
+    hex: "#FFF0F3"
+    rgb: "255, 240, 243"
+typography:
+  title: Typografia
+  description: W nagłówkach używamy pogrubionego kroju DM Sans. W dłuższych tekstach stosujemy jego zwykłą odmianę i zwiększamy odstęp między wierszami.
+  headingFont: DM Sans ExtraBold
+  bodyFont: DM Sans Regular
 ---

@@ -1,5 +1,6 @@
 import type { LucideIcon, LucideProps } from "lucide-react"
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -49,6 +50,7 @@ import {
 const iconMap: Record<string, LucideIcon> = {
   arrow_back: ArrowLeft,
   arrow_forward: ArrowRight,
+  arrow_downward: ArrowDown,
   arrow_outward: ArrowUpRight,
   badge: BadgeCheck,
   calendar_month: CalendarDays,

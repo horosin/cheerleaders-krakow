@@ -13,6 +13,7 @@ export type NavItemChild = {
 
 export type SiteConfig = {
   title: string
+  logo?: string
   tagline?: string
   nav: NavItem[]
   cta?: {
@@ -97,7 +98,8 @@ export type HomePage = {
 export type Team = {
   name: string
   coach: string
-  icon: string
+  logo?: string
+  icon?: string
 }
 
 export type Sponsor = {
@@ -116,7 +118,7 @@ export type NewsPost = {
   slug: string
   title: string
   date: string
-  category: string
+  category?: string
   excerpt: string
   heroImage?: string
   body: string
@@ -197,6 +199,10 @@ export type BrandPage = {
   eyebrow: string
   title: string
   description: string
+  paletteIntro: {
+    title: string
+    description: string
+  }
   palette: Array<{ name: string; hex: string; rgb: string }>
   typography: {
     title: string
@@ -204,13 +210,9 @@ export type BrandPage = {
     headingFont: string
     bodyFont: string
   }
-  logoVariants: Array<{ title: string; variant: "light" | "dark" }>
-  downloads: Array<{ title: string; detail: string; format: string }>
-  visualTiles: Array<{ title: string; description: string; variant: string }>
   guidelines: {
     title: string
     description: string
-    ctaLabel: string
   }
 }
 
