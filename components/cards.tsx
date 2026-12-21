@@ -6,24 +6,24 @@ import type { Team } from "@/lib/content/types"
 
 export function TeamCard({ name, coach, logo, icon }: Team) {
   return (
-    <article className="flex snap-start flex-col items-center justify-center gap-4 px-2 text-center">
-      <h3 className="flex h-24 w-full items-center justify-center gap-2 text-xl leading-none font-extrabold tracking-tight text-balance xl:text-2xl">
+    <article className="flex snap-start flex-col items-center gap-3 px-2 text-center [overflow-wrap:anywhere] lg:max-xl:px-1">
+      <h3 className="flex min-h-20 w-full items-center justify-center gap-2 text-2xl leading-none font-extrabold tracking-[-0.04em] text-balance xl:min-h-24 xl:text-[1.75rem]">
         {logo ? (
           <img
             src={logo}
             alt={name}
             draggable={false}
-            className="h-full w-full max-w-36 object-contain"
+            className="h-20 w-full max-w-32 object-contain xl:h-24 xl:max-w-36"
           />
         ) : (
           <>
             {icon && <Icon name={icon} className="size-6 shrink-0 text-primary" />}
-            {name}
+            <span className="max-w-[7ch]">{name}</span>
           </>
         )}
       </h3>
-      <p className="text-[13px] text-muted-foreground xl:text-sm">
-        <span className="block text-xs">Trener</span>
+      <p className="text-sm font-medium text-balance max-[350px]:max-w-[12ch]">
+        <span className="mb-0.5 block text-xs font-medium text-muted-foreground">Trener</span>
         {coach}
       </p>
     </article>
@@ -40,15 +40,16 @@ export function SponsorCard({
   href?: string
 }) {
   const content = (
-    <div className="flex h-24 items-center justify-center px-4">
+    <div className="flex min-h-24 items-center justify-center px-2 lg:px-4">
       {logo ? (
         <img
           src={logo}
           alt={`${name} logo`}
-          className="h-full w-full object-contain"
+          draggable={false}
+          className="h-24 w-full object-contain"
         />
       ) : (
-        <span className="text-center font-bold">{name}</span>
+        <span className="text-center font-bold [overflow-wrap:anywhere]">{name}</span>
       )}
     </div>
   )
@@ -63,7 +64,7 @@ export function SponsorCard({
       target="_blank"
       rel="noreferrer"
       aria-label={`Otwórz stronę sponsora ${name} w nowej karcie`}
-      className="block snap-start focus-visible:-outline-offset-4"
+      className="block snap-start rounded-lg hover:bg-background-soft focus-visible:-outline-offset-4 active:opacity-80"
     >
       {content}
     </a>
@@ -84,22 +85,21 @@ export function NewsCard({
   href: string
 }) {
   return (
-    <article className="group relative flex flex-col rounded-xl bg-white p-6 lg:p-8">
-      <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
-        {category && <span className="font-bold text-primary">{category}</span>}
-        <span className="text-muted-foreground">{date}</span>
+    <article className="news-entry flex flex-col rounded-xl bg-card p-5 sm:p-6 xl:p-7">
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span className="font-bold text-primary tabular-nums">{date}</span>
+        {category && <span className="text-muted-foreground">{category}</span>}
       </div>
-      <h3 className="mb-4 text-2xl leading-tight font-bold tracking-tight group-hover:text-primary">
-        {title}
+      <h3 className="mb-3 text-[1.375rem] leading-tight font-bold tracking-tight text-pretty xl:text-2xl">
+        <Link href={href}>{title}</Link>
       </h3>
-      <p className="mb-5 line-clamp-4 leading-relaxed text-muted-foreground">{excerpt}</p>
-      <Link
-        href={href}
-        className="text-link mt-auto text-sm after:absolute after:inset-0"
-      >
-        Czytaj więcej<span className="sr-only"> w artykule „{title}”</span>
+      <p className="mb-4 line-clamp-3 leading-relaxed text-pretty text-muted-foreground sm:line-clamp-4">
+        {excerpt}
+      </p>
+      <span className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-primary" aria-hidden="true">
+        Czytaj więcej
         <Icon name="arrow_forward" className="size-4" />
-      </Link>
+      </span>
     </article>
   )
 }

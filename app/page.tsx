@@ -25,14 +25,14 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="relative isolate flex min-h-[32rem] items-center overflow-hidden bg-background-soft py-25 md:min-h-[36rem] lg:py-24">
+      <section className="relative isolate flex min-h-[30rem] items-center overflow-hidden bg-background-soft py-25 md:min-h-[34rem] lg:py-20">
         <ClubRibbon
           side="left"
-          className="-bottom-20 -left-[4%] w-[min(49vw,12.75rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
+          className="-bottom-20 -left-[4%] w-[min(49vw,11.5rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
         />
         <ClubRibbon
           side="right"
-          className="-top-22 -right-[3%] w-[min(49vw,12.75rem)] min-[425px]:-top-28 md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
+          className="-top-24 -right-[3%] w-[min(49vw,11.5rem)] md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
         />
         <div className="site-wrap text-center">
           <h1 className="display-title">
@@ -71,14 +71,14 @@ export default function HomePage() {
 
       <section className="section-pad bg-background-soft">
         <div className="site-wrap">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-3 lg:mb-8">
             <SectionHeading {...home.newsSection} />
-            <Link className="text-link" href={home.newsSection.ctaHref}>
+            <Link className="text-link max-sm:text-sm" href={home.newsSection.ctaHref}>
               {home.newsSection.ctaLabel}
               <Icon name="arrow_forward" className="size-4" />
             </Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 sm:max-lg:[&>article:first-child:nth-last-child(odd)]:col-span-2 lg:grid-cols-3 xl:gap-6">
             {newsPosts.map((post) => (
               <NewsCard
                 key={post.slug}

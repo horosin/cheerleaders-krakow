@@ -35,7 +35,7 @@ export default async function StowarzyszeniePage({ params }: PageProps) {
     notFound()
   }
 
-  const bodyHtml = await renderMarkdown(page.body)
+  const bodyHtml = await renderMarkdown(page.body, { article: true })
 
   return <SimplePage title={page.title} bodyHtml={bodyHtml} />
 }

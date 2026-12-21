@@ -38,7 +38,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
     notFound()
   }
 
-  const bodyHtml = await renderMarkdown(post.body)
+  const bodyHtml = await renderMarkdown(post.body, { article: true })
 
   return (
     <main>
@@ -47,25 +47,18 @@ export default async function NewsDetailPage({ params }: PageProps) {
         title={post.title}
         description={formatDateShort(post.date)}
         image={post.heroImage}
+        compact
       />
 
-      <section className="section-pad">
-        <div className="site-wrap max-w-3xl">
-          <div
-            className="prose prose-lg max-w-none"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-          />
-          <div className="mt-12">
-            <Link
-              href="/news/"
-              className="text-link"
-            >
-              <Icon name="arrow_back" className="size-4" />
-              Wróć do aktualności
-            </Link>
-          </div>
+      <article className="site-wrap reading">
+        <div className="prose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+        <div className="mt-10 border-t pt-5">
+          <Link href="/news/" className="text-link">
+            <Icon name="arrow_back" className="size-4" />
+            Wróć do aktualności
+          </Link>
         </div>
-      </section>
+      </article>
     </main>
   )
 }
