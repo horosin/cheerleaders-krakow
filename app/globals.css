@@ -218,6 +218,37 @@
     }
   }
 
+  .championship-promo {
+    /* Keep ICCK's colours local to this section. */
+    --primary-foreground: #0b0912;
+    --primary: #ffe626;
+    --primary-hover: #fff;
+    --ring: var(--primary);
+    color: white;
+    background: var(--primary-foreground);
+
+    .text-link {
+      color: inherit;
+
+      &:is(:hover, :focus-visible) {
+        color: var(--primary);
+      }
+    }
+
+    .championship-photo {
+      mask-image: linear-gradient(black 58%, transparent);
+
+      /* Blend the top edge into the background behind the language link. */
+      img {
+        mask-image: linear-gradient(transparent, #0006 2.5rem, black 4.5rem);
+      }
+
+      @media (min-width: 48rem) {
+        mask-image: linear-gradient(to right, transparent, #0002 20%, black 44%);
+      }
+    }
+  }
+
   .news-entry {
     position: relative;
     overflow-wrap: anywhere;

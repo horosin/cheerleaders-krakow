@@ -86,6 +86,7 @@ export type HomeFile = {
   eventHighlight: Localized<{
     infoLabel: string
     registrationLabel: string
+    mediaLabel?: string
     englishLabel?: string
   }>
   videoHighlight: Localized<Highlight>

@@ -22,19 +22,21 @@ for (const file of readdirSync(directory).filter((name) => name.endsWith(".md"))
     const start = calendarDate(data.dateStart)
     const end = calendarDate(data.dateEnd)
     if (start && end) assert.ok(start <= end, "Competition ends before it starts")
+    if (data.promoImage) {
+      assert.match(data.promoImage, /^\/uploads\//)
+      assert.ok(existsSync(new URL(data.promoImage.slice(1), publicRoot)), `Missing ${data.promoImage}`)
+    }
 
     for (const lang of ["pl", "en"]) {
       const page = data.details[lang]
       assert.ok(page.title.trim(), `Missing ${lang} title`)
       assert.equal(page.dateStart, undefined)
       assert.equal(page.dateEnd, undefined)
-      const { redirectUrl, registrationUrl } = page
-      for (const url of [redirectUrl, registrationUrl]) {
-        if (url) assert.equal(new URL(url).protocol, "https:")
-      }
-      if (redirectUrl && registrationUrl) {
-        assert.notEqual(new URL(redirectUrl).href, new URL(registrationUrl).href, "Duplicate entry and event links")
-      }
+      const links = [page.redirectUrl, page.registrationUrl, page.mediaUrl]
+        .filter(Boolean)
+        .map((href) => new URL(href))
+      for (const link of links) assert.equal(link.protocol, "https:")
+      assert.equal(new Set(links.map((link) => link.href)).size, links.length, `Duplicate ${lang} event links`)
 
       const cards = page.sections?.files?.cards ?? []
       for (const item of [...(page.ctas ?? []), ...cards]) {

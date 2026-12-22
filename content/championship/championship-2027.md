@@ -2,10 +2,14 @@
 slug: championship-2027
 dateStart: "2027-03-06"
 dateEnd: "2027-03-07"
+promoImage: /uploads/championship/krakow-2026-huddle.webp
 details:
   pl:
     redirectUrl: https://icck.pl/
     registrationUrl: https://icck.pl/dla-zawodnikow
+    mediaUrl: https://icck.pl/dla-mediow
+    promoText: Na Międzynarodowych Mistrzostwach Cheerleadingu spodziewamy się
+      około 1600 startujących. Wystąp z drużyną, kibicuj z trybun lub relacjonuj zawody!
     eyebrow: "International Cheerleading Championship"
     title: "Międzynarodowe Mistrzostwa Cheerleadingu"
     subtitle: "Kraków, 6–7 marca 2027"
@@ -40,6 +44,9 @@ details:
   en:
     redirectUrl: https://icck.pl/en
     registrationUrl: https://icck.pl/en/athletes
+    mediaUrl: https://icck.pl/en/media
+    promoText: We’re expecting around 1,600 athletes in Kraków. Bring your team,
+      cheer from the stands or cover the championship.
     eyebrow: "International Cheerleading Championship"
     title: "International Cheerleading Championship"
     subtitle: "Kraków, March 6–7, 2027"
@@ -69,6 +76,6 @@ details:
         icon: "location_on"
         body: |
           The championship will be held at **Suche Stawy Sports Hall** in Kraków, the same venue as the previous edition.
-        address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
+        address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
         mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
 ---

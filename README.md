@@ -11,7 +11,7 @@ Polska strona działa pod `/`, a angielska pod `/en/`. W [Pages CMS](https://pag
 - **Strona główna** i **Ogólne** mają osobne teksty, menu i stopki. W sekcji „Z życia klubu” na polskiej stronie pojawiają się najnowsze wpisy, a na angielskiej opis i zdjęcie klubu.
 - **Aktualności**, **strony stowarzyszenia**, **pozostałe strony** i **finansowanie** publikuj tylko po polsku. Link do ważnej nowej podstrony możesz dodać w angielskim menu „In Polish”. Na stronach bez tłumaczenia przycisk EN prowadzi do angielskiej strony głównej.
 - **Filmy** dodawaj raz w sekcji „Ogólne”. Film pojawi się w każdym języku, w którym wpiszesz tytuł.
-- **Mistrzostwa** dodawaj jako jeden wpis z tytułem w obu językach. Nazwa pliku, daty i film są wspólne. Linki do strony zawodów i zgłoszeń wpisuj osobno dla każdego języka. Zachowaj adresy w formacie `/championship-2026/` i `/championship-2026/en/`.
+- **Mistrzostwa** dodawaj jako jeden wpis z tytułem w obu językach. Nazwa pliku, daty, zdjęcie i film są wspólne. W najnowszej edycji uzupełnij zaproszenie na stronę główną oraz linki do strony zawodów, zgłoszeń drużyn i materiałów dla mediów osobno dla każdego języka. Zachowaj adresy w formacie `/championship-2026/` i `/championship-2026/en/`.
 
 Po zapisaniu zmian na głównej gałęzi wybierz **Publikuj stronę** w Pages CMS.
 

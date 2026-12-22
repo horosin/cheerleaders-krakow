@@ -401,7 +401,7 @@ content:
         localized: true
         required: true
         label: Zawody ICCK
-        description: "Tytuł, daty i adres hali pochodzą z najnowszej edycji w sekcji Mistrzostwa. Tam też ustawisz linki do strony zawodów i zgłoszeń dla każdego języka."
+        description: "Zdjęcie, zaproszenie, termin, miejsce i linki do zawodów, zgłoszeń oraz materiałów dla mediów pochodzą z najnowszej edycji w sekcji Mistrzostwa."
         type: object
         fields:
           - name: infoLabel
@@ -410,6 +410,9 @@ content:
           - name: registrationLabel
             label: Etykieta zasad zgłaszania drużyn
             description: "Tekst widoczny też w menu. Nie zapowiadaj otwarcia zapisów bez potwierdzenia organizatora."
+            type: string
+          - name: mediaLabel
+            label: Etykieta linku dla mediów
             type: string
           - name: englishLabel
             label: Etykieta wersji angielskiej
@@ -610,12 +613,16 @@ content:
         label: Wideorelacja (YouTube)
         description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
         type: string
+      - name: promoImage
+        label: Zdjęcie do zaproszenia na stronie głównej
+        description: "Wybierz poziome zdjęcie bez tekstu z główną postacią pośrodku kadru. Wspólne dla obu języków."
+        type: image
       - name: details
         label: Informacje o zawodach
         type: object
         localized: true
         required: true
-        description: "Przełącz język, żeby uzupełnić drugą wersję. Slug, daty i film są wspólne dla obu wersji."
+        description: "Przełącz język, żeby uzupełnić drugą wersję. Slug, daty, zdjęcie i film są wspólne dla obu wersji."
         fields:
           - name: redirectUrl
             label: Przekierowanie na stronę wydarzenia
@@ -627,6 +634,15 @@ content:
             description: "Adres HTTPS instrukcji dla drużyn, inny niż strona główna zawodów. Zostaw puste, jeśli organizator ich nie ogłosił."
             type: string
             pattern: "^(https://.+)?$"
+          - name: mediaUrl
+            label: Materiały i akredytacje dla mediów
+            description: "Adres HTTPS strony dla mediów w wybranym języku. Zostaw puste, aby ukryć link."
+            type: string
+            pattern: "^(https://.+)?$"
+          - name: promoText
+            label: Zaproszenie na stronie głównej
+            description: "Krótko zaproś na zawody. Daty i adres hali pojawią się automatycznie."
+            type: text
           - name: eyebrow
             label: Nadtytuł
             type: string
