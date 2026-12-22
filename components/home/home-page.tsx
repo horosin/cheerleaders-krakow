@@ -29,6 +29,12 @@ export function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <main>
+      <link
+        rel="stylesheet"
+        href="/hero-ribbons.css"
+        media="(prefers-reduced-motion: no-preference)"
+        precedence="default"
+      />
       <section className="relative isolate flex min-h-[30rem] items-center overflow-hidden bg-background-soft py-25 md:min-h-[34rem] lg:py-20">
         <ClubRibbon
           side="left"
