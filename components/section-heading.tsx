@@ -1,3 +1,4 @@
+import { IntroRibbon } from "@/components/club-ribbon"
 import { cn } from "@/lib/utils"
 
 type HeadingProps = {
@@ -34,7 +35,8 @@ export function PageIntro({
   compact = false,
 }: HeadingProps & { image?: string; imageAlt?: string; compact?: boolean }) {
   return (
-    <section className={cn("ribbon-panel", image && "with-image")}>
+    <section className="ribbon-panel">
+      {!image && <IntroRibbon />}
       <div className={cn(
         "site-wrap flex flex-col items-center text-center",
         compact ? "py-12 lg:py-16" : "py-14 lg:py-20",

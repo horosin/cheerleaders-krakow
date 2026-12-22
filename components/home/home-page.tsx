@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import type { Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
+import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
@@ -31,6 +32,14 @@ export function HomePage({ lang }: { lang: Locale }) {
   return (
     <main>
       <section className="ribbon-panel club-hero">
+        <ClubRibbon
+          side="left"
+          className="-bottom-20 -left-[4%] w-[min(49vw,11.5rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
+        />
+        <ClubRibbon
+          side="right"
+          className="-top-24 -right-[3%] w-[min(49vw,11.5rem)] md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
+        />
         <div className="site-wrap text-center">
           <h1 className="display-title">
             {prefix}{" "}
@@ -134,6 +143,8 @@ export function HomePage({ lang }: { lang: Locale }) {
       </section>
 
       <section id="kontakt" className="ribbon-panel join-panel section-pad mt-(--edge) text-white">
+        <ClubRibbon side="left" className="-bottom-12 -left-[5%] lg:bottom-0" />
+        <ClubRibbon side="right" className="-top-12 -right-[5%] lg:top-0" />
         <div className="site-wrap text-center">
           <h2 className="section-title">{home.ctaBand.title}</h2>
           <p className="mx-auto mt-5 mb-7 max-w-xl text-lg leading-relaxed text-balance">

@@ -173,36 +173,7 @@
     margin-inline: var(--edge);
     border-radius: var(--panel-radius);
     background: linear-gradient(185deg, var(--background-soft), #ffeaf0);
-
-    &::before, &::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      pointer-events: none;
-      width: min(23vw, 24rem);
-      aspect-ratio: 43 / 56;
-      background-size: 100% 100%;
-    }
-
-    &::before {
-      bottom: 0;
-      left: -5%;
-      background-image: url("/brand/ribbon-left.svg");
-    }
-
-    &::after {
-      top: 0;
-      right: -5%;
-      background-image: url("/brand/ribbon-right.svg");
-    }
-
-    @media (width < 48rem) {
-      &::before { bottom: -4.25rem; left: -2rem; width: 7rem; }
-      &::after { top: -4.25rem; right: -2rem; width: 7rem; }
-    }
   }
-
-  .with-image::before, .with-image::after { content: none; }
 
   .club-hero {
     display: flex;
@@ -210,29 +181,8 @@
     min-height: clamp(28rem, 39.4vw, 40rem);
     padding-block: clamp(4rem, 5.25vw, 6rem);
 
-    &::before, &::after {
-      height: 100%;
-      width: 30%;
-    }
-
-    &::before { left: -1%; bottom: -2%; }
-    &::after { right: -2%; top: 0; width: 33%; }
-
-    @media (48rem <= width < 64rem) {
-      &::before { left: -5%; }
-      &::after { right: -6%; }
-    }
-
     @media (width < 48rem) {
       padding-block: clamp(7rem, 30vw, 9rem);
-
-      &::before, &::after {
-        height: clamp(12rem, 54vw, 15rem);
-        width: min(60%, 19rem);
-      }
-
-      &::before { left: -7%; bottom: -3.75rem; }
-      &::after { right: -10%; top: -4rem; }
     }
   }
 
@@ -240,29 +190,15 @@
     background: var(--primary);
     --ring: white;
 
-    &::before, &::after {
+    & > svg {
       width: min(33%, 34rem);
       opacity: 0.6;
       mix-blend-mode: soft-light;
+
+      @media (width < 64rem) {
+        width: 10rem;
+      }
     }
-
-    @media (width < 64rem) {
-      &::before, &::after { width: 10rem; }
-    }
-  }
-
-  /* The folds unfurl once. The text and controls stay in place. */
-  @media (prefers-reduced-motion: no-preference) {
-    .club-hero::before, .club-hero::after {
-      animation: unfurl 850ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .club-hero::before { transform-origin: bottom left; }
-    .club-hero::after { transform-origin: top right; }
-  }
-
-  @keyframes unfurl {
-    from { transform: scale(0.86, 0.94); }
   }
 
   .display-title, .page-title, .section-title {

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import type { ChampionshipPage, ChampionshipSection, NavItemChild } from "@/lib/content/types"
 import { routes, type Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
+import { IntroRibbon } from "@/components/club-ribbon"
 import { Venue } from "@/components/championship/venue"
 import { Icon } from "@/components/icon"
 import { VideoPlayer } from "@/components/video-player"
@@ -108,6 +109,7 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
   return (
     <div lang={lang}>
       <section className="ribbon-panel">
+        <IntroRibbon />
         <div className="site-wrap section-pad flex flex-col items-center gap-6 text-center">
           {page.eyebrow !== page.title && (
             <p className="eyebrow">{page.eyebrow}</p>
