@@ -16,7 +16,7 @@ pl:
       title: "O zawodach"
       icon: "celebration"
       body: |
-        W ciągu dwóch dni w krakowskiej hali **Suche Stawy** wystąpiło ponad **1600 zawodniczek i zawodników** z Polski i zagranicy. W sobotę drużyny rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
+        W ciągu dwóch dni w krakowskiej hali **Suche Stawy** wystąpiły **1594 osoby** z Polski i zagranicy. W sobotę drużyny rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
 
         Nasze zespoły zdobyły dwa brązowe medale. **Teen Dancers Jazz** zajęły trzecie miejsce w Cheer Jazz w kategorii młodzik, a **Chilli** w seniorskiej kategorii Freestyle Pom.
     files:
@@ -82,7 +82,7 @@ en:
       title: "About the competition"
       icon: "celebration"
       body: |
-        More than **1,600 athletes** from Poland and abroad competed over two days at **Suche Stawy Sports Hall** in Kraków. Saturday featured the dance events and Sunday was dedicated to Cheer.
+        **1,594 athletes** from Poland and abroad competed over two days at **Suche Stawy Sports Hall** in Kraków. Saturday featured the dance events and Sunday was dedicated to Cheer.
 
         Our teams took two bronze medals. **Teen Dancers Jazz** finished third in Cheer Jazz in the Młodzik age group, and **Chilli** came third in Senior Freestyle Pom.
     files:

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation"
 
 import type { ChampionshipPage, ChampionshipSection, NavItemChild } from "@/lib/content/types"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
-import { setChampionshipLanguage, useChampionshipLanguage } from "@/components/championship/language"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
 import { IntroRibbon } from "@/components/club-ribbon"
@@ -18,14 +17,11 @@ type ChampionshipPageView = ChampionshipPage & {
   richTextHtml?: string
 }
 
-type ChampionshipContent = {
+type ChampionshipViewProps = {
+  slug: string
+  lang: "pl" | "en"
   page: ChampionshipPageView
   sections: SectionView[]
-}
-
-type ChampionshipViewProps = {
-  pl: ChampionshipContent
-  en: ChampionshipContent
   currentEdition: { label: string; href: string; englishUrl?: string } | null
   archive: NavItemChild[]
 }
@@ -58,16 +54,14 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
   }
 }
 
-export function ChampionshipView({ pl, en, currentEdition, archive }: ChampionshipViewProps) {
-  const lang = useChampionshipLanguage()
+export function ChampionshipView({ slug, lang, page, sections, currentEdition, archive }: ChampionshipViewProps) {
   const pathname = usePathname()
   const [copiedAddressSection, setCopiedAddressSection] = React.useState<
     string | null
   >(null)
-  const active = lang === "pl" ? pl : en
-  const ctas = active.page.ctas ?? []
+  const ctas = page.ctas ?? []
   const archiveLabel = lang === "pl" ? "Poprzednie edycje" : "Past editions"
-  const activeYear = archive.find(({ href }) => href === pathname)?.label
+  const activeYear = archive.find(({ href, englishUrl }) => href === pathname || englishUrl === pathname)?.label
   const moreLabel = lang === "pl" ? "Więcej" : "More"
   const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
   const videoUnavailableLabel = currentEdition
@@ -82,12 +76,9 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
   const copyAddressLabel = lang === "pl" ? "Kopiuj adres" : "Copy address"
   const copiedLabel = lang === "pl" ? "Skopiowano" : "Copied"
   const videoSectionId = "video-report"
-  const configuredVideoUrl = (
-    active.page.videoUrl ?? (lang === "pl" ? en.page.videoUrl : pl.page.videoUrl)
-  )?.trim()
+  const configuredVideoUrl = page.videoUrl
   const videoEmbedUrl = getYouTubeEmbedUrl(configuredVideoUrl)
   const showVideo = !!videoEmbedUrl || !currentEdition
-  const sections = active.sections
 
   const navigationSections = [
     ...sections.map((section) => ({
@@ -96,7 +87,7 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
       icon: section.icon,
     })),
     ...(showVideo ? [{ id: videoSectionId, navLabel: videoLabel, icon: "play_circle" }] : []),
-    ...(active.page.richTextHtml
+    ...(page.richTextHtml
       ? [{ id: "more", navLabel: moreLabel, icon: "notes" }]
       : []),
     ...(archive.length ? [{ id: "archiwum-zawodow", navLabel: archiveLabel, icon: "folder_zip" }] : []),
@@ -138,34 +129,39 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
             {(["pl", "en"] as const).map((code) => (
               <Button
                 key={code}
+                asChild
                 variant={code === lang ? "default" : "ghost"}
                 className="px-5 uppercase"
-                lang={code}
-                aria-pressed={lang === code}
-                onClick={() => setChampionshipLanguage(code)}
               >
-                {code.toUpperCase()}
+                <a
+                  href={code === "en" ? `/${slug}/en/` : `/${slug}/`}
+                  lang={code}
+                  hrefLang={code}
+                  aria-current={lang === code ? "page" : undefined}
+                >
+                  {code.toUpperCase()}
+                </a>
               </Button>
             ))}
           </div>
-          {active.page.eyebrow !== active.page.title && (
-            <p className="eyebrow">{active.page.eyebrow}</p>
+          {page.eyebrow !== page.title && (
+            <p className="eyebrow">{page.eyebrow}</p>
           )}
           <h1 className="page-title max-w-5xl lg:w-[74vw]">
-            {active.page.title}
+            {page.title}
             <span className="mt-3 block text-2xl text-primary min-[360px]:text-[28px] sm:text-[0.85em]">
-              {active.page.subtitle}
+              {page.subtitle}
             </span>
           </h1>
           {!currentEdition && (
             <div className="flex flex-wrap items-center justify-center gap-4 font-medium sm:gap-8">
               <span className="flex items-center gap-2">
                 <Icon name="calendar_month" className="size-5 text-primary" />
-                {active.page.dateLabel}
+                {page.dateLabel}
               </span>
               <span className="flex items-center gap-2">
                 <Icon name="location_on" className="size-5 text-primary" />
-                {active.page.location}
+                {page.location}
               </span>
             </div>
           )}
@@ -222,17 +218,17 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
                   </a>
                 ))}
               </nav>
-              {active.page.sidebarHelp && (
+              {page.sidebarHelp && (
                 <div className="rounded-xl bg-background-soft p-7">
                   <p className="mb-2 text-xl font-bold tracking-tight">
-                    {active.page.sidebarHelp.title}
+                    {page.sidebarHelp.title}
                   </p>
                   <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-                    {active.page.sidebarHelp.description}
+                    {page.sidebarHelp.description}
                   </p>
                   <Button asChild>
-                    <a href={active.page.sidebarHelp.ctaHref}>
-                      {active.page.sidebarHelp.ctaLabel}
+                    <a href={page.sidebarHelp.ctaHref}>
+                      {page.sidebarHelp.ctaLabel}
                       <Icon name="arrow_outward" className="size-4" />
                     </a>
                   </Button>
@@ -259,7 +255,7 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
                 </>
               )}
               <span aria-current="page" className="font-bold text-primary">
-                {activeYear ?? active.page.title}
+                {activeYear ?? page.title}
               </span>
             </nav>
 
@@ -394,7 +390,7 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
               )}
             </section>
 
-            {active.page.richTextHtml && (
+            {page.richTextHtml && (
               <section id="more" className="scroll-mt-32">
                 <h2 className="section-title mb-6">
                   {moreLabel}
@@ -402,7 +398,7 @@ export function ChampionshipView({ pl, en, currentEdition, archive }: Championsh
                 <div
                   className="prose"
                   dangerouslySetInnerHTML={{
-                    __html: active.page.richTextHtml,
+                    __html: page.richTextHtml,
                   }}
                 />
               </section>

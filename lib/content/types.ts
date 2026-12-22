@@ -12,6 +12,7 @@ export type NavItem = {
 export type NavItemChild = {
   label: string
   href: string
+  englishUrl?: string
   lang?: "en"
 }
 
@@ -147,7 +148,7 @@ export type ChampionshipSection = {
   navLabel?: string
   title: string
   icon?: string
-  body: string
+  body?: string
   cards?: Array<{
     title: string
     description: string

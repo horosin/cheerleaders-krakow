@@ -136,6 +136,7 @@ function normalizeChampionshipContent(localized: ChampionshipLocalizedContent) {
   return {
     page: {
       ...page,
+      documentTitle: `${page.title} | ${page.subtitle} | Cheerleaders Kraków`,
       videoUrl: page.videoUrl?.trim() || undefined,
       richText: page.richText?.trim() || undefined,
     },
@@ -261,6 +262,7 @@ function championshipLink(entry: ChampionshipFileEntry) {
   return {
     slug: entry.slug,
     href: entry.data.redirectUrl || `/${entry.slug}/`,
+    englishUrl: entry.data.redirectUrl ? entry.data.englishUrl : `/${entry.slug}/en/`,
     year: entry.year,
     label: entry.year ? `ICCK ${entry.year}` : entry.slug,
   }
@@ -275,7 +277,7 @@ function archiveLinks([current, ...older]: ChampionshipFileEntry[]) {
   const latestHref = championshipLink(current).href
   return older.map(championshipLink)
     .filter(({ href }) => href !== latestHref)
-    .map(({ href, year, slug }) => ({ href, label: year?.toString() ?? slug }))
+    .map(({ href, englishUrl, year, slug }) => ({ href, englishUrl, label: year?.toString() ?? slug }))
 }
 
 export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
@@ -283,11 +285,12 @@ export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
   const current = entries[0]
   if (!current) return null
 
-  const { registrationUrl, englishUrl, englishRegistrationUrl, pl } = current.data
+  const { registrationUrl, englishRegistrationUrl, pl } = current.data
   const venue = pl && normalizeChampionshipContent(pl).sections.find(
     ({ id }) => id === "venue"
   )
   const latest = championshipLink(current)
+  const { englishUrl } = latest
   return {
     ...latest,
     title: pl?.title,
@@ -318,10 +321,7 @@ export function getChampionshipContentBySlug(slug: string) {
   const latest = entries[0]
   return {
     archive: archiveLinks(entries),
-    currentEdition: entry === latest ? null : {
-      ...championshipLink(latest),
-      englishUrl: latest.data.englishUrl,
-    },
+    currentEdition: entry === latest ? null : championshipLink(latest),
     pl: normalizeChampionshipContent(entry.data.pl),
     en: normalizeChampionshipContent(entry.data.en),
   }

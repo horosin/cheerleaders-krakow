@@ -545,7 +545,7 @@ content:
         pattern: "^(https://.+)?$"
       - name: englishUrl
         label: Strona zawodów po angielsku
-        description: "Opcjonalny adres HTTPS angielskiej strony tej edycji."
+        description: "Adres HTTPS angielskiej strony zewnętrznej przy przekierowaniu. Dla edycji na stronie klubu wersja EN powstaje automatycznie pod adresem zakończonym na /en/."
         type: string
         pattern: "^(https://.+)?$"
       - name: englishRegistrationUrl

@@ -7,7 +7,6 @@ import { NavigationMenu } from "radix-ui"
 import { X } from "lucide-react"
 
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
-import { useChampionshipLanguage } from "@/components/championship/language"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
 import type { NavItem, SiteConfig } from "@/lib/content/types"
@@ -55,7 +54,7 @@ function SocialLinks({ site }: { site: SiteConfig }) {
 
 export function SiteHeader({ site }: { site: SiteConfig }) {
   const pathname = usePathname()
-  const language = useChampionshipLanguage()
+  const language = pathname.endsWith("/en/") ? "en" : "pl"
   const nav = site.nav.map((item) =>
     language === "en" && item.englishMenu ? { ...item, ...item.englishMenu } : item
   )

@@ -27,7 +27,7 @@ export function ChampionshipArchive({ editions, menu, pathname, language, onNavi
   if (!editions.length) return null
 
   const years = menu ? editions.slice(0, recentYears) : editions
-  const onArchivePage = editions.some(({ href }) => href === pathname)
+  const onArchivePage = editions.some(({ href, englishUrl }) => href === pathname || (pathname && englishUrl === pathname))
   const bilingual = menu || !language
 
   return (
@@ -38,13 +38,14 @@ export function ChampionshipArchive({ editions, menu, pathname, language, onNavi
         {(bilingual || language === "en") && <span lang="en">Past editions</span>}
       </p>
       <div className={cn("-mx-2 mt-1 grid grid-cols-5 gap-1", menu && "max-w-68")}>
-        {years.map(({ label, href }) => {
-          const current = pathname === href
+        {years.map(({ label, href, englishUrl }) => {
+          const url = language === "en" && englishUrl ? englishUrl : href
+          const current = pathname === url
           return (
             <ArchiveLink
               key={href}
               menu={menu}
-              href={language === "en" && href.startsWith("/") ? `${href}?lang=en` : href}
+              href={url}
               aria-label={`ICCK ${label}`}
               aria-current={current ? "page" : undefined}
               onClick={onNavigate}
@@ -65,7 +66,7 @@ export function ChampionshipArchive({ editions, menu, pathname, language, onNavi
           onClick={onNavigate}
           className="text-link text-sm"
         >
-          <span>Wszystkie edycje / <span lang="en">All editions</span></span>
+          <span>Całe archiwum / <span lang="en">Full archive</span></span>
           <Icon name="arrow_forward" className="size-4" />
         </ArchiveLink>
       )}

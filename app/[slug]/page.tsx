@@ -19,8 +19,7 @@ export async function generateMetadata({ params }: PageProps) {
   const edition = getChampionshipContentBySlug(slug)
   if (!edition?.pl) return {}
 
-  const { title, subtitle } = edition.pl.page
-  return { title: `${title} | ${subtitle} | Cheerleaders Kraków` }
+  return { title: edition.pl.page.documentTitle }
 }
 
 export default async function ChampionshipYearPage({ params }: PageProps) {

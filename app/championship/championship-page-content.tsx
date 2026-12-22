@@ -4,7 +4,7 @@ import { ChampionshipView } from "@/components/championship/ChampionshipView"
 import { formatDateRange, getChampionshipContentBySlug } from "@/lib/content"
 import { renderMarkdown } from "@/lib/markdown"
 
-export async function renderChampionshipPageBySlug(slug: string) {
+export async function renderChampionshipPageBySlug(slug: string, lang: "pl" | "en" = "pl") {
   const content = getChampionshipContentBySlug(slug)
   if (!content) return null
 
@@ -20,49 +20,30 @@ export async function renderChampionshipPageBySlug(slug: string) {
     )
   }
 
-  const { pl: plContent, en: enContent } = content
-  const plRichTextHtml = plContent.page.richText
-    ? await renderMarkdown(plContent.page.richText)
-    : ""
-  const enRichTextHtml = enContent.page.richText
-    ? await renderMarkdown(enContent.page.richText)
-    : ""
-
-  const plSections = await Promise.all(
-    plContent.sections.map(async (section) => ({
+  const { page, sections } = content[lang]
+  const other = content[lang === "pl" ? "en" : "pl"].page
+  const richTextHtml = page.richText ? await renderMarkdown(page.richText) : ""
+  const renderedSections = await Promise.all(
+    sections.map(async (section) => ({
       ...section,
-      bodyHtml: await renderMarkdown(section.body),
-    }))
-  )
-
-  const enSections = await Promise.all(
-    enContent.sections.map(async (section) => ({
-      ...section,
-      bodyHtml: await renderMarkdown(section.body),
+      bodyHtml: section.body ? await renderMarkdown(section.body) : "",
     }))
   )
 
   return (
     <main>
       <ChampionshipView
+        lang={lang}
+        slug={slug}
         currentEdition={content.currentEdition}
         archive={content.archive}
-        pl={{
-          page: {
-            ...plContent.page,
-            dateLabel: formatDateRange(plContent.page.dateStart, plContent.page.dateEnd, "pl-PL"),
-            richTextHtml: plRichTextHtml,
-          },
-          sections: plSections,
+        page={{
+          ...page,
+          videoUrl: page.videoUrl ?? other.videoUrl,
+          dateLabel: formatDateRange(page.dateStart, page.dateEnd, lang === "pl" ? "pl-PL" : "en-US"),
+          richTextHtml,
         }}
-        en={{
-          page: {
-            ...enContent.page,
-            dateLabel: formatDateRange(enContent.page.dateStart, enContent.page.dateEnd, "en-US"),
-            richTextHtml: enRichTextHtml,
-          },
-          sections: enSections,
-        }}
+        sections={renderedSections}
       />
     </main>
   )

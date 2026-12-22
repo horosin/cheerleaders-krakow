@@ -50,7 +50,7 @@ en:
       title: "About the competition"
       icon: "celebration"
       body: |
-        **Agnieszka Horosin** brought school teams together for the first championships at Zespół Szkół Poligraficzno-Księgarskich, a school in Kraków’s Tysiąclecia neighbourhood.
+        **Agnieszka Horosin** brought school teams together for the first championships at Zespół Szkół Poligraficzno-Księgarskich, a school at os. Tysiąclecia 38 in Kraków.
 
         **Gimnazjum No. 25** won the lower secondary school competition. In the upper secondary division, every judge placed the host school’s team, **Chilli**, first.
     files:

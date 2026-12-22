@@ -18,15 +18,17 @@ pl:
       body: |
         W 2015 roku do Pom Dance i Cheer Dance dołączyła dywizja **Cheer**. Publiczność po raz pierwszy na krakowskich mistrzostwach mogła oglądać piramidy, wyrzuty i akrobacje w tej konkurencji.
 
-        Do hali III Liceum Ogólnokształcącego na os. Wysokim 6 przyjechało **ponad 500 zawodniczek i zawodników z 21 ośrodków**. W Group Stunt All Girl srebro zdobyły **Teen Dancers**, a brąz **Mini Stars**. Zespół **Małe Gwiazdki** wywalczył brąz w Pom Dance.
+        Do hali III Liceum Ogólnokształcącego na os. Wysokim 6 przyjechało **ponad 500 zawodniczek i zawodników z 21 ośrodków**.
+
+        W kategorii junior **Teen Dancers** wygrały w Cheer Dance i zdobyły srebro w Group Stunt All Girl. W obu tych konkurencjach w kategorii junior młodszy brąz wywalczyły **Mini Stars**. W Pom Dance **Małe Gwiazdki** zajęły trzecie miejsce wśród juniorów młodszych, a **Fire** drugie wśród seniorów.
     files:
       title: "Materiały z zawodów"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "Wyniki zespołów MDK"
-          description: "Zestawienie osiągnięć zespołów z MDK im. Janusza Korczaka w 2015 roku."
-          href: "https://www.mdkkorczak.pl/osiagniecia/2015/"
+        - title: "Wyniki zawodów 2015"
+          description: "Klasyfikacja zespołów opublikowana 22 listopada na dawnej stronie Cheerleaders Kraków. Kopia w Internet Archive."
+          href: "https://web.archive.org/web/20160114060353/http://www.cheerleaders-krakow.pl/mistrzostwa"
           meta: "WYNIKI"
           icon: "badge"
         - title: "Relacja w „Głosie”"
@@ -62,15 +64,17 @@ en:
       body: |
         The **Cheer** division made its Kraków debut alongside Pom Dance and Cheer Dance. For the first time at these championships, spectators saw teams compete with pyramids, basket tosses and tumbling.
 
-        **Over 500 athletes from 21 training centres** came to the sports hall of III Liceum Ogólnokształcące, os. Wysokie 6. **Teen Dancers** took silver and **Mini Stars** bronze in Group Stunt All Girl. **Małe Gwiazdki** won bronze in Pom Dance.
+        **Over 500 athletes from 21 training centres** came to the sports hall of III Liceum Ogólnokształcące, os. Wysokie 6.
+
+        In the Junior age group, **Teen Dancers** won Cheer Dance and took silver in Group Stunt All Girl. **Mini Stars** took bronze in both events in the younger junior age group. In Pom Dance, **Małe Gwiazdki** won bronze in that same age group and **Fire** won Senior silver.
     files:
       title: "Competition archive"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "Local team results"
-          description: "The Janusz Korczak Youth Cultural Centre’s record of its teams’ results in 2015 (in Polish)."
-          href: "https://www.mdkkorczak.pl/osiagniecia/2015/"
+        - title: "2015 results"
+          description: "Team placings published on November 22 on the original Cheerleaders Kraków website, preserved by the Internet Archive (in Polish)."
+          href: "https://web.archive.org/web/20160114060353/http://www.cheerleaders-krakow.pl/mistrzostwa"
           meta: "RESULTS"
           icon: "badge"
         - title: "Report in Głos"

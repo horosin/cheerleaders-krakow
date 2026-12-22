@@ -36,8 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const championships = getChampionshipNavItems()
   const championshipRoutes = championships
-    .map(({ href }) => href)
-    .filter((href) => href.startsWith("/"))
+    .filter(({ href }) => href.startsWith("/"))
+    .flatMap(({ href, englishUrl }) => englishUrl ? [href, englishUrl] : [href])
   if (championships[0]?.href.startsWith("/")) {
     championshipRoutes.unshift("/championship/")
   }

@@ -134,7 +134,7 @@ export default function HomePage() {
             {event.english && (
               <a className="text-link justify-center text-sm" href={event.english.href} lang="en" hrefLang="en">
                 {event.english.label}
-                <Icon name="arrow_outward" className="size-4" />
+                <Icon name={event.english.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-4" />
               </a>
             )}
           </div>
