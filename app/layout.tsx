@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import "@fontsource-variable/dm-sans"
+import "@fontsource-variable/dm-sans/wght-italic.css"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -10,9 +12,9 @@ import {
 } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Cheerleaders Krakow",
+  title: "Cheerleaders Kraków",
   description:
-    "Elegancja, pasja i przyjaźń. Cheerleaders Krakow — stowarzyszenie cheerleadingu w Krakowie.",
+    "Elegancja, pasja i przyjaźń. Cheerleaders Kraków to stowarzyszenie cheerleadingu w Krakowie.",
 }
 
 export default function RootLayout({
@@ -54,7 +56,7 @@ export default function RootLayout({
   const resolvedSite = { ...site, nav: resolvedNav }
   return (
     <html lang="pl">
-      <body className="min-h-screen bg-background-soft text-text-dark font-sans antialiased selection:bg-primary selection:text-white">
+      <body className="min-h-screen font-sans antialiased selection:bg-primary selection:text-primary-foreground">
         <GoogleAnalytics />
         <SiteHeader site={resolvedSite} />
         {children}

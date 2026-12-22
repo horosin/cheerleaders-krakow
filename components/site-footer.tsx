@@ -18,64 +18,64 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
   const hasContactInfo = Boolean(email || phone || addressLines.length)
 
   return (
-    <footer className="bg-white border-t border-pink-100 pt-24 pb-12 mt-auto">
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div className="flex flex-col gap-6">
+    <footer className="mt-auto border-t bg-white pt-16 pb-8">
+      <div className="site-wrap">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+          <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3 text-primary">
-              <h2 className="text-text-dark text-xl font-serif font-bold uppercase tracking-wide">
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground">
                 {site.title}
               </h2>
             </div>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs font-light">
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               {site.tagline}
             </p>
           </div>
           {footerColumns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-6">
-              <h3 className="text-text-dark font-serif font-bold text-lg">
+            <div key={column.title} className="flex flex-col gap-3">
+              <h3 className="text-lg font-bold tracking-tight">
                 {column.title}
               </h3>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col">
                 {column.links?.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-gray-500 text-sm hover:text-primary transition-colors flex items-center gap-2 group"
+                    className="group flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
-                    <span className="w-1 h-1 rounded-full bg-pink-200 group-hover:bg-primary transition-colors" />
+                    <span className="w-1 h-1 rounded-full bg-rose-stripe group-hover:bg-primary transition-colors" />
                     {link.label}
                   </Link>
                 ))}
               </div>
             </div>
           ))}
-          <div className="flex flex-col gap-6">
-            <h3 className="text-text-dark font-serif font-bold text-lg">Kontakt</h3>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-lg font-bold tracking-tight">Kontakt</h3>
             <div className="flex flex-col gap-4">
               {hasContactInfo ? (
                 <>
                   {email ? (
-                    <div className="flex items-start gap-3 text-gray-500 text-sm">
-                      <Icon name="mail" className="size-5 text-primary mt-0.5" />
-                      <span className="hover:text-primary transition-colors">
+                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <Icon name="mail" className="mt-0.5 size-5 shrink-0 text-primary" />
+                      <a className="break-all hover:text-primary" href={`mailto:${email}`}>
                         {email}
-                      </span>
+                      </a>
                     </div>
                   ) : null}
                   {phone ? (
-                    <div className="flex items-start gap-3 text-gray-500 text-sm">
-                      <Icon name="phone" className="size-5 text-primary mt-0.5" />
-                      <span className="hover:text-primary transition-colors">
+                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <Icon name="phone" className="mt-0.5 size-5 shrink-0 text-primary" />
+                      <a className="hover:text-primary" href={`tel:${phone.replace(/\s/g, "")}`}>
                         {phone}
-                      </span>
+                      </a>
                     </div>
                   ) : null}
                   {addressLines.length > 0 ? (
-                    <div className="flex items-start gap-3 text-gray-500 text-sm">
+                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
                       <Icon
                         name="location_on"
-                        className="size-5 text-primary mt-0.5"
+                        className="mt-0.5 size-5 shrink-0 text-primary"
                       />
                       <span>
                         {addressLines.map((line) => (
@@ -88,23 +88,23 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
                   ) : null}
                 </>
               ) : (
-                <p className="text-gray-500 text-sm">Dane dostępne wkrótce</p>
+                <p className="text-muted-foreground text-sm">Dane dostępne wkrótce</p>
               )}
             </div>
           </div>
         </div>
-        <div className="border-t border-pink-50 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-gray-400 text-xs text-center md:text-left font-light">
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-muted-foreground text-xs text-center md:text-left">
             <CurrentYear template={site.legal.copyright} />
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-5">
             {socials.map((social) => (
               <Link
                 key={social.label}
                 href={social.href}
-                className="text-gray-400 hover:text-primary transition-colors hover:scale-110 transform"
+                className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary"
               >
-                <span className="text-xs font-bold uppercase tracking-wider">
+                <span className="text-sm font-bold">
                   {social.label}
                 </span>
               </Link>

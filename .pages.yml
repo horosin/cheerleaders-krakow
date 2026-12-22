@@ -22,6 +22,10 @@ content:
       - name: title
         label: Tytuł
         type: string
+      - name: logo
+        label: Logo klubu
+        description: "Pełny znak na przezroczystym tle, najlepiej w formacie SVG."
+        type: image
       - name: tagline
         label: Hasło
         type: text
@@ -203,7 +207,7 @@ content:
                 type: string
               - name: accentColor
                 label: Kolor akcentu
-                description: "Kolor w HEX, np. '#EC4899'."
+                description: "Kolor w HEX, np. '#CF0754'."
                 type: string
               - name: icon
                 label: Ikona
@@ -326,6 +330,10 @@ content:
               - name: coach
                 label: Trener
                 type: string
+              - name: logo
+                label: Logo zespołu
+                description: "Opcjonalne. Wybierz znak zespołu na białe tło."
+                type: image
               - name: icon
                 label: Ikona
                 description: "Nazwa ikony z mapy w 'components/icon.tsx'."
@@ -968,6 +976,16 @@ content:
       - name: description
         label: Opis
         type: text
+      - name: paletteIntro
+        label: Zastosowanie kolorów
+        type: object
+        fields:
+          - name: title
+            label: Tytuł
+            type: string
+          - name: description
+            label: Opis
+            type: text
       - name: palette
         label: Paleta
         type: object
@@ -981,11 +999,11 @@ content:
             type: string
           - name: hex
             label: HEX
-            description: "Kod koloru w formacie HEX, np. '#EC4899'."
+            description: "Kod koloru w formacie HEX, np. '#CF0754'."
             type: string
           - name: rgb
             label: RGB
-            description: "Wartość RGB bez prefiksu, np. '236, 72, 153'."
+            description: "Wartość RGB bez prefiksu, np. '207, 7, 84'."
             type: string
       - name: typography
         label: Typografia
@@ -1005,68 +1023,6 @@ content:
             label: Font tekstu
             description: "Nazwa fontu używana w treści."
             type: string
-      - name: logoVariants
-        label: Warianty logo
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title}"
-        fields:
-          - name: title
-            label: Tytuł
-            type: string
-          - name: variant
-            label: Wariant
-            description: "Wybierz wariant renderowania logo."
-            type: select
-            options:
-              values: [ light, dark ]
-      - name: downloads
-        label: Pliki do pobrania
-        description: "Lista materiałów marki dostępnych do pobrania."
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title}"
-        fields:
-          - name: title
-            label: Tytuł
-            type: string
-          - name: detail
-            label: Szczegóły
-            type: string
-          - name: format
-            label: Format
-            description: "Np. SVG, PNG, JPG, PDF."
-            type: string
-          - name: file
-            label: Plik
-            description: "Plik do pobrania powiązany z danym wpisem."
-            type: file
-            options:
-              rename: random
-      - name: visualTiles
-        label: Kafelki wizualne
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title}"
-        fields:
-          - name: title
-            label: Tytuł
-            type: string
-          - name: description
-            label: Opis
-            type: text
-          - name: variant
-            label: Wariant
-            description: "Zalecane wartości: minimal, bold, editorial, soft."
-            type: select
-            options:
-              values: [ minimal, bold, editorial, soft ]
       - name: guidelines
         label: Wytyczne
         type: object
@@ -1077,6 +1033,3 @@ content:
           - name: description
             label: Opis
             type: text
-          - name: ctaLabel
-            label: Etykieta przycisku
-            type: string

@@ -10,24 +10,22 @@ hero:
     href: /#teams
 teamsSection:
   eyebrow: Trenuj z nami
-  title: Nasze Zespoły
+  title: Nasze zespoły
   subtitle: Dopasowane do wieku, poziomu i ambicji.
   teams:
     - name: Chilli
+      logo: /uploads/logos/chilli.svg
       coach: Agnieszka Tarkowska
-      icon: spa
     - name: Teen Dancers
+      logo: /uploads/logos/teen-dancers.svg
       coach: Agnieszka Tarkowska
-      icon: star
     - name: Show Dance
       coach: Agnieszka Tarkowska
-      icon: theater_comedy
     - name: Mini Stars
-      coach: "Agnieszka Tarkowska "
-      icon: stars
+      logo: /uploads/logos/mini-stars.svg
+      coach: Agnieszka Tarkowska
     - name: Show Dance II
       coach: Dorota Krzysztofik
-      icon: celebration
 newsSection:
   eyebrow: Bądź na bieżąco
   title: Aktualności
