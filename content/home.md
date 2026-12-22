@@ -45,16 +45,15 @@ videoHighlight:
   ctaHref: /filmy/
   youtubeId: r92KW5TyMhA
 ctaBand:
-  title: Jak dołączyć?
-  description: Szukasz grupy dla siebie lub dziecka? W Show Dance zaczynamy
-    od podstaw. Podaj wiek i zapytaj o wolne miejsca oraz godziny treningów
-    w MDK im. Janusza Korczaka (os. Kalinowe 18).
+  title: Dołącz do nas!
+  description: Lubisz tańczyć? Przyjdź na trening, poznaj naszą drużynę
+    i spróbuj swoich sił w cheerleadingu!
   primaryCta:
+    label: Wypełnij formularz
+    href: https://forms.gle/VwvemV7gYxaPT1ga7
+  secondaryCta:
     label: Napisz do nas
     href: mailto:cheerleaders.krakow@gmail.com
-  secondaryCta:
-    label: Zadzwoń pod 690 278 117
-    href: tel:+48690278117
 sponsorsSection:
   eyebrow: Dziękujemy za wsparcie
   title: Przyjaciele i sponsorzy
