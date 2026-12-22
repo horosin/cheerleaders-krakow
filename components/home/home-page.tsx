@@ -63,8 +63,6 @@ export function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      {event && <ChampionshipPromo event={event} lang={lang} />}
-
       <LogoCarousel
         lang={lang}
         id="teams"
@@ -75,6 +73,8 @@ export function HomePage({ lang }: { lang: Locale }) {
           <TeamCard lang={lang} key={item.name} {...item} />
         ))}
       </LogoCarousel>
+
+      {event && <ChampionshipPromo event={event} lang={lang} />}
 
       <section className="section-pad bg-background-soft">
         {lang === "pl" ? (

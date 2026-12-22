@@ -2,7 +2,7 @@
 slug: championship-2027
 dateStart: "2027-03-06"
 dateEnd: "2027-03-07"
-promoImage: /uploads/championship/krakow-2026-pink-formation.webp
+promoImage: /uploads/championship/krakow-2026-huddle.webp
 details:
   pl:
     redirectUrl: https://icck.pl/
@@ -76,6 +76,6 @@ details:
         icon: "location_on"
         body: |
           The championship will be held at **Suche Stawy Sports Hall** in Kraków, the same venue as the previous edition.
-        address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
+        address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
         mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
 ---

@@ -219,7 +219,7 @@
   }
 
   .championship-promo {
-    /* ICCK's colours apply only to the event poster. */
+    /* Keep ICCK's colours local to this section. */
     --primary-foreground: #0b0912;
     --primary: #ffe626;
     --primary-hover: #fff;
@@ -236,15 +236,15 @@
     }
 
     .championship-photo {
-      mask-image: linear-gradient(black 55%, transparent);
+      mask-image: linear-gradient(black 58%, transparent);
 
-      /* Keep the language link legible over light photos. */
+      /* Blend the top edge into the background behind the language link. */
       img {
-        mask-image: linear-gradient(#0004, #0006 2.5rem, black 4.5rem);
+        mask-image: linear-gradient(transparent, #0006 2.5rem, black 4.5rem);
       }
 
       @media (min-width: 48rem) {
-        mask-image: linear-gradient(to right, transparent, #0002 20%, #0006 32%, black 52%);
+        mask-image: linear-gradient(to right, transparent, #0002 20%, black 44%);
       }
     }
   }
