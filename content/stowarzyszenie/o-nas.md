@@ -3,16 +3,18 @@ title: O nas
 navLabel: O nas
 order: 1
 ---
-Część naszej działalności prowadzimy w ramach Stowarzyszenia Cheerleaders Kraków.
 
-  
+## Stowarzyszenie Cheerleaders Kraków
 
+W ramach stowarzyszenia organizujemy obozy sportowe i wyjazdy na zawody. Rodzice i uczestnicy znajdą tu [deklaracje członkowskie](/stowarzyszenie/deklaracje/), [statut](/stowarzyszenie/statut/) i [standardy ochrony małoletnich](/stowarzyszenie/standardy-ochrony-maloletnich/).
 
-**Zarząd Stowarzyszenia Cheerleaders Kraków**  
-Prezes Agnieszka Tarkowska  
-V-ce Prezes Janusz Wąsowski  
-Skarbnik Elżbieta Styczeń  
-Sekretarz Paweł Kaletka
+### Zarząd stowarzyszenia
 
-Numer konta bankowego  
-BNP Paribas  49 1600 1462 1837 2706 7000 0001
+- Prezes Agnieszka Tarkowska
+- Wiceprezes Janusz Wąsowski
+- Skarbnik Elżbieta Styczeń
+- Sekretarz Paweł Kaletka
+
+### Konto stowarzyszenia w BNP Paribas
+
+49 1600 1462 1837 2706 7000 0001

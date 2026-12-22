@@ -1,26 +1,16 @@
 ---
-title: "1.5% podatku"
+title: "1,5% podatku"
 navLabel: "1.5% podatku"
 order: 1
 ---
-Przekaż 1,5% podatku i wspieraj Cheerleaders Kraków!
 
-## Pomóż nam rozwijać sportową pasję
-Cheerleading to nie tylko widowiskowe układy taneczno-akrobatyczne, ale przede wszystkim sport, który wymaga ogromnej determinacji, ciężkiej pracy i pasji. Stowarzyszenie Cheerleaders Kraków reprezentuje miasto na zawodach krajowych i międzynarodowych, zdobywając liczne nagrody i inspirując młodych sportowców.
+Przekaż nam 1,5% podatku. Pomożesz kupić stroje i sprzęt dla naszych zespołów oraz opłacić wyjazdy i starty w zawodach.
 
-Dzięki Twojemu wsparciu możemy:
+## Dane do rozliczenia PIT
 
-- organizować profesjonalne treningi dla dzieci i młodzieży,
-- kupować stroje, sprzęt sportowy i akcesoria,
-- pokrywać koszty wyjazdów na zawody w Polsce i za granicą,
-- rozwijać talenty młodych cheerleaderek i cheerleaderów.
+Wpisz numer KRS Fundacji Studenckiej „Młodzi-Młodym” i cel szczegółowy przypisany naszemu stowarzyszeniu.
 
-## Jak przekazać 1,5% podatku?
-To proste. W swoim rozliczeniu PIT wpisz:
-
-- **KRS:** `0000270261`
-- **Cel szczegółowy:** **CHEERLEADERS KRAKÓW 582**
-
-Każda złotówka przekłada się na rozwój naszych zawodników i kolejne sukcesy na mistrzostwach. Pomóż nam promować zdrowy styl życia, sport i energię cheerleadingu.
-
-**Razem możemy więcej!**
+- **Numer KRS fundacji**\
+  `0000270261`
+- **Cel szczegółowy**\
+  `CHEERLEADERS KRAKÓW 582`

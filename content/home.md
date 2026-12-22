@@ -27,7 +27,7 @@ teamsSection:
     - name: Show Dance II
       coach: Dorota Krzysztofik
 newsSection:
-  eyebrow: Bądź na bieżąco
+  eyebrow: Z życia klubu
   title: Aktualności
   ctaLabel: Archiwum
   ctaHref: /news/
@@ -45,49 +45,48 @@ eventHighlight:
     label: Więcej informacji
     href: /championship/
 videoHighlight:
-  eyebrow: Zobacz nas w akcji
-  title: Wideorelacja
-  description: Poczuj atmosferę naszych zawodów. Zobacz skrót z ostatnich
-    mistrzostw, gdzie emocje sięgały zenitu, a nasze zespoły pokazały
-    mistrzowską klasę.
+  eyebrow: Wideorelacja
+  title: Mistrzostwa w Krakowie
+  description: Zobacz, jak zespoły z Polski i z zagranicy zaprezentowały się
+    w hali Suche Stawy podczas International Cheerleading Championship 2024.
   ctaLabel: Zobacz więcej filmów
   ctaHref: /filmy/
   youtubeId: r92KW5TyMhA
 ctaBand:
-  title: Dołącz do nas!
-  description: >
-    Poszukujemy pełnych energii osób w wieku od 6 lat do 30+, które chcą:
-    rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne, występować na
-    turniejach i pokazach sportowych.
+  title: Jak dołączyć?
+  description: Szukasz grupy dla siebie lub dziecka? W Show Dance zaczynamy
+    od podstaw. Podaj wiek i zapytaj o wolne miejsca oraz godziny treningów
+    w MDK im. Janusza Korczaka (os. Kalinowe 18).
   primaryCta:
-    label: Wypełnij formularz
-    href: https://forms.gle/VwvemV7gYxaPT1ga7
+    label: Napisz do nas
+    href: mailto:cheerleaders.krakow@gmail.com
   secondaryCta:
-    label: Więcej
-    href: /news/2026-04-19-nabor-do-grup-turniejowych/
+    label: Zadzwoń pod 690 278 117
+    href: tel:+48690278117
 sponsorsSection:
-  eyebrow: Wspierają nas
-  title: Nasi Przyjaciele i Sponsorzy
+  eyebrow: Dziękujemy za wsparcie
+  title: Przyjaciele i sponsorzy
   sponsors:
     - name: Małopolska
       logo: /uploads/malopolska-bw.png
     - name: Kraków
       logo: /uploads/krakow.jpg
-    - name: MDK
+    - name: Młodzieżowy Dom Kultury im. Janusza Korczaka w Krakowie
       logo: /uploads/mdk.png
-    - name: Zarząd Infrastruktury
+    - name: Zarząd Infrastruktury Sportowej w Krakowie
       logo: /uploads/zarzad.png
-    - name: Polska
+    - name: Rzeczpospolita Polska
       logo: /uploads/polska.png
-    - name: Ministerstwo
+    - name: Ministerstwo Sportu i Turystyki
       logo: /uploads/unnamed-1.png
-    - name: Mikro Granty
+    - name: Program rządowy Mikro Granty
       logo: /uploads/unnamed-1.jpg
 fundingSummarySection:
-  eyebrow: Oficjalne wsparcie
-  title: Finansowanie Publiczne
-  description: Dzięki zaufaniu instytucji publicznych możemy rozwijać talenty
-    młodych sportowców.
-  ctaLabel: Zobacz wszystkie
+  eyebrow: Projekty klubu
+  title: Finansowanie publiczne
+  description: Kraków i województwo małopolskie wsparły nasz projekt
+    „Cheerleading sportem dla wszystkich”. Skorzystaliśmy też z rządowego
+    programu „Klub”.
+  ctaLabel: Zobacz wszystkie projekty
   ctaHref: /finansowanie/
 ---
