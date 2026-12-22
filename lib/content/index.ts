@@ -136,7 +136,6 @@ function normalizeChampionshipContent(localized: ChampionshipLocalizedContent) {
   return {
     page: {
       ...page,
-      documentTitle: `${page.title} | ${page.subtitle} | Cheerleaders Kraków`,
       videoUrl: page.videoUrl?.trim() || undefined,
       richText: page.richText?.trim() || undefined,
     },

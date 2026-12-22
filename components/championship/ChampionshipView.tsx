@@ -155,10 +155,12 @@ export function ChampionshipView({ slug, lang, page, sections, currentEdition, a
           </h1>
           {!currentEdition && (
             <div className="flex flex-wrap items-center justify-center gap-4 font-medium sm:gap-8">
-              <span className="flex items-center gap-2">
-                <Icon name="calendar_month" className="size-5 text-primary" />
-                {page.dateLabel}
-              </span>
+              {page.dateLabel && (
+                <span className="flex items-center gap-2">
+                  <Icon name="calendar_month" className="size-5 text-primary" />
+                  {page.dateLabel}
+                </span>
+              )}
               <span className="flex items-center gap-2">
                 <Icon name="location_on" className="size-5 text-primary" />
                 {page.location}
@@ -278,7 +280,8 @@ export function ChampionshipView({ slug, lang, page, sections, currentEdition, a
                 {section.cards && section.cards.length > 0 && (
                   <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
                     {section.cards.map((card) => {
-                      const cardHref = card.file ?? card.href ?? "#"
+                      const cardHref = card.file?.trim() || card.href?.trim()
+                      if (!cardHref) return null
                       return (
                         <a
                           key={card.title}

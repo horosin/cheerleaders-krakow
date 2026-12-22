@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation"
 
-import { getChampionshipContentBySlug, getChampionshipSlugs } from "@/lib/content"
-import { renderChampionshipPageBySlug } from "@/app/championship/championship-page-content"
+import { getChampionshipSlugs } from "@/lib/content"
+import {
+  getChampionshipMetadata,
+  renderChampionshipPageBySlug,
+} from "@/app/championship/championship-page-content"
 
 export const dynamicParams = false
 export const dynamic = "force-static"
@@ -16,10 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
-  const edition = getChampionshipContentBySlug(slug)
-  if (!edition?.pl) return {}
-
-  return { title: edition.pl.page.documentTitle }
+  return getChampionshipMetadata(slug, "pl")
 }
 
 export default async function ChampionshipYearPage({ params }: PageProps) {

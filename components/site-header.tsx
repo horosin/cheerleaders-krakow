@@ -91,10 +91,10 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
     }
   }, [menuOpen])
 
-  const isActive = (href?: string) => {
+  const isActive = (href?: string, exact = false) => {
     if (!href?.startsWith("/")) return false
     const path = href.replace(/\/$/, "")
-    return pathname.replace(/\/$/, "") === path || (!!path && pathname.startsWith(path + "/"))
+    return pathname.replace(/\/$/, "") === path || (!exact && !!path && pathname.startsWith(path + "/"))
   }
 
   return (
@@ -180,7 +180,7 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
                         )}
                       >
                         {item.children?.map(({ label, href, lang }) => (
-                          <NavigationMenu.Link key={href} asChild active={isActive(href)}>
+                          <NavigationMenu.Link key={href} asChild active={isActive(href, true)}>
                             <Link
                               href={href}
                               lang={lang}
@@ -280,7 +280,7 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
                 hrefLang={lang}
                 className="flex min-h-11 items-center gap-2 pl-4 text-sm text-muted-foreground hover:text-primary aria-current:text-primary"
                 onClick={closeMenu}
-                aria-current={isActive(href) ? "page" : undefined}
+                aria-current={isActive(href, true) ? "page" : undefined}
               >
                 {label}
                 {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
