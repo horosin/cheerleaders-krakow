@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#231f20">
+  <title>Cheerleaders Kraków</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #fff; }
+    }
+  </style>
+  <path d="
+    M28 5V22H24C23.5 14 21.5 9 19 9C15.5 9 14 16 14 30L17 32L14 34
+    C14 47 15.5 54 19 54C22 54 24 49 24.5 41H28C28 52 24 59 17 59
+    C9 59 5 50 5 34L2 32L5 30C5 15 9 5 18 5Q21 5 24 8L26 5Z
+  "/>
+  <path d="
+    M31 6H44V9Q41 9 41 12V29L51 12Q53 9 49 9V6H61V9Q58 9 56 12
+    L47 26L57.5 47Q59 50 62 49.5V52.5L48 55V52Q51.5 51.5 50 48
+    L42 32L41 34V50Q41 53 44 52.5V55.5L31 58V55Q33 54.5 33 51
+    V34L30 32L33 30V12Q33 9 31 9Z
+  "/>
+</svg>
