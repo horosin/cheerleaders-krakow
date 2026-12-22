@@ -40,6 +40,7 @@ teams:
     logo: /uploads/logos/mini-stars.svg
     coach: Dorota Krzysztofik
   - name: Małe Gwiazdki
+    logo: /uploads/logos/male-gwiazdki.svg
     coach: Agnieszka Tarkowska
 clubSection:
   pl:
