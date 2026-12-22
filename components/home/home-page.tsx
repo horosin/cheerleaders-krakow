@@ -1,15 +1,15 @@
 import Link from "next/link"
 
-import { dateLocales, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
 import { NewsCard, SponsorCard, TeamCard } from "@/components/cards"
+import { ChampionshipPromo } from "@/components/home/championship-promo"
 import { LogoCarousel } from "@/components/home/LogoCarousel"
 import {
-  formatDateRange,
   formatDateShort,
   getAllNewsPosts,
   getChampionshipOverview,
@@ -62,6 +62,8 @@ export function HomePage({ lang }: { lang: Locale }) {
           </div>
         </div>
       </section>
+
+      {event && <ChampionshipPromo event={event} lang={lang} />}
 
       <LogoCarousel
         lang={lang}
@@ -118,59 +120,9 @@ export function HomePage({ lang }: { lang: Locale }) {
         )}
       </section>
 
-      {event && (
-        <section id="zawody" className="site-wrap section-pad max-w-3xl sm:text-center">
-          <SectionHeading eyebrow={event.title ? event.label : undefined} title={event.title || event.label} />
-          <div className="my-7 flex flex-col gap-4 rounded-xl bg-background-soft p-5 text-left empty:hidden sm:flex-row sm:items-center sm:justify-center sm:gap-8 sm:p-7">
-            {event.dateStart && (
-              <p className="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap">
-                <Icon name="calendar_month" className="size-6 shrink-0 text-primary" />
-                {formatDateRange(event.dateStart, event.dateEnd, dateLocales[lang])}
-              </p>
-            )}
-            {(event.location || event.address) && (
-              <p className="flex max-w-sm items-center gap-3">
-                <Icon name="location_on" className="size-6 shrink-0 text-primary" />
-                <span>
-                  <strong className="block text-lg tracking-tight">{event.location}</strong>
-                  <span className="block text-sm text-balance text-muted-foreground">{event.address}</span>
-                </span>
-              </p>
-            )}
-          </div>
-          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
-            <Button asChild size="lg">
-              <Link href={event.href}>
-                {event.infoLabel}
-                <Icon name={event.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} />
-              </Link>
-            </Button>
-            {event.registration && (
-              <Button asChild size="lg" variant="outline">
-                <a href={event.registration.href}>
-                  {event.registration.label}
-                  <Icon name="arrow_outward" />
-                </a>
-              </Button>
-            )}
-            {event.english && (
-              <a className="text-link justify-center text-sm" href={event.english.href} lang="en" hrefLang="en">
-                {event.english.label}
-                <Icon name={event.english.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-4" />
-              </a>
-            )}
-          </div>
-          {!!event.archive.length && (
-            <nav id="archiwum-zawodow" aria-label={lang === "pl" ? "Archiwum zawodów" : "Championship archive"} className="mt-6 flex border-t pt-6 sm:justify-center">
-              <ChampionshipArchive language={lang} editions={event.archive} />
-            </nav>
-          )}
-        </section>
-      )}
-
-      <section className="section-pad bg-background-soft">
-        <div className="site-wrap flex flex-col items-center gap-10 lg:flex-row lg:gap-16">
-          <div className="w-full lg:w-5/12">
+      <section className="section-pad">
+        <div className="site-wrap grid items-center gap-6 lg:grid-cols-[5fr_7fr] lg:gap-x-16">
+          <div>
             <SectionHeading {...home.videoHighlight} />
             <Link className="text-link mt-4" href={home.videoHighlight.ctaHref}>
               {home.videoHighlight.ctaLabel}
@@ -180,12 +132,21 @@ export function HomePage({ lang }: { lang: Locale }) {
           <iframe
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
-            className="aspect-video w-full rounded-xl bg-foreground lg:w-7/12"
+            className="aspect-video w-full rounded-xl bg-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             src={`https://www.youtube.com/embed/${home.youtubeId}`}
             title={home.videoHighlight.title}
           />
+          {!!event?.archive.length && (
+            <nav
+              id="archiwum-zawodow"
+              aria-label={lang === "pl" ? "Archiwum zawodów" : "Championship archive"}
+              className="w-full max-w-sm border-t pt-5"
+            >
+              <ChampionshipArchive language={lang} editions={event.archive} />
+            </nav>
+          )}
         </div>
       </section>
 

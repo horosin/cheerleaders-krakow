@@ -55,6 +55,21 @@ for (const entry of cms.content.filter((entry) => entry.type === "file" && entry
   })
 }
 
+test("Pages CMS shares the championship photo and localizes the invitation and media link", () => {
+  const { fields } = cms.content.find(({ name }) => name === "championship")
+  const photo = fields.find(({ name }) => name === "promoImage")
+  assert.equal(photo.type, "image")
+  assert.ok(!photo.localized)
+  const details = fields.find(({ name }) => name === "details")
+  for (const key of ["promoText", "mediaUrl"]) {
+    assert.ok(details.fields.some(({ name }) => name === key), key)
+  }
+  const home = cms.content.find(({ name }) => name === "home")
+  const highlight = home.fields.find(({ name }) => name === "eventHighlight")
+  assert.equal(highlight.localized, true)
+  assert.ok(highlight.fields.some(({ name }) => name === "mediaLabel"))
+})
+
 test("English navigation links directly to the Polish news and association pages", () => {
   const { nav, footerColumns } = frontmatter("site")
   const links = nav.en.flatMap((item) => item.children ?? [item])

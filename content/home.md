@@ -61,12 +61,14 @@ clubSection:
     ctaHref: /news/
 eventHighlight:
   pl:
-    infoLabel: Informacje o zawodach
-    registrationLabel: Jak zgłosić drużynę?
+    infoLabel: Strona ICCK
+    registrationLabel: Dla drużyn
+    mediaLabel: Dla mediów
     englishLabel: ICCK in English
   en:
-    infoLabel: Event details
-    registrationLabel: How to enter a team
+    infoLabel: Visit ICCK
+    registrationLabel: For teams
+    mediaLabel: Press room
 videoHighlight:
   pl:
     eyebrow: Wideorelacja

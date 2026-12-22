@@ -53,10 +53,13 @@ type ChampionshipDates = Pick<ChampionshipPage, "dateStart" | "dateEnd" | "video
 type ChampionshipDetails = Omit<ChampionshipPage, keyof ChampionshipDates> & {
   redirectUrl?: string
   registrationUrl?: string
+  mediaUrl?: string
+  promoText?: string
   sections?: ChampionshipSection[] | FixedChampionshipSections
 }
 
 type ChampionshipRecord = ChampionshipDates & {
+  promoImage?: string
   details: Localized<ChampionshipDetails>
 }
 
@@ -160,7 +163,7 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
         if (!details?.title?.trim()) {
           throw new Error(`Missing ${lang} championship title in ${file}`)
         }
-        for (const field of ["redirectUrl", "registrationUrl"] as const) {
+        for (const field of ["redirectUrl", "registrationUrl", "mediaUrl"] as const) {
           const href = details[field]
           if (!href) continue
           const url = new URL(href)
@@ -322,11 +325,14 @@ export function getChampionshipOverview(lang: Locale) {
   const englishUrl = championshipLink(current, "en").href
   const englishRegistrationUrl = current.data.details.en.registrationUrl
   const registration = page.registrationUrl
+  const media = page.mediaUrl
   const englishLabel = lang === "pl" && labels.englishLabel
   return {
     ...latest,
     year: current.year,
     title: page.title,
+    promoImage: current.data.promoImage,
+    promoText: page.promoText,
     infoLabel: labels.infoLabel || latest.label,
     dateStart: page.dateStart,
     dateEnd: page.dateEnd,
@@ -334,6 +340,9 @@ export function getChampionshipOverview(lang: Locale) {
     address: address?.startsWith(locationPrefix) ? address.slice(locationPrefix.length) : address,
     registration: registration && registration !== latest.href && labels.registrationLabel
       ? { label: labels.registrationLabel, href: registration }
+      : null,
+    media: media && media !== latest.href && media !== registration && labels.mediaLabel
+      ? { label: labels.mediaLabel, href: media }
       : null,
     english: englishLabel && englishUrl !== latest.href
       ? { label: englishLabel, href: englishUrl, lang: "en" as const }

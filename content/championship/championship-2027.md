@@ -2,10 +2,14 @@
 slug: championship-2027
 dateStart: "2027-03-06"
 dateEnd: "2027-03-07"
+promoImage: /uploads/championship/krakow-2026-pink-formation.webp
 details:
   pl:
     redirectUrl: https://icck.pl/
     registrationUrl: https://icck.pl/dla-zawodnikow
+    mediaUrl: https://icck.pl/dla-mediow
+    promoText: Na Międzynarodowych Mistrzostwach Cheerleadingu spodziewamy się
+      około 1600 startujących. Wystąp z drużyną, kibicuj z trybun lub relacjonuj zawody!
     eyebrow: "International Cheerleading Championship"
     title: "Międzynarodowe Mistrzostwa Cheerleadingu"
     subtitle: "Kraków, 6–7 marca 2027"
@@ -40,6 +44,9 @@ details:
   en:
     redirectUrl: https://icck.pl/en
     registrationUrl: https://icck.pl/en/athletes
+    mediaUrl: https://icck.pl/en/media
+    promoText: We’re expecting around 1,600 athletes in Kraków. Bring your team,
+      cheer from the stands or cover the championship.
     eyebrow: "International Cheerleading Championship"
     title: "International Cheerleading Championship"
     subtitle: "Kraków, March 6–7, 2027"
