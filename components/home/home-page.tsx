@@ -32,11 +32,11 @@ export function HomePage({ lang }: { lang: Locale }) {
       <section className="relative isolate flex min-h-[30rem] items-center overflow-hidden bg-background-soft py-25 md:min-h-[34rem] lg:py-20">
         <ClubRibbon
           side="left"
-          className="-bottom-20 -left-[4%] w-[min(49vw,11.5rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
+          className="hero-ribbon-left -bottom-20 -left-[4%] w-[min(49vw,11.5rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
         />
         <ClubRibbon
           side="right"
-          className="-top-24 -right-[3%] w-[min(49vw,11.5rem)] md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
+          className="hero-ribbon-right -top-24 -right-[3%] w-[min(49vw,11.5rem)] md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
         />
         <div className="site-wrap text-center">
           <h1 className="display-title">
