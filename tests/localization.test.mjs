@@ -94,12 +94,19 @@ test("Locally hosted video posters exist in the static export source", () => {
   }
 })
 
-test("English navigation links directly to the Polish news and association pages", () => {
+test("Both headers keep news accessible and leave association pages to the footer", () => {
   const { nav, footerColumns } = frontmatter("site")
-  const links = nav.en.flatMap((item) => item.children ?? [item])
-  for (const path of ["/news/", "/stowarzyszenie/o-nas/"]) {
-    assert.ok(links.some(({ href }) => href === path), path)
-    assert.ok(footerColumns.en.some(({ links }) => links?.some(({ href }) => href === path)), path)
+  const slugs = ["o-nas", "statut", "deklaracje", "walne-zgromadzenie", "standardy-ochrony-maloletnich"]
+  for (const lang of locales) {
+    const header = nav[lang].flatMap(item => [item, ...(item.children ?? [])])
+    const footer = footerColumns[lang].flatMap(column => column.links ?? [])
+    assert.ok(header.some(link => link.href === "/news/"), lang)
+    assert.ok(footer.some(link => link.href === "/news/"), lang)
+    assert.ok(!header.some(link => link.href?.startsWith("/stowarzyszenie/")), lang)
+    for (const slug of slugs) {
+      const path = `/stowarzyszenie/${slug}/`
+      assert.equal(footer.filter(link => link.href === path).length, 1, `${lang} ${path}`)
+    }
   }
 })
 

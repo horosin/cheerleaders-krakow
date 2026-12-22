@@ -14,18 +14,6 @@ nav:
       autoChildren: championship
     - label: Aktualności
       href: /news/
-    - label: Stowarzyszenie
-      children:
-        - label: O nas
-          href: /stowarzyszenie/o-nas/
-        - label: Statut
-          href: /stowarzyszenie/statut/
-        - label: Deklaracje
-          href: /stowarzyszenie/deklaracje/
-        - label: Walne zgromadzenie
-          href: /stowarzyszenie/walne-zgromadzenie/
-        - label: Standardy Ochrony Małoletnich
-          href: /stowarzyszenie/standardy-ochrony-maloletnich/
     - label: Pozostałe
       autoChildren: pozostale
       children:
@@ -47,16 +35,6 @@ nav:
       children:
         - label: Club news
           href: /news/
-        - label: About the association
-          href: /stowarzyszenie/o-nas/
-        - label: Statutes
-          href: /stowarzyszenie/statut/
-        - label: Membership forms
-          href: /stowarzyszenie/deklaracje/
-        - label: General meeting
-          href: /stowarzyszenie/walne-zgromadzenie/
-        - label: Child safeguarding
-          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: Public funding
           href: /finansowanie/
         - label: Donate 1.5% of your tax
@@ -82,10 +60,20 @@ footerColumns:
           href: /news/
         - label: Filmy
           href: /filmy/
-    - title: Informacje
-      links:
         - label: Materiały marki
           href: /marka/
+    - title: Stowarzyszenie
+      links:
+        - label: O nas
+          href: /stowarzyszenie/o-nas/
+        - label: Statut
+          href: /stowarzyszenie/statut/
+        - label: Deklaracje
+          href: /stowarzyszenie/deklaracje/
+        - label: Walne zgromadzenie
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Standardy ochrony małoletnich
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: 1,5% podatku
           href: /pozostale/1-5-podatku/
         - label: Finansowanie
@@ -99,18 +87,24 @@ footerColumns:
           href: /championship/en/
         - label: Past editions
           href: /en/#archiwum-zawodow
+        - label: Club news (in Polish)
+          href: /news/
         - label: Videos
           href: /en/videos/
         - label: Brand assets
           href: /en/brand/
-    - title: In Polish
+    - title: Association (PL)
       links:
-        - label: Club news
-          href: /news/
-        - label: About the association
+        - label: About us
           href: /stowarzyszenie/o-nas/
+        - label: Statutes
+          href: /stowarzyszenie/statut/
         - label: Membership forms
           href: /stowarzyszenie/deklaracje/
+        - label: General meeting
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Child safeguarding
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: Public funding
           href: /finansowanie/
         - label: Donate 1.5% of your tax
@@ -157,7 +151,7 @@ fundingIndex:
       title: Cheerleading sportem dla wszystkich 2026
       summary: Konkurs projektów dla klubów sportowych na realizację zadania własnego
         Gminy Miejskiej Kraków w zakresie sprzyjania rozwojowi sportu w 2026
-        roku. Wartość projektu wynosi 138 300 zł.
+        roku. Wartość projektu wynosi 138 300 zł.
       supportAmount: 37 000 zł
       accentColor: "#1e3a8a"
       icon: location_city
@@ -165,7 +159,7 @@ fundingIndex:
       period: "2026"
       title: Cheerleading sportem dla wszystkich 2026
       summary: Projekt realizowany przy wsparciu finansowym Województwa Małopolskiego.
-        Wartość projektu wynosi 19 500 zł.
+        Wartość projektu wynosi 19 500 zł.
       supportAmount: 10 000 zł
       accentColor: "#ec4899"
       icon: badge
@@ -173,7 +167,7 @@ fundingIndex:
       period: "2026"
       title: Program "Klub" 2026
       summary: Projekt dofinansowany ze środków Budżetu Państwa. Wartość projektu
-        wynosi 13 000 zł.
+        wynosi 13 000 zł.
       supportAmount: 12 000 zł
       accentColor: "#b91c1c"
       icon: policy
@@ -181,8 +175,8 @@ fundingIndex:
       period: "2025"
       title: Rządowy Program "KLUB" - edycja 2025
       summary: Działalność stowarzyszenia jest dofinansowana dzięki Rządowemu
-        Programowi "KLUB" - edycja 2025. Wartość wsparcia to 12 000 zł, a
-        całkowita kwota projektu wynosi 12 635 zł.
+        Programowi "KLUB" - edycja 2025. Wartość wsparcia to 12 000 zł, a
+        całkowita kwota projektu wynosi 12 635 zł.
       supportAmount: 12 000 zł
       accentColor: "#b91c1c"
       icon: policy

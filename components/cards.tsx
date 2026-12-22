@@ -155,10 +155,10 @@ export function FundingCard({
       "grid content-start gap-4",
       compact ? "border-t border-input pt-5 md:row-span-4 md:grid-rows-subgrid" : "gap-x-10 py-8 md:grid-cols-[1fr_auto] md:py-12"
     )}>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-muted-foreground">
-        <Icon name={icon} className="size-5 shrink-0" style={{ color: accentColor }} />
+      <div className="grid grid-cols-[auto_1fr_auto] items-start gap-2 text-sm font-semibold text-muted-foreground">
+        <Icon name={icon} className="size-5" style={{ color: accentColor }} />
         <span>{organization}</span>
-        <span className="ml-auto tabular-nums">{period}</span>
+        <span className="tabular-nums">{period}</span>
       </div>
       <Heading className={cn(
         "text-xl leading-tight font-bold tracking-tight text-pretty",
@@ -168,11 +168,16 @@ export function FundingCard({
       </Heading>
       {supportAmount && (
         <p className={cn(
-          "text-xs font-medium text-muted-foreground",
-          !compact && "md:col-start-2 md:row-span-3 md:row-start-1 md:min-w-48 md:text-right"
+          "font-medium text-muted-foreground",
+          compact
+            ? "flex flex-wrap items-baseline gap-x-2 text-sm"
+            : "text-xs md:col-start-2 md:row-span-3 md:row-start-1 md:min-w-48 md:text-right"
         )}>
-          Kwota wsparcia
-          <span className="mt-0.5 block text-3xl font-extrabold tracking-tight text-primary tabular-nums">{supportAmount}</span>
+          Kwota wsparcia{" "}
+          <span className={cn(
+            "font-bold whitespace-nowrap text-primary tabular-nums",
+            !compact && "mt-0.5 block text-lg"
+          )}>{supportAmount}</span>
         </p>
       )}
       <div className={compact ? "text-sm md:row-start-4" : "md:col-start-1"}>
