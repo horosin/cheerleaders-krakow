@@ -44,6 +44,8 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
                     <FooterLink
                       key={link.label}
                       href={link.href}
+                      lang={link.lang}
+                      hrefLang={link.lang}
                       className="group flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       <span className="w-1 h-1 rounded-full bg-rose-stripe group-hover:bg-primary transition-colors" />

@@ -5,6 +5,8 @@ export type NavItem = {
   children?: NavItemChild[]
   autoChildren?: string
   archive?: NavItemChild[]
+  year?: number | null
+  englishMenu?: { href: string; children: NavItemChild[] }
 }
 
 export type NavItemChild = {
@@ -24,7 +26,7 @@ export type SiteConfig = {
   }
   footerColumns: Array<{
     title: string
-    links?: Array<{ label: string; href: string }>
+    links?: NavItemChild[]
   }>
   contact: {
     email: string
@@ -63,6 +65,7 @@ export type HomePage = {
     infoLabel: string
     registrationLabel: string
     englishLabel: string
+    englishRegistrationLabel: string
   }
   videoHighlight: {
     eyebrow: string
@@ -130,7 +133,7 @@ export type ChampionshipPage = {
   location: string
   videoUrl?: string
   ctas: Array<{ label: string; href: string; variant: "primary" | "secondary" }>
-  sidebarHelp: {
+  sidebarHelp?: {
     title: string
     description: string
     ctaLabel: string

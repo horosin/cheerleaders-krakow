@@ -37,16 +37,27 @@ export default function RootLayout({
       }
     }
     if (item.autoChildren === "championship" && championship) {
-      const { year, href, registration, english, archive } = championship
+      const { year, href, infoLabel, registration, english, englishRegistration, archive } = championship
+      const otherLinks = item.children ?? []
       return {
         ...item,
-        label: year ? `${item.label} ${year}` : item.label,
+        year,
         href,
         children: [
           ...(registration ? [registration] : []),
           ...(english ? [english] : []),
-          ...(item.children ?? []),
+          ...(englishRegistration ? [englishRegistration] : []),
+          ...otherLinks,
         ],
+        englishMenu: english ? {
+          href: english.href,
+          children: [
+            ...(englishRegistration ? [englishRegistration] : []),
+            { label: infoLabel, href },
+            ...(registration ? [registration] : []),
+            ...otherLinks,
+          ],
+        } : undefined,
         archive,
       }
     }
@@ -57,10 +68,11 @@ export default function RootLayout({
     links: column.links?.flatMap((link) => {
       if (link.href === "/#archiwum-zawodow" && !championship?.archive.length) return []
       if (link.href !== "/championship/" || !championship) return [link]
-      const { year, href, registration } = championship
+      const { year, href, registration, english } = championship
       return [
         { label: year ? `${link.label} ${year}` : link.label, href },
         ...(registration ? [registration] : []),
+        ...(english ? [english] : []),
       ]
     }),
   }))

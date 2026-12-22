@@ -11,61 +11,61 @@ pl:
     - label: "Zdjęcia z 2026 roku"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
       variant: "secondary"
-  sidebarHelp:
-    title: "Szybki dostęp"
-    description: "Regulaminy, pliki i dodatkowe informacje organizacyjne znajdziesz poniżej."
-    ctaLabel: "Przejdź do plików"
-    ctaHref: "#files"
   sections:
     description:
-      title: "Opis wydarzenia"
+      title: "O zawodach"
       icon: "celebration"
       body: |
-        **7 i 8 marca 2026 roku** w krakowskiej hali Suche Stawy spotkały się drużyny z Polski i zagranicy. W sobotę rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
+        W ciągu dwóch dni w krakowskiej hali **Suche Stawy** wystąpiło ponad **1600 zawodniczek i zawodników** z Polski i zagranicy. W sobotę drużyny rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
+
+        Nasze zespoły zdobyły dwa brązowe medale. **Teen Dancers Jazz** zajęły trzecie miejsce w Cheer Jazz w kategorii młodzik, a **Chilli** w seniorskiej kategorii Freestyle Pom.
     files:
-      title: "Pliki i dokumenty"
+      title: "Materiały z zawodów"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "REGULAMIN Kraków 2026.pdf"
-          description: "Regulamin zawodów w wersji polskiej."
+        - title: "Wyniki z soboty, 7 marca"
+          description: "Punktacja i miejsca w konkurencjach tanecznych."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl_-1.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Wyniki z niedzieli, 8 marca"
+          description: "Punktacja i miejsca w dywizji Cheer."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl-2.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Zdjęcia z mistrzostw"
+          description: "Galeria Młodzieżowego Domu Kultury im. Janusza Korczaka w Krakowie."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Galeria PSCh"
+          description: "Zdjęcia z zawodów opublikowane przez Polskie Stowarzyszenie Cheerleaders."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2026/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Regulamin zawodów 2026"
+          description: "Archiwalna wersja regulaminu z datą 7 marca. Wyniki obejmują oba dni zawodów."
           href: "https://drive.google.com/uc?id=1WLuus6uW1xvnV2nEtDb-lByfrDcj50Qs&export=download"
           meta: "PDF"
           icon: "gavel"
-        - title: "Wycieczki / Trips - MDK Korczak.pdf"
-          description: "Plik z informacjami o wycieczkach."
+        - title: "Wycieczki dla drużyn"
+          description: "Propozycje zwiedzania przygotowane przez MDK im. Janusza Korczaka."
           href: "https://drive.google.com/uc?id=11PGV1b5afqqrWQ8can3SeRJnt54QA4iX&export=download"
           meta: "PDF"
-          icon: "travel_explore"
+          icon: "map"
     venue:
       title: "Miejsce"
       icon: "location_on"
-      body: |
-        Zawody odbyły się w hali Suche Stawy w Nowej Hucie.
+      body: ""
       address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Wyniki Cheerleaders Kraków
+    ### Relacje z mistrzostw
 
-    Teen Dancers zajęły trzecie miejsce w Cheer Jazz w kategorii młodzik. Chilli zdobyły brąz w Freestyle Pom.
-
-    [Zobacz wyniki naszych zespołów w sezonie 2025/2026](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
-
-    ### Nocleg / Accommodation
-
-    **Hostele / Hostels**
-
-    1. 70s Hostel - <http://hostel70s.com.pl/>
-    2. Tara Hostel - <http://www.tarahostel.com/>
-    3. Moon Hostel - <https://moonhostel.pl/pl/krakow>
-    4. Easy One - <https://www.easyone.pl/>
-    5. Krakowiak Hotel - <https://ach.uken.krakow.pl/hotel/>
-
-    **Youth Hostel / Schroniska młodzieżowe w Krakowie**
-
-    1. Schronisko - Kraków, Grochowa - <https://ssm.com.pl/krakow-grochowa/>
-    2. Schronisko młodzieżowe PTTK, Bulwarowa - <https://pttkhts.hg.pl/schronisko/schronisko.html>
-    3. Schronisko Młodzieżowe, Oleandry - <https://www.smkrakow.pl/nocleg-krakow-kontakt>
+    - [Niedzielne występy w dywizji Cheer na kanale Dance-tv pl](https://www.youtube.com/watch?v=j59hg-FI-iI)
+    - [Relacja w „Głosie. Tygodniku Nowohuckim”, nr 12/2026, s. 9 (PDF)](https://cyfrowa.biblioteka.krakow.pl/Content/7242/nr12_2026.pdf#page=9)
+    - [Wyniki naszych zespołów w sezonie 2025/2026](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 en:
   eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
@@ -77,59 +77,59 @@ en:
     - label: "2026 photo gallery"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
       variant: "secondary"
-  sidebarHelp:
-    title: "Quick access"
-    description: "Find regulations, files, and extra event information below."
-    ctaLabel: "Go to files"
-    ctaHref: "#files"
   sections:
     description:
-      title: "Event description"
+      title: "About the competition"
       icon: "celebration"
       body: |
-        On **March 7 and 8, 2026**, teams from Poland and abroad competed at Suche Stawy Sports Hall in Kraków. Dance events took place on Saturday and the Cheer division followed on Sunday.
+        More than **1,600 athletes** from Poland and abroad competed over two days at **Suche Stawy Sports Hall** in Kraków. Saturday featured the dance events and Sunday was dedicated to Cheer.
+
+        Our teams took two bronze medals. **Teen Dancers Jazz** finished third in Cheer Jazz in the Młodzik age group, and **Chilli** came third in Senior Freestyle Pom.
     files:
-      title: "Files and documents"
+      title: "Competition archive"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "[ENG] REGULATIONS Kraków 2026.pdf"
-          description: "Competition regulations in English."
+        - title: "Saturday results, March 7"
+          description: "Standings and scores for the dance events (in Polish)."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl_-1.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Sunday results, March 8"
+          description: "Standings and scores for the Cheer division (in Polish)."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl-2.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Championship photos"
+          description: "Photos from the Janusz Korczak Youth Cultural Centre in Kraków."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "PSCh photo gallery"
+          description: "Competition photos from the Polish Cheerleaders Association."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2026/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "2026 competition rules"
+          description: "The archived English rules list March 7. Results are available for both days."
           href: "https://drive.google.com/uc?id=1Tmcd5LwOFkfxzrU4tqZUlA9-qDMx8-MG&export=download"
           meta: "PDF"
-          icon: "description"
-        - title: "Wycieczki / Trips - MDK Korczak.pdf"
-          description: "Trips information file."
+          icon: "gavel"
+        - title: "Team excursions"
+          description: "Sightseeing options from the Janusz Korczak Youth Cultural Centre."
           href: "https://drive.google.com/uc?id=11PGV1b5afqqrWQ8can3SeRJnt54QA4iX&export=download"
           meta: "PDF"
-          icon: "travel_explore"
+          icon: "map"
     venue:
       title: "Venue"
       icon: "location_on"
-      body: |
-        The competition took place at Suche Stawy Sports Hall in the Nowa Huta district of Kraków.
+      body: ""
       address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Cheerleaders Kraków results
+    ### Competition coverage
 
-    Teen Dancers took third place in Cheer Jazz. Chilli won bronze in Freestyle Pom.
-
-    [Club results for the 2025/2026 season (in Polish)](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
-
-    ### Accommodation
-
-    **Hostels**
-
-    1. 70s Hostel - <http://hostel70s.com.pl/>
-    2. Tara Hostel - <http://www.tarahostel.com/>
-    3. Moon Hostel - <https://moonhostel.pl/pl/krakow>
-    4. Easy One - <https://www.easyone.pl/>
-    5. Krakowiak Hotel - <https://ach.uken.krakow.pl/hotel/>
-
-    **Youth hostels in Kraków**
-
-    1. Schronisko - Kraków, Grochowa - <https://ssm.com.pl/krakow-grochowa/>
-    2. Schronisko młodzieżowe PTTK, Bulwarowa - <https://pttkhts.hg.pl/schronisko/schronisko.html>
-    3. Schronisko Młodzieżowe, Oleandry - <https://www.smkrakow.pl/nocleg-krakow-kontakt>
+    - [Sunday’s Cheer events on the Dance-tv pl YouTube channel](https://www.youtube.com/watch?v=j59hg-FI-iI)
+    - [Local press report in Głos, issue 12/2026, page 9 (PDF in Polish)](https://cyfrowa.biblioteka.krakow.pl/Content/7242/nr12_2026.pdf#page=9)
+    - [Our teams’ results for the 2025/2026 season (in Polish)](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 ---

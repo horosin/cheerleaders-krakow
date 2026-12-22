@@ -3,6 +3,7 @@ slug: championship-2027
 redirectUrl: https://icck.pl/
 registrationUrl: https://icck.pl/dla-zawodnikow
 englishUrl: https://icck.pl/en
+englishRegistrationUrl: https://icck.pl/en/athletes
 pl:
   eyebrow: "International Cheerleading Championship"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"

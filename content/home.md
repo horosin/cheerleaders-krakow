@@ -35,6 +35,7 @@ eventHighlight:
   infoLabel: Informacje o zawodach
   registrationLabel: Jak zgłosić drużynę?
   englishLabel: ICCK in English
+  englishRegistrationLabel: How to enter a team
 videoHighlight:
   eyebrow: Wideorelacja
   title: Mistrzostwa w Krakowie

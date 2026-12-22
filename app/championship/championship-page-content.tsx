@@ -46,6 +46,7 @@ export async function renderChampionshipPageBySlug(slug: string) {
     <main>
       <ChampionshipView
         currentEdition={content.currentEdition}
+        archive={content.archive}
         pl={{
           page: {
             ...plContent.page,

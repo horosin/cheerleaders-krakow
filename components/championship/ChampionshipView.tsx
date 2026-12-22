@@ -2,8 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
-import type { ChampionshipPage, ChampionshipSection } from "@/lib/content/types"
+import type { ChampionshipPage, ChampionshipSection, NavItemChild } from "@/lib/content/types"
+import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
+import { setChampionshipLanguage, useChampionshipLanguage } from "@/components/championship/language"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
 import { IntroRibbon } from "@/components/club-ribbon"
@@ -24,6 +27,7 @@ type ChampionshipViewProps = {
   pl: ChampionshipContent
   en: ChampionshipContent
   currentEdition: { label: string; href: string; englishUrl?: string } | null
+  archive: NavItemChild[]
 }
 
 function getYouTubeEmbedUrl(videoUrl?: string) {
@@ -54,13 +58,16 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
   }
 }
 
-export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewProps) {
-  const [lang, setLang] = React.useState<"pl" | "en">("pl")
+export function ChampionshipView({ pl, en, currentEdition, archive }: ChampionshipViewProps) {
+  const lang = useChampionshipLanguage()
+  const pathname = usePathname()
   const [copiedAddressSection, setCopiedAddressSection] = React.useState<
     string | null
   >(null)
   const active = lang === "pl" ? pl : en
   const ctas = active.page.ctas ?? []
+  const archiveLabel = lang === "pl" ? "Poprzednie edycje" : "Past editions"
+  const activeYear = archive.find(({ href }) => href === pathname)?.label
   const moreLabel = lang === "pl" ? "Więcej" : "More"
   const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
   const videoUnavailableLabel = currentEdition
@@ -79,6 +86,7 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
     active.page.videoUrl ?? (lang === "pl" ? en.page.videoUrl : pl.page.videoUrl)
   )?.trim()
   const videoEmbedUrl = getYouTubeEmbedUrl(configuredVideoUrl)
+  const showVideo = !!videoEmbedUrl || !currentEdition
   const sections = active.sections
 
   const navigationSections = [
@@ -87,10 +95,11 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
       navLabel: section.navLabel ?? section.title,
       icon: section.icon,
     })),
-    { id: videoSectionId, navLabel: videoLabel, icon: "play_circle" },
+    ...(showVideo ? [{ id: videoSectionId, navLabel: videoLabel, icon: "play_circle" }] : []),
     ...(active.page.richTextHtml
       ? [{ id: "more", navLabel: moreLabel, icon: "notes" }]
       : []),
+    ...(archive.length ? [{ id: "archiwum-zawodow", navLabel: archiveLabel, icon: "folder_zip" }] : []),
   ]
 
   const copyAddress = React.useCallback(async (sectionId: string, text: string) => {
@@ -133,7 +142,7 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
                 className="px-5 uppercase"
                 lang={code}
                 aria-pressed={lang === code}
-                onClick={() => setLang(code)}
+                onClick={() => setChampionshipLanguage(code)}
               >
                 {code.toUpperCase()}
               </Button>
@@ -213,33 +222,46 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
                   </a>
                 ))}
               </nav>
-              <div className="rounded-xl bg-background-soft p-7">
-                <p className="mb-2 text-xl font-bold tracking-tight">
-                  {active.page.sidebarHelp.title}
-                </p>
-                <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-                  {active.page.sidebarHelp.description}
-                </p>
-                <Button asChild>
-                  <a href={active.page.sidebarHelp.ctaHref}>
-                    {active.page.sidebarHelp.ctaLabel}
-                    <Icon name="arrow_outward" className="size-4" />
-                  </a>
-                </Button>
-              </div>
+              {active.page.sidebarHelp && (
+                <div className="rounded-xl bg-background-soft p-7">
+                  <p className="mb-2 text-xl font-bold tracking-tight">
+                    {active.page.sidebarHelp.title}
+                  </p>
+                  <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+                    {active.page.sidebarHelp.description}
+                  </p>
+                  <Button asChild>
+                    <a href={active.page.sidebarHelp.ctaHref}>
+                      {active.page.sidebarHelp.ctaLabel}
+                      <Icon name="arrow_outward" className="size-4" />
+                    </a>
+                  </Button>
+                </div>
+              )}
             </div>
           </aside>
 
           <div className="flex min-w-0 flex-1 flex-col gap-14">
-            <div className="flex items-center flex-wrap gap-3 text-xs uppercase tracking-widest text-muted-foreground">
-              <Link className="hover:text-primary transition-colors" href="/">
+            <nav
+              aria-label={lang === "pl" ? "Ścieżka nawigacji" : "Breadcrumb"}
+              className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wider text-muted-foreground"
+            >
+              <Link className="flex min-h-11 items-center hover:text-primary" href="/">
                 {lang === "pl" ? "Strona główna" : "Home"}
               </Link>
               <Icon name="arrow_forward" className="size-3 text-muted-foreground" />
-              <span className="text-primary font-bold">
-                {active.page.title}
+              {activeYear && (
+                <>
+                  <a className="flex min-h-11 items-center hover:text-primary" href="#archiwum-zawodow">
+                    {lang === "pl" ? "Archiwum" : archiveLabel}
+                  </a>
+                  <Icon name="arrow_forward" className="size-3 text-muted-foreground" />
+                </>
+              )}
+              <span aria-current="page" className="font-bold text-primary">
+                {activeYear ?? active.page.title}
               </span>
-            </div>
+            </nav>
 
             {sections.map((section) => (
               <section
@@ -279,7 +301,7 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
                             {card.description}
                           </p>
                           {card.meta && (
-                            <span className="text-xs uppercase tracking-widest text-muted-foreground font-bold">
+                            <span className="mt-auto text-xs uppercase tracking-widest text-muted-foreground font-bold">
                               {card.meta}
                             </span>
                           )}
@@ -321,7 +343,7 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        title="Map"
+                        title={lang === "pl" ? "Mapa dojazdu" : "Venue map"}
                       />
                     </div>
                   </div>
@@ -339,7 +361,7 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
               </section>
             ))}
 
-            <section id={videoSectionId} className="scroll-mt-32">
+            <section id={videoSectionId} className={showVideo ? "scroll-mt-32" : "hidden scroll-mt-32 target:block"}>
               <h2 className="section-title mb-6">
                 {videoLabel}
               </h2>
@@ -384,6 +406,11 @@ export function ChampionshipView({ pl, en, currentEdition }: ChampionshipViewPro
                   }}
                 />
               </section>
+            )}
+            {archive.length > 0 && (
+              <nav id="archiwum-zawodow" aria-label={archiveLabel} className="border-t pt-8 text-center">
+                <ChampionshipArchive editions={archive} pathname={pathname} language={lang} />
+              </nav>
             )}
           </div>
         </div>

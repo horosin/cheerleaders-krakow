@@ -11,56 +11,51 @@ pl:
     - label: "Zdjęcia z 2021 roku"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
       variant: "secondary"
-  sidebarHelp:
-    title: "Archiwum 2021"
-    description: "Poniżej znajdziesz podsumowanie jubileuszowej edycji oraz materiały kontaktowe."
-    ctaLabel: "Przejdź do plików"
-    ctaHref: "#files"
   sections:
     description:
-      title: "Opis wydarzenia"
+      title: "O zawodach"
       icon: "celebration"
       body: |
-        **13 listopada 2021** w hali Suche Stawy w Krakowie odbył się turniej International Cheerleading Championship in Krakow - Polish Grand Prix 2021.
+        W krakowskiej hali **Suche Stawy** wystąpiło **298 zawodniczek i zawodników z całej Polski**. Drużyny rywalizowały w Pom Dance Elite, Pom Dance Premier i Performance Cheer, zdobywając punkty w cyklu Grand Prix Polski.
 
-        W zawodach wystąpiło **298 zawodników z całej Polski**. Rywalizacja toczyła się w dywizjach: Pom Dance Elite, Pom Dance Premier i Performance Cheer.
-
-        Była to dziesiąta edycja mistrzostw w Krakowie i szósta w ramach cyklu Grand Prix Polski, co dawało możliwość zdobywania punktów do klasyfikacji o Puchar Polski.
+        **Mini Stars** wygrały w Cheer Jazz. Zespół **FIRE** zajął drugie miejsce, a duet FIRE był czwarty.
     files:
-      title: "Pliki i materiały"
+      title: "Materiały z zawodów"
       icon: "folder_open"
-      body: |
-        Zachowane materiały z 2021 mają głównie charakter kronikarski i kontaktowy.
+      body: ""
       cards:
-        - title: "Kontakt stowarzyszenia"
-          description: "Zapytania o starsze materiały i dokumenty rocznika 2021."
-          href: "mailto:cheerleaders.krakow@gmail.com"
-          meta: "E-MAIL"
-          icon: "mail"
-        - title: "Profil Facebook"
-          description: "Kanał społecznościowy z relacjami i zdjęciami z wydarzeń."
-          href: "https://www.facebook.com/cheerleaderskrakow1/"
-          meta: "SOCIAL"
+        - title: "Wyniki zespołów MDK"
+          description: "Zestawienie osiągnięć zespołów z MDK im. Janusza Korczaka w 2021 roku."
+          href: "https://www.mdkkorczak.pl/osiagniecia/2021/"
+          meta: "WYNIKI"
+          icon: "badge"
+        - title: "Relacja w „Głosie”"
+          description: "„Głos. Tygodnik Nowohucki”, nr 48/2021. Relację znajdziesz na stronie 17 pliku PDF."
+          href: "https://cyfrowa.biblioteka.krakow.pl/Content/6077/nr48_2021.pdf#page=17"
+          meta: "PDF"
+          icon: "newsmode"
+        - title: "Zdjęcia z mistrzostw"
+          description: "Galeria Młodzieżowego Domu Kultury im. Janusza Korczaka w Krakowie."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Galeria PSCh"
+          description: "Zdjęcia z zawodów opublikowane przez Polskie Stowarzyszenie Cheerleaders."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2021/"
+          meta: "GALERIA"
           icon: "photo_library"
     venue:
       title: "Miejsce"
       icon: "location_on"
-      body: |
-        Turniej odbył się w hali widowiskowo-sportowej **Suche Stawy** przy ul. Tadeusza Ptaszyckiego 4 w Krakowie.
-
-        Wydarzenie zostało zrealizowane przy wsparciu Województwa Małopolskiego.
+      body: ""
       address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Najważniejsze fakty z edycji 2021
+    ### Organizatorzy i partnerzy
 
-    - Organizator: Stowarzyszenie Cheerleaders Kraków
-    - Współorganizatorzy: MDK im. Janusza Korczaka i Polskie Stowarzyszenie Cheerleaders
-    - Patronat honorowy: przedstawiciele Sejmu RP i Rady Miasta Krakowa
-    - Patron medialny: **RMF MAXXX**
-    - Foto relacja: **Foto Gans**
+    Stowarzyszenie Cheerleaders Kraków zorganizowało zawody wspólnie z Młodzieżowym Domem Kultury im. Janusza Korczaka i Polskim Stowarzyszeniem Cheerleaders. Wydarzenie wsparło Województwo Małopolskie. Patronat medialny objęło radio RMF MAXXX, a wśród partnerów był Foto Gans.
 
-    Edycja 2021 pokazała silną, ogólnopolską frekwencję i była jednym z ważnych punktów rozwoju krakowskich mistrzostw.
+    [Plakat zawodów z 2021 roku](https://www.mdkkorczak.pl/wp-content/uploads/2021/11/mistrzostwa-plakat-2021.jpg)
 en:
   eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
@@ -72,54 +67,49 @@ en:
     - label: "2021 photo gallery"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
       variant: "secondary"
-  sidebarHelp:
-    title: "2021 archive"
-    description: "Below you can find a summary of this milestone edition and contact materials."
-    ctaLabel: "Go to files"
-    ctaHref: "#files"
   sections:
     description:
-      title: "Event description"
+      title: "About the competition"
       icon: "celebration"
       body: |
-        On **November 13, 2021**, the International Cheerleading Championship in Kraków - Polish Grand Prix 2021 was held at Suche Stawy Sports Hall.
+        **298 athletes from across Poland** gathered at **Suche Stawy Sports Hall** in Kraków. Teams competed for Polish Grand Prix points in Pom Dance Elite, Pom Dance Premier and Performance Cheer.
 
-        The event gathered **298 athletes from across Poland** competing in Pom Dance Elite, Pom Dance Premier, and Performance Cheer divisions.
-
-        It was the 10th championship edition in Kraków and the 6th one included in the Polish Grand Prix cycle, with points counting toward the national cup ranking.
+        **Mini Stars** won Cheer Jazz. The **FIRE** team finished second and the FIRE duo placed fourth in their respective events.
     files:
-      title: "Files and materials"
+      title: "Competition archive"
       icon: "folder_open"
-      body: |
-        Preserved resources from 2021 are mainly summary and contact materials.
+      body: ""
       cards:
-        - title: "Association contact"
-          description: "Contact for additional historical files from the 2021 edition."
-          href: "mailto:cheerleaders.krakow@gmail.com"
-          meta: "E-MAIL"
-          icon: "mail"
-        - title: "Facebook profile"
-          description: "Social channel with event coverage and team updates."
-          href: "https://www.facebook.com/cheerleaderskrakow1/"
-          meta: "SOCIAL"
+        - title: "Local team results"
+          description: "The Janusz Korczak Youth Cultural Centre’s record of its teams’ results in 2021 (in Polish)."
+          href: "https://www.mdkkorczak.pl/osiagniecia/2021/"
+          meta: "RESULTS"
+          icon: "badge"
+        - title: "Report in Głos"
+          description: "Local coverage in Polish from Głos, issue 48/2021. See page 17 of the PDF."
+          href: "https://cyfrowa.biblioteka.krakow.pl/Content/6077/nr48_2021.pdf#page=17"
+          meta: "PDF"
+          icon: "newsmode"
+        - title: "Championship photos"
+          description: "Photos from the Janusz Korczak Youth Cultural Centre in Kraków."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2021/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "PSCh photo gallery"
+          description: "Competition photos from the Polish Cheerleaders Association."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2021/"
+          meta: "GALLERY"
           icon: "photo_library"
     venue:
       title: "Venue"
       icon: "location_on"
-      body: |
-        The tournament was organized at **Suche Stawy Sports Hall**, 4 Tadeusza Ptaszyckiego Street, Kraków.
-
-        The project was delivered with financial support from the Małopolskie Region.
+      body: ""
       address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### Key facts from the 2021 edition
+    ### Organisers and partners
 
-    - Organizer: Cheerleaders Kraków Association
-    - Co-organizers: Janusz Korczak Youth Cultural Center and Polish Cheerleaders Association
-    - Honorary patrons: representatives of the Polish Parliament and Kraków City Council
-    - Media partner: **RMF MAXXX**
-    - Photo coverage: **Foto Gans**
+    The Cheerleaders Kraków Association organised the event with the Janusz Korczak Youth Cultural Centre and the Polish Cheerleaders Association, with support from the Małopolska Region. Radio station RMF MAXXX was the media partner and Foto Gans was among the event partners.
 
-    The 2021 championship was a strong nationwide edition and an important milestone in the Kraków event history.
+    [2021 competition poster](https://www.mdkkorczak.pl/wp-content/uploads/2021/11/mistrzostwa-plakat-2021.jpg)
 ---

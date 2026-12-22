@@ -6,7 +6,7 @@ tagline: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Krak�
 nav:
   - label: Strona Główna
     href: /
-  - label: Zawody
+  - label: Championship
     href: /championship/
     autoChildren: championship
   - label: Aktualności

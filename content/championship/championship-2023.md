@@ -11,27 +11,29 @@ pl:
     - label: "Zdjęcia z 2023 roku"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
       variant: "secondary"
-  sidebarHelp:
-    title: "Archiwum 2023"
-    description: "Sprawdź wyniki, pobierz regulamin lub obejrzyj zdjęcia z zawodów."
-    ctaLabel: "Zobacz materiały"
-    ctaHref: "#files"
   sections:
     description:
       title: "O zawodach"
       icon: "celebration"
       body: |
-        **4 marca 2023 roku** w hali Suche Stawy w Krakowie odbyły się zawody z cyklu Grand Prix Polski PSCh. W programie znalazły się Performance Cheer, Pom Dance i Cheer.
+        W hali **Suche Stawy** w Krakowie odbyły się zawody z cyklu Grand Prix Polski PSCh. W programie znalazły się Performance Cheer, Pom Dance i Cheer.
+
+        Trzy nasze zespoły stanęły na podium w **Freestyle Pom**. **Mini Stars** zwyciężyły w kategorii dzieci. **Teen Dancers** zdobyły srebro w kategorii junior młodszy, a **Chilli** w kategorii junior.
     files:
       title: "Materiały z zawodów"
       icon: "folder_open"
       body: ""
       cards:
         - title: "Wyniki zawodów 2023"
-          description: "Protokół końcowy PSCh z wynikami i punktacją w każdej kategorii."
+          description: "Protokół Polskiego Stowarzyszenia Cheerleaders z wynikami i punktacją w każdej kategorii."
           href: "https://psch.pl/wp-content/uploads/2023/03/protolol-gp-psch-krakow-2023.pdf"
           meta: "PDF"
           icon: "badge"
+        - title: "Program zawodów 2023"
+          description: "Kolejność występów i podział na kategorie w programie PSCh."
+          href: "https://psch.pl/wp-content/uploads/2023/02/czasowka-gp-krakow-2023-ostateczna.pdf"
+          meta: "PDF"
+          icon: "schedule"
         - title: "Regulamin zawodów 2023"
           description: "Dywizje, konkurencje i kategorie wiekowe krakowskiego turnieju."
           href: "https://psch.pl/wp-content/uploads/2023/01/turniej-krakow-2023-regulamin-do-publikacji.pdf"
@@ -42,11 +44,6 @@ pl:
           href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
           meta: "GALERIA"
           icon: "photo_library"
-        - title: "Kontakt ze stowarzyszeniem"
-          description: "Napisz do nas, jeśli szukasz innych materiałów z 2023 roku."
-          href: "mailto:cheerleaders.krakow@gmail.com"
-          meta: "E-MAIL"
-          icon: "mail"
     venue:
       title: "Miejsce"
       icon: "location_on"
@@ -56,7 +53,7 @@ pl:
   richText: |
     ### Organizatorzy
 
-    Organizatorami zawodów byli Stowarzyszenie Cheerleaders Kraków i Młodzieżowy Dom Kultury im. Janusza Korczaka w Krakowie.
+    Zawody zorganizowały Stowarzyszenie Cheerleaders Kraków i Młodzieżowy Dom Kultury im. Janusza Korczaka w Krakowie w ramach cyklu Grand Prix Polskiego Stowarzyszenia Cheerleaders.
 en:
   eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
@@ -68,42 +65,39 @@ en:
     - label: "2023 photo gallery"
       href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
       variant: "secondary"
-  sidebarHelp:
-    title: "2023 archive"
-    description: "Check the results, download the rules or browse the photo gallery."
-    ctaLabel: "View materials"
-    ctaHref: "#files"
   sections:
     description:
       title: "About the competition"
       icon: "celebration"
       body: |
-        On **March 4, 2023**, Suche Stawy Sports Hall in Kraków hosted a round of the PSCh Polish Grand Prix. Teams competed in Performance Cheer, Pom Dance and Cheer.
+        **Suche Stawy Sports Hall** in Kraków hosted a round of the PSCh Polish Grand Prix. Teams competed in Performance Cheer, Pom Dance and Cheer.
+
+        Three of our teams reached the podium in **Freestyle Pom**. **Mini Stars** won the children’s event, **Teen Dancers** took silver in the younger junior age group and **Chilli** took Junior silver.
     files:
-      title: "Competition materials"
+      title: "Competition archive"
       icon: "folder_open"
       body: ""
       cards:
         - title: "2023 results"
-          description: "Final standings and scores by category, published by PSCh in Polish."
+          description: "Standings and scores by category, published by the Polish Cheerleaders Association (PSCh) in Polish."
           href: "https://psch.pl/wp-content/uploads/2023/03/protolol-gp-psch-krakow-2023.pdf"
           meta: "PDF"
           icon: "badge"
+        - title: "2023 programme"
+          description: "The PSCh running order with event categories and start times (in Polish)."
+          href: "https://psch.pl/wp-content/uploads/2023/02/czasowka-gp-krakow-2023-ostateczna.pdf"
+          meta: "PDF"
+          icon: "schedule"
         - title: "2023 competition rules"
-          description: "Divisions, events and age groups for the Kraków competition, in Polish."
+          description: "Divisions, events and age groups for the Kraków competition (in Polish)."
           href: "https://psch.pl/wp-content/uploads/2023/01/turniej-krakow-2023-regulamin-do-publikacji.pdf"
           meta: "PDF"
           icon: "gavel"
         - title: "Championship photos"
-          description: "Gallery from the Janusz Korczak Youth Cultural Centre in Kraków."
+          description: "Photos from the Janusz Korczak Youth Cultural Centre in Kraków."
           href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2023/"
           meta: "GALLERY"
           icon: "photo_library"
-        - title: "Contact the club"
-          description: "Get in touch if you need other materials from 2023."
-          href: "mailto:cheerleaders.krakow@gmail.com"
-          meta: "EMAIL"
-          icon: "mail"
     venue:
       title: "Venue"
       icon: "location_on"
@@ -113,5 +107,5 @@ en:
   richText: |
     ### Organisers
 
-    The event was organised by the Cheerleaders Kraków Association and the Janusz Korczak Youth Cultural Centre in Kraków.
+    The Cheerleaders Kraków Association and the Janusz Korczak Youth Cultural Centre in Kraków organised the event as part of the Polish Cheerleaders Association’s Grand Prix series.
 ---

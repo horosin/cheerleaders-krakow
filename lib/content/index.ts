@@ -57,6 +57,7 @@ type ChampionshipRecord = Record<"pl" | "en", ChampionshipLocalizedContent> & {
   redirectUrl?: string
   registrationUrl?: string
   englishUrl?: string
+  englishRegistrationUrl?: string
 }
 
 type ChampionshipFileEntry = {
@@ -152,7 +153,7 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
       const { data } = readMarkdownFile<ChampionshipRecord>(
         path.join(dirPath, file)
       )
-      for (const field of ["redirectUrl", "registrationUrl", "englishUrl"] as const) {
+      for (const field of ["redirectUrl", "registrationUrl", "englishUrl", "englishRegistrationUrl"] as const) {
         const href = data[field]
         if (!href) continue
         const url = new URL(href)
@@ -269,11 +270,20 @@ export function getChampionshipNavItems() {
   return getChampionshipEntries().map(championshipLink)
 }
 
+function archiveLinks([current, ...older]: ChampionshipFileEntry[]) {
+  // The event site can reuse its homepage for the next edition.
+  const latestHref = championshipLink(current).href
+  return older.map(championshipLink)
+    .filter(({ href }) => href !== latestHref)
+    .map(({ href, year, slug }) => ({ href, label: year?.toString() ?? slug }))
+}
+
 export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
-  const [current, ...older] = getChampionshipEntries()
+  const entries = getChampionshipEntries()
+  const current = entries[0]
   if (!current) return null
 
-  const { registrationUrl, englishUrl, pl } = current.data
+  const { registrationUrl, englishUrl, englishRegistrationUrl, pl } = current.data
   const venue = pl && normalizeChampionshipContent(pl).sections.find(
     ({ id }) => id === "venue"
   )
@@ -292,10 +302,11 @@ export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
     english: englishUrl && englishUrl !== latest.href && labels?.englishLabel
       ? { label: labels.englishLabel, href: englishUrl, lang: "en" as const }
       : null,
-    // The event site can reuse its homepage for the next edition.
-    archive: older.map(championshipLink)
-      .filter(({ href }) => href !== latest.href)
-      .map(({ href, year, slug }) => ({ href, label: year?.toString() ?? slug })),
+    englishRegistration: englishRegistrationUrl && labels?.englishRegistrationLabel
+      && ![latest.href, englishUrl, registrationUrl].includes(englishRegistrationUrl)
+      ? { label: labels.englishRegistrationLabel, href: englishRegistrationUrl, lang: "en" as const }
+      : null,
+    archive: archiveLinks(entries),
   }
 }
 
@@ -306,6 +317,7 @@ export function getChampionshipContentBySlug(slug: string) {
   if (entry.data.redirectUrl) return { redirectUrl: entry.data.redirectUrl }
   const latest = entries[0]
   return {
+    archive: archiveLinks(entries),
     currentEdition: entry === latest ? null : {
       ...championshipLink(latest),
       englishUrl: latest.data.englishUrl,

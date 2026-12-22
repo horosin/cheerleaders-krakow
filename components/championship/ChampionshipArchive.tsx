@@ -1,42 +1,74 @@
 import { NavigationMenu } from "radix-ui"
 
+import { Icon } from "@/components/icon"
 import type { NavItemChild } from "@/lib/content/types"
+import { cn } from "@/lib/utils"
+
+const recentYears = 5
 
 type Props = {
   editions: NavItemChild[]
-  inDropdown?: boolean
+  menu?: "desktop" | "mobile"
   pathname?: string
+  language?: "pl" | "en"
   onNavigate?: () => void
 }
 
-export function ChampionshipArchive({ editions, inDropdown, pathname, onNavigate }: Props) {
+function ArchiveLink({ menu, ...props }: Pick<Props, "menu"> & React.ComponentProps<"a">) {
+  const link = <a {...props} />
+  return menu === "desktop" ? (
+    <NavigationMenu.Link asChild active={props["aria-current"] === "page"}>
+      {link}
+    </NavigationMenu.Link>
+  ) : link
+}
+
+export function ChampionshipArchive({ editions, menu, pathname, language, onNavigate }: Props) {
   if (!editions.length) return null
 
+  const years = menu ? editions.slice(0, recentYears) : editions
+  const onArchivePage = editions.some(({ href }) => href === pathname)
+  const bilingual = menu || !language
+
   return (
-    <div>
-      <p className="text-sm font-semibold text-muted-foreground">Poprzednie edycje</p>
-      <div className="-mx-2 mt-1 flex flex-wrap gap-1">
-        {editions.map(({ label, href }) => {
+    <div className={cn(!menu && "mx-auto w-full max-w-sm")}>
+      <p className="text-sm font-semibold text-muted-foreground">
+        {(bilingual || language === "pl") && <span lang="pl">Poprzednie edycje</span>}
+        {bilingual && <span aria-hidden="true"> / </span>}
+        {(bilingual || language === "en") && <span lang="en">Past editions</span>}
+      </p>
+      <div className={cn("-mx-2 mt-1 grid grid-cols-5 gap-1", menu && "max-w-68")}>
+        {years.map(({ label, href }) => {
           const current = pathname === href
-          const link = (
-            <a
+          return (
+            <ArchiveLink
               key={href}
-              href={href}
+              menu={menu}
+              href={language === "en" && href.startsWith("/") ? `${href}?lang=en` : href}
               aria-label={`ICCK ${label}`}
               aria-current={current ? "page" : undefined}
               onClick={onNavigate}
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-bold text-primary tabular-nums hover:bg-secondary active:bg-accent aria-current:bg-primary aria-current:text-primary-foreground"
+              className={cn(
+                "flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-bold tabular-nums",
+                current ? "bg-primary text-primary-foreground" : "text-primary hover:bg-secondary active:bg-accent"
+              )}
             >
               {label}
-            </a>
+            </ArchiveLink>
           )
-          return inDropdown ? (
-            <NavigationMenu.Link key={href} asChild active={current}>
-              {link}
-            </NavigationMenu.Link>
-          ) : link
         })}
       </div>
+      {menu && editions.length > recentYears && (
+        <ArchiveLink
+          menu={menu}
+          href={onArchivePage ? "#archiwum-zawodow" : "/#archiwum-zawodow"}
+          onClick={onNavigate}
+          className="text-link text-sm"
+        >
+          <span>Wszystkie edycje / <span lang="en">All editions</span></span>
+          <Icon name="arrow_forward" className="size-4" />
+        </ArchiveLink>
+      )}
     </div>
   )
 }

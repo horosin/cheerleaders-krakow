@@ -366,7 +366,11 @@ content:
             type: string
           - name: englishLabel
             label: Etykieta wersji angielskiej
-            description: "Tekst widoczny też w menu."
+            description: "Tekst widoczny też w menu i stopce."
+            type: string
+          - name: englishRegistrationLabel
+            label: Etykieta zasad zgłaszania drużyn po angielsku
+            description: "Odnośnik w menu dla drużyn zagranicznych."
             type: string
       - name: videoHighlight
         label: Wyróżnione wideo
@@ -544,6 +548,11 @@ content:
         description: "Opcjonalny adres HTTPS angielskiej strony tej edycji."
         type: string
         pattern: "^(https://.+)?$"
+      - name: englishRegistrationUrl
+        label: Zasady zgłaszania drużyn po angielsku
+        description: "Opcjonalny adres HTTPS z instrukcją dla zagranicznych drużyn."
+        type: string
+        pattern: "^(https://.+)?$"
       - name: pl
         label: Wersja PL
         type: object
@@ -576,7 +585,7 @@ content:
             type: string
           - name: videoUrl
             label: Wideorelacja (YouTube)
-            description: "Wklej link do filmu na YouTube. Gdy w obu językach brakuje filmu, najnowsza edycja zapowiada relację, a archiwum informuje o braku nagrania."
+            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
             type: string
           - name: ctas
             label: Przyciski CTA
@@ -600,7 +609,7 @@ content:
                 options:
                   values: [ primary, secondary ]
           - name: sidebarHelp
-            label: Pomoc boczna
+            label: Pomoc boczna (opcjonalna)
             type: object
             fields:
               - name: title
@@ -745,7 +754,7 @@ content:
             type: string
           - name: videoUrl
             label: Wideorelacja (YouTube)
-            description: "Wklej link do filmu na YouTube. Gdy w obu językach brakuje filmu, najnowsza edycja zapowiada relację, a archiwum informuje o braku nagrania."
+            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
             type: string
           - name: ctas
             label: Przyciski CTA
@@ -769,7 +778,7 @@ content:
                 options:
                   values: [ primary, secondary ]
           - name: sidebarHelp
-            label: Pomoc boczna
+            label: Pomoc boczna (opcjonalna)
             type: object
             fields:
               - name: title
