@@ -1,4 +1,5 @@
 import { IntroRibbon } from "@/components/club-ribbon"
+import { cn } from "@/lib/utils"
 
 type HeadingProps = {
   eyebrow?: string
@@ -30,7 +31,8 @@ export function PageIntro({
   title,
   description,
   image,
-}: HeadingProps & { image?: string }) {
+  compact = false,
+}: HeadingProps & { image?: string; compact?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-background-soft">
       {image ? (
@@ -42,11 +44,26 @@ export function PageIntro({
       ) : (
         <IntroRibbon />
       )}
-      <div className="site-wrap py-16 text-center lg:py-20">
-        {eyebrow && eyebrow !== title && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <h1 className="page-title mx-auto max-w-5xl lg:w-[74vw]">{title}</h1>
+      <div className={cn("site-wrap text-center", compact ? "py-12 lg:py-16" : "py-16 lg:py-20")}>
+        {eyebrow && eyebrow !== title && (
+          <p className={cn("eyebrow mb-4", image && "text-primary-hover")}>{eyebrow}</p>
+        )}
+        <h1
+          className={cn(
+            "page-title mx-auto lg:w-[74vw]",
+            compact ? "max-w-4xl text-[clamp(2rem,4.25vw,3.5rem)] leading-[1.1]" : "max-w-5xl"
+          )}
+        >
+          {title}
+        </h1>
         {description && (
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-balance text-muted-foreground">
+          <p
+            className={cn(
+              "mx-auto max-w-2xl leading-relaxed text-balance",
+              !image && "text-muted-foreground",
+              compact ? "mt-4 md:text-lg" : "mt-5 text-lg"
+            )}
+          >
             {description}
           </p>
         )}

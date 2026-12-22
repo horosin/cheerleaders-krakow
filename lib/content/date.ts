@@ -13,24 +13,25 @@ const monthShort = [
   "Gru",
 ]
 
-function getUtcDateParts(dateString: string) {
+export function getShortDateParts(dateString: string) {
   const date = new Date(dateString)
   if (Number.isNaN(date.getTime())) {
     return null
   }
   return {
+    iso: date.toISOString().slice(0, 10),
     day: date.getUTCDate(),
-    month: date.getUTCMonth(),
+    month: monthShort[date.getUTCMonth()],
     year: date.getUTCFullYear(),
   }
 }
 
 export function formatDateShort(dateString: string) {
-  const parts = getUtcDateParts(dateString)
+  const parts = getShortDateParts(dateString)
   if (!parts) {
     return dateString
   }
-  return `${parts.day} ${monthShort[parts.month]} ${parts.year}`
+  return `${parts.day} ${parts.month} ${parts.year}`
 }
 
 export function formatDateLong(dateString: string, locale: string) {
