@@ -1,153 +1,135 @@
 ---
 slug: championship-2026
 pl:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "Archiwum ICCK"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
-  subtitle: "Kraków, 7 marca 2026"
+  subtitle: "Kraków, 7–8 marca 2026"
   dateStart: "2026-03-07"
-  dateEnd: "2026-03-07"
+  dateEnd: "2026-03-08"
   location: "Kraków"
   ctas:
-    - label: "Bilety dla publiczności"
-      href: "https://sklep.ebilet.pl/559853728677494785"
-      variant: "primary"
-  sidebarHelp:
-    title: "Szybki dostęp"
-    description: "Regulaminy, pliki i dodatkowe informacje organizacyjne znajdziesz poniżej."
-    ctaLabel: "Przejdź do plików"
-    ctaHref: "#files"
+    - label: "Zdjęcia z 2026 roku"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+      variant: "secondary"
   sections:
     description:
-      title: "Opis wydarzenia"
+      title: "O zawodach"
       icon: "celebration"
       body: |
-        Międzynarodowe Mistrzostwa Cheerleadingu – Kraków, 7 marca 2026.
+        W ciągu dwóch dni w krakowskiej hali **Suche Stawy** wystąpiły **1594 osoby** z Polski i zagranicy. W sobotę drużyny rywalizowały w konkurencjach tanecznych, a w niedzielę w dywizji Cheer.
 
-        Najlepsze drużyny, niesamowite akrobacje i energia, która porwie całe miasto.
+        Nasze zespoły zdobyły dwa brązowe medale. **Teen Dancers Jazz** zajęły trzecie miejsce w Cheer Jazz w kategorii młodzik, a **Chilli** w seniorskiej kategorii Freestyle Pom.
     files:
-      title: "Pliki i dokumenty"
+      title: "Materiały z zawodów"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "REGULAMIN Kraków 2026.pdf"
-          description: "Regulamin zawodów w wersji polskiej."
+        - title: "Wyniki z soboty, 7 marca"
+          description: "Punktacja i miejsca w konkurencjach tanecznych."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl_-1.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Wyniki z niedzieli, 8 marca"
+          description: "Punktacja i miejsca w dywizji Cheer."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl-2.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Zdjęcia z mistrzostw"
+          description: "Galeria Młodzieżowego Domu Kultury im. Janusza Korczaka w Krakowie."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Galeria PSCh"
+          description: "Zdjęcia z zawodów opublikowane przez Polskie Stowarzyszenie Cheerleaders."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2026/"
+          meta: "GALERIA"
+          icon: "photo_library"
+        - title: "Regulamin zawodów 2026"
+          description: "Archiwalna wersja regulaminu z datą 7 marca. Wyniki obejmują oba dni zawodów."
           href: "https://drive.google.com/uc?id=1WLuus6uW1xvnV2nEtDb-lByfrDcj50Qs&export=download"
           meta: "PDF"
           icon: "gavel"
-        - title: "Wycieczki / Trips - MDK Korczak.pdf"
-          description: "Plik z informacjami o wycieczkach."
+        - title: "Wycieczki dla drużyn"
+          description: "Propozycje zwiedzania przygotowane przez MDK im. Janusza Korczaka."
           href: "https://drive.google.com/uc?id=11PGV1b5afqqrWQ8can3SeRJnt54QA4iX&export=download"
           meta: "PDF"
-          icon: "travel_explore"
+          icon: "map"
     venue:
       title: "Miejsce"
       icon: "location_on"
-      body: |
-        Wydarzenie odbywa się w Krakowie, **7 marca 2026**.
-
-        Szczegółowe informacje organizacyjne znajdują się w plikach regulaminu.
+      body: ""
       address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### O zawodach
+    ### Relacje z mistrzostw
 
-    Rozpalmy Kraków energią cheerleadingu! Międzynarodowe Mistrzostwa Cheerleadingu – już 7 marca 2026.
-
-    7 marca 2026 roku Kraków stanie się stolicą światowego cheerleadingu. Tego dnia do historycznego miasta zawitają najlepsze drużyny cheerleaderek i cheerleaderów z różnych krajów, by zmierzyć się w pełnej emocji rywalizacji o tytuł mistrza. Arena wypełni się niesamowitą energią – akrobatyczne ewolucje, perfekcyjne układy taneczne i rytmiczne okrzyki poniosą się echem po hali, a atmosfera sportowej walki udzieli się każdemu. To **międzynarodowe święto sportu** będzie pokazem pasji, talentu i drużynowego ducha, jakiego **Kraków jeszcze nie widział**.
-
-    Międzynarodowe Mistrzostwa Cheerleadingu w Krakowie to wydarzenie otwarte dla **wszystkich miłośników sportu i tańca**. Dla zawodników będzie to niepowtarzalna okazja zaprezentowania swoich umiejętności na **międzynarodowej scenie** i poczucia adrenaliny w starciu z czołowymi ekipami świata. Dla publiczności – szansa, by z bliska podziwiać widowiskowe pokazy akrobacji, synchroniczne choreografie i **poczucie jedności**, które tworzy się między drużynami a kibicami. Wspólnie stworzymy atmosferę, która na długo pozostanie w pamięci wszystkich uczestników.
-
-    Nie może Cię tam zabraknąć! Impreza odbywa się w ramach prestiżowego cyklu Grand Prix Polski Cheerleadingu 2026, co gwarantuje najwyższy poziom organizacji i sportowej rywalizacji.
-
-    Zaznacz datę w kalendarzu – **7 marca 2026** – i dołącz do nas w Krakowie. Niezależnie czy będziesz dopingować z trybun, czy walczyć o medale na scenie, czeka Cię prawdziwa eksplozja pozytywnej energii. Przyjdź przeżyć ten niezapomniany spektakl i poczuj moc cheerleadingu na własnej skórze.
-
-    ### Nocleg / Accommodation
-
-    **Hostele / Hostels**
-
-    1. 70s Hostel - <http://hostel70s.com.pl/>
-    2. Tara Hostel - <http://www.tarahostel.com/>
-    3. Moon Hostel - <https://moonhostel.pl/pl/krakow>
-    4. Easy One - <https://www.easyone.pl/>
-    5. Krakowiak Hotel - <https://ach.uken.krakow.pl/hotel/>
-
-    **Youth Hostel / Schroniska młodzieżowe w Krakowie**
-
-    1. Schronisko - Kraków, Grochowa - <https://ssm.com.pl/krakow-grochowa/>
-    2. Schronisko młodzieżowe PTTK, Bulwarowa - <https://pttkhts.hg.pl/schronisko/schronisko.html>
-    3. Schronisko Młodzieżowe, Oleandry - <https://www.smkrakow.pl/nocleg-krakow-kontakt>
+    - [Niedzielne występy w dywizji Cheer na kanale Dance-tv pl](https://www.youtube.com/watch?v=j59hg-FI-iI)
+    - [Relacja w „Głosie. Tygodniku Nowohuckim”, nr 12/2026, s. 9 (PDF)](https://cyfrowa.biblioteka.krakow.pl/Content/7242/nr12_2026.pdf#page=9)
+    - [Wyniki naszych zespołów w sezonie 2025/2026](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 en:
-  eyebrow: "International Cheerleading Championship"
+  eyebrow: "ICCK archive"
   title: "International Cheerleading Championship"
-  subtitle: "Kraków, March 7, 2026"
+  subtitle: "Kraków, March 7–8, 2026"
   dateStart: "2026-03-07"
-  dateEnd: "2026-03-07"
+  dateEnd: "2026-03-08"
   location: "Kraków"
   ctas:
-    - label: "Bilety dla publiczności"
-      href: "https://sklep.ebilet.pl/559853728677494785"
-      variant: "primary"
-  sidebarHelp:
-    title: "Quick access"
-    description: "Find regulations, files, and extra event information below."
-    ctaLabel: "Go to files"
-    ctaHref: "#files"
+    - label: "2026 photo gallery"
+      href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+      variant: "secondary"
   sections:
     description:
-      title: "Event description"
+      title: "About the competition"
       icon: "celebration"
       body: |
-        International Cheerleading Championships – Kraków, March 7, 2026.
+        **1,594 athletes** from Poland and abroad competed over two days at **Suche Stawy Sports Hall** in Kraków. Saturday featured the dance events and Sunday was dedicated to Cheer.
 
-        The best teams, breathtaking stunts, and energy that will electrify the whole city.
+        Our teams took two bronze medals. **Teen Dancers Jazz** finished third in Cheer Jazz in the Młodzik age group, and **Chilli** came third in Senior Freestyle Pom.
     files:
-      title: "Files and documents"
+      title: "Competition archive"
       icon: "folder_open"
       body: ""
       cards:
-        - title: "[ENG] REGULATIONS Kraków 2026.pdf"
-          description: "Competition regulations in English."
+        - title: "Saturday results, March 7"
+          description: "Standings and scores for the dance events (in Polish)."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl_-1.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Sunday results, March 8"
+          description: "Standings and scores for the Cheer division (in Polish)."
+          href: "https://psch.pl/wp-content/uploads/2026/03/poczta.lh_.pl-2.pdf"
+          meta: "PDF"
+          icon: "badge"
+        - title: "Championship photos"
+          description: "Photos from the Janusz Korczak Youth Cultural Centre in Kraków."
+          href: "https://www.mdkkorczak.pl/galerie/international-cheerleading-championship-in-krakow-2026/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "PSCh photo gallery"
+          description: "Competition photos from the Polish Cheerleaders Association."
+          href: "https://psch.pl/gallery/international-cheerleading-championships-in-krakow-2026/"
+          meta: "GALLERY"
+          icon: "photo_library"
+        - title: "2026 competition rules"
+          description: "The archived English rules list March 7. Results are available for both days."
           href: "https://drive.google.com/uc?id=1Tmcd5LwOFkfxzrU4tqZUlA9-qDMx8-MG&export=download"
           meta: "PDF"
-          icon: "description"
-        - title: "Wycieczki / Trips - MDK Korczak.pdf"
-          description: "Trips information file."
+          icon: "gavel"
+        - title: "Team excursions"
+          description: "Sightseeing options from the Janusz Korczak Youth Cultural Centre."
           href: "https://drive.google.com/uc?id=11PGV1b5afqqrWQ8can3SeRJnt54QA4iX&export=download"
           meta: "PDF"
-          icon: "travel_explore"
+          icon: "map"
     venue:
       title: "Venue"
       icon: "location_on"
-      body: |
-        The event takes place in Kraków on **March 7, 2026**.
-
-        Detailed organizational information is available in the regulation files.
+      body: ""
       address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
   richText: |
-    ### About the championship
+    ### Competition coverage
 
-    Let’s set Kraków on fire with the energy of cheerleading! The International Cheerleading Championships – March 7, 2026.
-
-    On March 7, 2026, Kraków will become the world capital of cheerleading. On that day, the best cheerleading teams from around the globe will arrive in this historic city to compete for the championship title. The arena will be filled with incredible energy – acrobatic stunts, flawless dance routines, and rhythmic chants will echo throughout the hall, while the spirit of competition will grip everyone present. This international celebration of sport will be a showcase of passion, talent, and team spirit like Kraków has never seen before.
-
-    The International Cheerleading Championships in Kraków is an event open to all fans of sport and dance. For the athletes, it’s a unique chance to perform on an international stage and feel the adrenaline of competing against the world’s best teams. For the audience, it’s the opportunity to witness breathtaking acrobatics, perfectly synchronized choreographies, and the sense of unity created between the teams and their fans. Together, we will create an atmosphere that will remain in the memory of all participants for years to come.
-
-    You can’t miss it! The event is part of the prestigious 2026 Polish Cheerleading Grand Prix series, guaranteeing top-level organization and fierce competition. Mark your calendar – **March 7, 2026** – and join us in Kraków. Whether you’re cheering from the stands or fighting for medals on stage, you’ll experience a true explosion of positive energy. Come live this unforgettable spectacle and feel the power of cheerleading firsthand!
-
-    ### Accommodation
-
-    **Hostels**
-
-    1. 70s Hostel - <http://hostel70s.com.pl/>
-    2. Tara Hostel - <http://www.tarahostel.com/>
-    3. Moon Hostel - <https://moonhostel.pl/pl/krakow>
-    4. Easy One - <https://www.easyone.pl/>
-    5. Krakowiak Hotel - <https://ach.uken.krakow.pl/hotel/>
-
-    **Youth hostels in Kraków**
-
-    1. Schronisko - Kraków, Grochowa - <https://ssm.com.pl/krakow-grochowa/>
-    2. Schronisko młodzieżowe PTTK, Bulwarowa - <https://pttkhts.hg.pl/schronisko/schronisko.html>
-    3. Schronisko Młodzieżowe, Oleandry - <https://www.smkrakow.pl/nocleg-krakow-kontakt>
+    - [Sunday’s Cheer events on the Dance-tv pl YouTube channel](https://www.youtube.com/watch?v=j59hg-FI-iI)
+    - [Local press report in Głos, issue 12/2026, page 9 (PDF in Polish)](https://cyfrowa.biblioteka.krakow.pl/Content/7242/nr12_2026.pdf#page=9)
+    - [Our teams’ results for the 2025/2026 season (in Polish)](/news/2026-06-18-podsumowanie-sezonu-startowego-20252026/)
 ---

@@ -57,33 +57,10 @@ export function formatDateRange(
     return `${start} - ${end}`
   }
 
-  const sameDay =
-    startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
-    startDate.getUTCMonth() === endDate.getUTCMonth() &&
-    startDate.getUTCDate() === endDate.getUTCDate()
-
-  if (sameDay) {
-    return formatDateLong(start, locale)
-  }
-
-  const sameMonth =
-    startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
-    startDate.getUTCMonth() === endDate.getUTCMonth()
-
-  if (sameMonth) {
-    const monthName = new Intl.DateTimeFormat(locale, {
-      month: "long",
-    }).format(startDate)
-    const year = startDate.getUTCFullYear()
-    const startDay = startDate.getUTCDate()
-    const endDay = endDate.getUTCDate()
-
-    if (locale.startsWith("en")) {
-      return `${monthName} ${startDay}-${endDay}, ${year}`
-    }
-
-    return `${startDay}-${endDay} ${monthName} ${year}`
-  }
-
-  return `${formatDateLong(start, locale)} - ${formatDateLong(end, locale)}`
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).formatRange(startDate, endDate)
 }

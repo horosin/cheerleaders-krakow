@@ -4,11 +4,16 @@ export type NavItem = {
   badge?: string
   children?: NavItemChild[]
   autoChildren?: string
+  archive?: NavItemChild[]
+  year?: number | null
+  englishMenu?: { href: string; children: NavItemChild[] }
 }
 
 export type NavItemChild = {
   label: string
   href: string
+  englishUrl?: string
+  lang?: "en"
 }
 
 export type SiteConfig = {
@@ -22,7 +27,7 @@ export type SiteConfig = {
   }
   footerColumns: Array<{
     title: string
-    links?: Array<{ label: string; href: string }>
+    links?: NavItemChild[]
   }>
   contact: {
     email: string
@@ -58,14 +63,10 @@ export type HomePage = {
     ctaHref: string
   }
   eventHighlight: {
-    eyebrow: string
-    title: string
-    date: string
-    time: string
-    location: string
-    venue: string
-    primaryCta: { label: string; href: string }
-    secondaryCta: { label: string; href: string }
+    infoLabel: string
+    registrationLabel: string
+    englishLabel: string
+    englishRegistrationLabel: string
   }
   videoHighlight: {
     eyebrow: string
@@ -133,7 +134,7 @@ export type ChampionshipPage = {
   location: string
   videoUrl?: string
   ctas: Array<{ label: string; href: string; variant: "primary" | "secondary" }>
-  sidebarHelp: {
+  sidebarHelp?: {
     title: string
     description: string
     ctaLabel: string
@@ -147,7 +148,7 @@ export type ChampionshipSection = {
   navLabel?: string
   title: string
   icon?: string
-  body: string
+  body?: string
   cards?: Array<{
     title: string
     description: string

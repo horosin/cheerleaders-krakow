@@ -8,7 +8,6 @@ nav:
     href: /
   - label: Championship
     href: /championship/
-    badge: Intl
     autoChildren: championship
   - label: Aktualności
     href: /news/
@@ -39,8 +38,10 @@ footerColumns:
     links:
       - label: Strona Główna
         href: /
-      - label: Championship
+      - label: Zawody ICCK
         href: /championship/
+      - label: Archiwum zawodów
+        href: /#archiwum-zawodow
       - label: Aktualności
         href: /news/
       - label: Filmy

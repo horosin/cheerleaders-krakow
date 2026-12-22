@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
@@ -7,15 +8,17 @@ import { Icon } from "@/components/icon"
 import { NewsCard, SponsorCard, TeamCard } from "@/components/cards"
 import { LogoCarousel } from "@/components/home/LogoCarousel"
 import {
-  formatDateLong,
+  formatDateRange,
   formatDateShort,
   getAllNewsPosts,
+  getChampionshipOverview,
   getFunding,
   getHomePage,
 } from "@/lib/content"
 
 export default function HomePage() {
   const home = getHomePage()
+  const event = getChampionshipOverview(home.eventHighlight)
   const newsPosts = getAllNewsPosts().slice(0, 3)
   const funding = getFunding().slice(0, 3)
 
@@ -93,43 +96,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="site-wrap section-pad text-center">
-        <SectionHeading
-          eyebrow={home.eventHighlight.eyebrow}
-          title={home.eventHighlight.title}
-          className="mx-auto max-w-3xl"
-        />
-        <div className="mx-auto my-9 grid max-w-3xl gap-4 text-left md:grid-cols-2">
-          <div className="flex items-center gap-5 rounded-xl bg-background-soft p-6">
-            <Icon name="calendar_month" className="size-7 shrink-0 text-primary" />
-            <div>
-              <p className="text-xl font-bold tracking-tight">
-                {formatDateLong(home.eventHighlight.date, "pl-PL")}
+      {event && (
+        <section id="zawody" className="site-wrap section-pad max-w-3xl sm:text-center">
+          <SectionHeading eyebrow={event.title ? event.label : undefined} title={event.title || event.label} />
+          <div className="my-7 flex flex-col gap-4 rounded-xl bg-background-soft p-5 text-left empty:hidden sm:flex-row sm:items-center sm:justify-center sm:gap-8 sm:p-7">
+            {event.dateStart && (
+              <p className="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap">
+                <Icon name="calendar_month" className="size-6 shrink-0 text-primary" />
+                {formatDateRange(event.dateStart, event.dateEnd, "pl-PL")}
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">{home.eventHighlight.time}</p>
-            </div>
+            )}
+            {(event.location || event.address) && (
+              <p className="flex max-w-sm items-center gap-3">
+                <Icon name="location_on" className="size-6 shrink-0 text-primary" />
+                <span>
+                  <strong className="block text-lg tracking-tight">{event.location}</strong>
+                  <span className="block text-sm text-balance text-muted-foreground">{event.address}</span>
+                </span>
+              </p>
+            )}
           </div>
-          <div className="flex items-center gap-5 rounded-xl bg-background-soft p-6">
-            <Icon name="location_on" className="size-7 shrink-0 text-primary" />
-            <div>
-              <p className="text-xl font-bold tracking-tight">{home.eventHighlight.location}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{home.eventHighlight.venue}</p>
-            </div>
+          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
+            <Button asChild size="lg">
+              <Link href={event.href}>
+                {event.infoLabel}
+                <Icon name={event.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} />
+              </Link>
+            </Button>
+            {event.registration && (
+              <Button asChild size="lg" variant="outline">
+                <a href={event.registration.href}>
+                  {event.registration.label}
+                  <Icon name="arrow_outward" />
+                </a>
+              </Button>
+            )}
+            {event.english && (
+              <a className="text-link justify-center text-sm" href={event.english.href} lang="en" hrefLang="en">
+                {event.english.label}
+                <Icon name={event.english.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-4" />
+              </a>
+            )}
           </div>
-        </div>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Button asChild>
-            <Link href={home.eventHighlight.primaryCta.href}>
-              {home.eventHighlight.primaryCta.label}
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href={home.eventHighlight.secondaryCta.href}>
-              {home.eventHighlight.secondaryCta.label}
-            </Link>
-          </Button>
-        </div>
-      </section>
+          {!!event.archive.length && (
+            <nav id="archiwum-zawodow" aria-label="Archiwum zawodów" className="mt-6 flex border-t pt-6 sm:justify-center">
+              <ChampionshipArchive editions={event.archive} />
+            </nav>
+          )}
+        </section>
+      )}
 
       <section className="section-pad bg-background-soft">
         <div className="site-wrap flex flex-col items-center gap-10 lg:flex-row lg:gap-16">

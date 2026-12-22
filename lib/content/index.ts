@@ -55,6 +55,9 @@ type ChampionshipLocalizedContent = ChampionshipPage & {
 
 type ChampionshipRecord = Record<"pl" | "en", ChampionshipLocalizedContent> & {
   redirectUrl?: string
+  registrationUrl?: string
+  englishUrl?: string
+  englishRegistrationUrl?: string
 }
 
 type ChampionshipFileEntry = {
@@ -133,6 +136,7 @@ function normalizeChampionshipContent(localized: ChampionshipLocalizedContent) {
   return {
     page: {
       ...page,
+      videoUrl: page.videoUrl?.trim() || undefined,
       richText: page.richText?.trim() || undefined,
     },
     sections: normalizedSections,
@@ -149,8 +153,22 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
       const { data } = readMarkdownFile<ChampionshipRecord>(
         path.join(dirPath, file)
       )
-      if (data.redirectUrl && new URL(data.redirectUrl).protocol !== "https:") {
-        throw new Error(`Championship redirect must use HTTPS in ${file}`)
+      for (const field of ["redirectUrl", "registrationUrl", "englishUrl", "englishRegistrationUrl"] as const) {
+        const href = data[field]
+        if (!href) continue
+        const url = new URL(href)
+        if (url.protocol !== "https:") {
+          throw new Error(`Championship links must use HTTPS in ${file}`)
+        }
+        data[field] = url.href
+      }
+      // Pages CMS can save unquoted dates, which gray-matter parses as Date objects.
+      for (const page of [data.pl, data.en]) {
+        if (!page) continue
+        for (const key of ["dateStart", "dateEnd"] as const) {
+          const value: unknown = page[key]
+          if (value instanceof Date) page[key] = value.toISOString().slice(0, 10)
+        }
       }
       const parsedYearFromDate = data.pl?.dateStart
         ? Number(data.pl.dateStart.slice(0, 4))
@@ -239,20 +257,70 @@ export function getLatestChampionshipSlug(): string | null {
   return getChampionshipEntries()[0]?.slug ?? null
 }
 
-export function getChampionshipNavItems() {
-  return getChampionshipEntries().map((entry) => ({
+function championshipLink(entry: ChampionshipFileEntry) {
+  return {
     slug: entry.slug,
     href: entry.data.redirectUrl || `/${entry.slug}/`,
+    englishUrl: entry.data.redirectUrl ? entry.data.englishUrl : `/${entry.slug}/en/`,
     year: entry.year,
-    label: entry.year ? `Championship ${entry.year}` : entry.slug,
-  }))
+    label: entry.year ? `ICCK ${entry.year}` : entry.slug,
+  }
+}
+
+export function getChampionshipNavItems() {
+  return getChampionshipEntries().map(championshipLink)
+}
+
+function archiveLinks([current, ...older]: ChampionshipFileEntry[]) {
+  // The event site can reuse its homepage for the next edition.
+  const latestHref = championshipLink(current).href
+  return older.map(championshipLink)
+    .filter(({ href }) => href !== latestHref)
+    .map(({ href, englishUrl, year, slug }) => ({ href, englishUrl, label: year?.toString() ?? slug }))
+}
+
+export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
+  const entries = getChampionshipEntries()
+  const current = entries[0]
+  if (!current) return null
+
+  const { registrationUrl, englishRegistrationUrl, pl } = current.data
+  const venue = pl && normalizeChampionshipContent(pl).sections.find(
+    ({ id }) => id === "venue"
+  )
+  const latest = championshipLink(current)
+  const { englishUrl } = latest
+  return {
+    ...latest,
+    title: pl?.title,
+    infoLabel: labels?.infoLabel || latest.label,
+    dateStart: pl?.dateStart,
+    dateEnd: pl?.dateEnd || pl?.dateStart,
+    location: pl?.location,
+    address: venue?.address,
+    registration: registrationUrl && registrationUrl !== latest.href && labels?.registrationLabel
+      ? { label: labels.registrationLabel, href: registrationUrl }
+      : null,
+    english: englishUrl && englishUrl !== latest.href && labels?.englishLabel
+      ? { label: labels.englishLabel, href: englishUrl, lang: "en" as const }
+      : null,
+    englishRegistration: englishRegistrationUrl && labels?.englishRegistrationLabel
+      && ![latest.href, englishUrl, registrationUrl].includes(englishRegistrationUrl)
+      ? { label: labels.englishRegistrationLabel, href: englishRegistrationUrl, lang: "en" as const }
+      : null,
+    archive: archiveLinks(entries),
+  }
 }
 
 export function getChampionshipContentBySlug(slug: string) {
-  const entry = getChampionshipEntries().find((item) => item.slug === slug)
+  const entries = getChampionshipEntries()
+  const entry = entries.find((item) => item.slug === slug)
   if (!entry) return null
   if (entry.data.redirectUrl) return { redirectUrl: entry.data.redirectUrl }
+  const latest = entries[0]
   return {
+    archive: archiveLinks(entries),
+    currentEdition: entry === latest ? null : championshipLink(latest),
     pl: normalizeChampionshipContent(entry.data.pl),
     en: normalizeChampionshipContent(entry.data.en),
   }

@@ -50,7 +50,7 @@ content:
             type: string
           - name: autoChildren
             label: Automatyczne podstrony
-            description: "Obsługiwane wartości: 'pozostale' oraz 'championship'. Inna wartość nie doda linków automatycznie."
+            description: "Wpisz 'pozostale' lub 'championship'. Dla zawodów strona dopisuje rok, kieruje do najnowszej edycji i dodaje linki do poprzednich edycji."
             type: string
           - name: children
             label: Podstrony
@@ -105,7 +105,7 @@ content:
                 type: string
               - name: href
                 label: Link
-                description: "Link wewnętrzny zaczynaj od '/' lub '#'."
+                description: "Link wewnętrzny zaczynaj od '/' lub '#'. Wpisz '/championship/', aby automatycznie kierować do najnowszej edycji i dodać jej rok do etykiety."
                 type: string
       - name: contact
         label: Kontakt
@@ -353,54 +353,25 @@ content:
             description: "Link do archiwum aktualności, np. '/news/'."
             type: string
       - name: eventHighlight
-        label: Wyróżnione wydarzenie
+        label: Zawody ICCK
+        description: "Tytuł, daty i adres hali pochodzą z polskiej wersji najnowszej edycji w sekcji Mistrzostwa. Tam też ustawisz linki do strony zawodów, zgłoszeń i wersji angielskiej."
         type: object
         fields:
-          - name: eyebrow
-            label: Nadtytuł
+          - name: infoLabel
+            label: Etykieta informacji o zawodach
             type: string
-          - name: title
-            label: Tytuł
+          - name: registrationLabel
+            label: Etykieta zasad zgłaszania drużyn
+            description: "Tekst widoczny też w menu. Nie zapowiadaj otwarcia zapisów bez potwierdzenia organizatora."
             type: string
-          - name: date
-            label: Data
-            description: "Wybierz datę wydarzenia z kalendarza."
-            type: date
-            default: ""
-            options:
-              format: yyyy-MM-dd
-          - name: time
-            label: Godzina
-            description: "Krótki opis godziny, np. 'Start zawodów: 10:00'."
+          - name: englishLabel
+            label: Etykieta wersji angielskiej
+            description: "Tekst widoczny też w menu i stopce."
             type: string
-          - name: location
-            label: Lokalizacja
+          - name: englishRegistrationLabel
+            label: Etykieta zasad zgłaszania drużyn po angielsku
+            description: "Odnośnik w menu dla drużyn zagranicznych."
             type: string
-          - name: venue
-            label: Miejsce
-            type: string
-          - name: primaryCta
-            label: Przycisk główny
-            type: object
-            fields:
-              - name: label
-                label: Etykieta
-                type: string
-              - name: href
-                label: Link
-                description: "Najczęściej '/championship/' lub sekcja typu '#regulations'."
-                type: string
-          - name: secondaryCta
-            label: Przycisk dodatkowy
-            type: object
-            fields:
-              - name: label
-                label: Etykieta
-                type: string
-              - name: href
-                label: Link
-                description: "Najczęściej '/championship/' lub sekcja typu '#regulations'."
-                type: string
       - name: videoHighlight
         label: Wyróżnione wideo
         type: object
@@ -564,7 +535,22 @@ content:
         pattern: "^[a-z0-9-]+$"
       - name: redirectUrl
         label: Przekierowanie na stronę wydarzenia
-        description: "Opcjonalny adres HTTPS dla obu języków. Zostaw puste, aby wyświetlić treść tej edycji."
+        description: "Adres HTTPS strony zawodów. Zostaw puste, aby pokazać tę edycję na stronie klubu. W archiwum pomijamy odnośniki prowadzące pod ten sam adres co najnowsza edycja."
+        type: string
+        pattern: "^(https://.+)?$"
+      - name: registrationUrl
+        label: Zasady zgłaszania drużyn
+        description: "Adres HTTPS instrukcji dla drużyn, inny niż strona główna zawodów. Zostaw puste, jeśli organizator ich nie ogłosił."
+        type: string
+        pattern: "^(https://.+)?$"
+      - name: englishUrl
+        label: Strona zawodów po angielsku
+        description: "Adres HTTPS angielskiej strony zewnętrznej przy przekierowaniu. Dla edycji na stronie klubu wersja EN powstaje automatycznie pod adresem zakończonym na /en/."
+        type: string
+        pattern: "^(https://.+)?$"
+      - name: englishRegistrationUrl
+        label: Zasady zgłaszania drużyn po angielsku
+        description: "Opcjonalny adres HTTPS z instrukcją dla zagranicznych drużyn."
         type: string
         pattern: "^(https://.+)?$"
       - name: pl
@@ -599,7 +585,7 @@ content:
             type: string
           - name: videoUrl
             label: Wideorelacja (YouTube)
-            description: "Wklej link YouTube (np. https://www.youtube.com/watch?v=... lub https://youtu.be/...). Gdy pole jest puste, na stronie pokaże się 'wkrótce'."
+            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
             type: string
           - name: ctas
             label: Przyciski CTA
@@ -623,7 +609,7 @@ content:
                 options:
                   values: [ primary, secondary ]
           - name: sidebarHelp
-            label: Pomoc boczna
+            label: Pomoc boczna (opcjonalna)
             type: object
             fields:
               - name: title
@@ -768,7 +754,7 @@ content:
             type: string
           - name: videoUrl
             label: Wideorelacja (YouTube)
-            description: "Wklej link YouTube (np. https://www.youtube.com/watch?v=... lub https://youtu.be/...). Gdy pole jest puste, na stronie pokaże się 'coming soon'."
+            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
             type: string
           - name: ctas
             label: Przyciski CTA
@@ -792,7 +778,7 @@ content:
                 options:
                   values: [ primary, secondary ]
           - name: sidebarHelp
-            label: Pomoc boczna
+            label: Pomoc boczna (opcjonalna)
             type: object
             fields:
               - name: title

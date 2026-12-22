@@ -37,16 +37,23 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
                 {column.title}
               </h3>
               <div className="flex flex-col">
-                {column.links?.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="group flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-rose-stripe group-hover:bg-primary transition-colors" />
-                    {link.label}
-                  </Link>
-                ))}
+                {column.links?.map((link) => {
+                  // A native fragment link also scrolls on repeated visits to the same hash.
+                  const FooterLink = link.href.includes("#") ? "a" : Link
+                  return (
+                    <FooterLink
+                      key={link.label}
+                      href={link.href}
+                      lang={link.lang}
+                      hrefLang={link.lang}
+                      className="group flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-rose-stripe group-hover:bg-primary transition-colors" />
+                      {link.label}
+                      {link.href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
+                    </FooterLink>
+                  )
+                })}
               </div>
             </div>
           ))}

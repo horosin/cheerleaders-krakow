@@ -6,15 +6,20 @@ import { usePathname } from "next/navigation"
 import { NavigationMenu } from "radix-ui"
 import { X } from "lucide-react"
 
+import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
 import type { NavItem, SiteConfig } from "@/lib/content/types"
 import { cn } from "@/lib/utils"
 
-function NavLabel({ item }: { item: NavItem }) {
+function NavLabel({ item, compact = false }: { item: NavItem; compact?: boolean }) {
   return (
     <>
-      {item.label}
+      <span lang={item.autoChildren === "championship" ? "en" : undefined}>
+        {item.label}
+        {item.year && <span className={compact ? "max-[440px]:sr-only" : undefined}> {item.year}</span>}
+      </span>
+      {item.href?.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
       {item.badge && (
         <span className="rounded-full bg-secondary px-2 py-1 text-[10px] leading-none font-bold tracking-wider text-primary uppercase">
           {item.badge}
@@ -49,10 +54,18 @@ function SocialLinks({ site }: { site: SiteConfig }) {
 
 export function SiteHeader({ site }: { site: SiteConfig }) {
   const pathname = usePathname()
+  const language = pathname.endsWith("/en/") ? "en" : "pl"
+  const nav = site.nav.map((item) =>
+    language === "en" && item.englishMenu ? { ...item, ...item.englishMenu } : item
+  )
+  const competition = nav.find((item) => item.autoChildren === "championship" && item.href)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const [desktopMenu, setDesktopMenu] = React.useState("")
+  const dismissedMenu = React.useRef<string | null>(null)
   const header = React.useRef<HTMLElement>(null)
   const toggle = React.useRef<HTMLButtonElement>(null)
   const closeMenu = () => setMenuOpen(false)
+  const allowOpen = () => { dismissedMenu.current = null }
 
   React.useEffect(() => {
     if (!menuOpen) return
@@ -78,10 +91,10 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
     }
   }, [menuOpen])
 
-  const isActive = (href?: string) => {
+  const isActive = (href?: string, exact = false) => {
     if (!href?.startsWith("/")) return false
     const path = href.replace(/\/$/, "")
-    return pathname.replace(/\/$/, "") === path || (!!path && pathname.startsWith(path + "/"))
+    return pathname.replace(/\/$/, "") === path || (!exact && !!path && pathname.startsWith(path + "/"))
   }
 
   return (
@@ -117,10 +130,16 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
           aria-label="Nawigacja główna"
           className="hidden min-[1120px]:block"
           skipDelayDuration={0}
+          value={desktopMenu}
+          onValueChange={(value) => {
+            // A delayed hover can arrive after a quick click followed by Escape.
+            if (value !== dismissedMenu.current) setDesktopMenu(value)
+          }}
         >
           <NavigationMenu.List className="flex items-center gap-[clamp(1rem,1.8vw,2rem)]">
-            {site.nav.map((item) => {
+            {nav.map((item) => {
               const active = isActive(item.href) || item.children?.some((child) => isActive(child.href))
+                || item.archive?.some((child) => isActive(child.href))
               return (
                 <NavigationMenu.Item
                   key={item.label}
@@ -136,14 +155,16 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
                       </Link>
                     </NavigationMenu.Link>
                   )}
-                  {!!item.children?.length && (
+                  {(!!item.children?.length || !!item.archive?.length) && (
                     <>
                       <NavigationMenu.Trigger
+                        onPointerEnter={allowOpen}
+                        onClick={allowOpen}
                         className={cn(
                           "group flex min-h-11 items-center gap-1 hover:text-primary data-[state=open]:text-primary",
-                          item.href && "min-w-7 justify-center pointer-coarse:min-w-11"
+                          item.href && "min-w-11 justify-center"
                         )}
-                        aria-label={item.href ? `Rozwiń menu: ${item.label}` : undefined}
+                        aria-label={item.href ? `Rozwiń menu: ${item.label}${item.year ? ` ${item.year}` : ""}` : undefined}
                       >
                         {!item.href && <NavLabel item={item} />}
                         <Icon
@@ -151,17 +172,31 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
                           className="size-4 transition-transform group-data-[state=open]:rotate-180"
                         />
                       </NavigationMenu.Trigger>
-                      <NavigationMenu.Content className="absolute top-full -left-4 w-64 rounded-xl border bg-white p-2 text-foreground shadow-(--shadow-menu)">
-                        {item.children.map(({ label, href }) => (
-                          <NavigationMenu.Link key={href} asChild active={isActive(href)}>
+                      <NavigationMenu.Content
+                        onEscapeKeyDown={() => { dismissedMenu.current = desktopMenu }}
+                        className={cn(
+                          "absolute top-full -left-4 w-64 rounded-xl border bg-white p-2 text-foreground shadow-(--shadow-menu)",
+                          item.archive && "max-h-[calc(100dvh-var(--header-height))] w-80 overflow-y-auto"
+                        )}
+                      >
+                        {item.children?.map(({ label, href, lang }) => (
+                          <NavigationMenu.Link key={href} asChild active={isActive(href, true)}>
                             <Link
                               href={href}
-                              className="flex min-h-11 items-center rounded-lg px-3 py-2 font-medium whitespace-normal hover:bg-background-soft hover:text-primary aria-current:text-primary"
+                              lang={lang}
+                              hrefLang={lang}
+                              className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium whitespace-normal hover:bg-background-soft hover:text-primary aria-current:text-primary"
                             >
                               {label}
+                              {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
                             </Link>
                           </NavigationMenu.Link>
                         ))}
+                        {!!item.archive?.length && (
+                          <div className="mt-1 border-t px-3 pt-3">
+                            <ChampionshipArchive editions={item.archive} pathname={pathname} language={language} menu="desktop" />
+                          </div>
+                        )}
                       </NavigationMenu.Content>
                     </>
                   )}
@@ -175,8 +210,21 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
           <div className="hidden min-[1340px]:block">
             <SocialLinks site={site} />
           </div>
+          {competition?.href && (
+            <Button asChild className="gap-1 px-2 text-xs max-[375px]:[&_svg]:hidden min-[390px]:text-[13px] min-[420px]:px-3 sm:px-6 sm:text-sm min-[1120px]:hidden">
+              <Link href={competition.href} onClick={closeMenu}>
+                <NavLabel item={competition} compact />
+              </Link>
+            </Button>
+          )}
           {site.cta && (
-            <Button asChild className="px-2.5 text-xs min-[360px]:px-4 min-[360px]:text-[13px] sm:px-6 sm:text-sm">
+            <Button
+              asChild
+              className={cn(
+                "px-2.5 text-xs min-[360px]:px-4 min-[360px]:text-[13px] sm:px-6 sm:text-sm",
+                competition && "hidden min-[1120px]:inline-flex"
+              )}
+            >
               <Link href={site.cta.href} onClick={closeMenu}>
                 {site.cta.label}
               </Link>
@@ -202,31 +250,47 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
         aria-label="Nawigacja główna"
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-white px-(--gutter) py-6 shadow-(--shadow-menu) min-[1120px]:hidden"
       >
-        {site.nav.map((item) => (
+        {nav.map((item, index) => (
           <div key={item.label} className="border-b py-1 last:mb-2">
-            {item.href ? (
-              <Link
-                href={item.href}
-                className="flex min-h-11 items-center gap-2 font-bold aria-current:text-primary"
-                onClick={closeMenu}
-                aria-current={isActive(item.href) ? "page" : undefined}
-              >
-                <NavLabel item={item} />
-              </Link>
-            ) : (
-              <p className="py-2 font-bold">{item.label}</p>
-            )}
-            {item.children?.map(({ href, label }) => (
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="flex min-h-11 grow items-center gap-2 font-bold aria-current:text-primary"
+                  onClick={closeMenu}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                >
+                  <NavLabel item={item} />
+                </Link>
+              ) : (
+                <p className="py-2 font-bold">{item.label}</p>
+              )}
+              {index === 0 && competition && site.cta && (
+                <a className="text-link text-sm" href={site.cta.href} onClick={closeMenu}>
+                  {site.cta.label}
+                  <Icon name="arrow_forward" className="size-4" />
+                </a>
+              )}
+            </div>
+            {item.children?.map(({ href, label, lang }) => (
               <Link
                 key={href}
                 href={href}
-                className="flex min-h-11 items-center pl-4 text-sm text-muted-foreground aria-current:text-primary"
+                lang={lang}
+                hrefLang={lang}
+                className="flex min-h-11 items-center gap-2 pl-4 text-sm text-muted-foreground hover:text-primary aria-current:text-primary"
                 onClick={closeMenu}
-                aria-current={isActive(href) ? "page" : undefined}
+                aria-current={isActive(href, true) ? "page" : undefined}
               >
                 {label}
+                {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
               </Link>
             ))}
+            {!!item.archive?.length && (
+              <div className="pt-2 pl-4">
+                <ChampionshipArchive editions={item.archive} pathname={pathname} language={language} menu="mobile" onNavigate={closeMenu} />
+              </div>
+            )}
           </div>
         ))}
         <SocialLinks site={site} />

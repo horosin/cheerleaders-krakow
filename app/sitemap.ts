@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 
+import { toAbsoluteUrl } from "@/lib/site-url"
 import {
   getAllNewsPosts,
   getChampionshipNavItems,
@@ -8,22 +9,6 @@ import {
 } from "@/lib/content"
 
 export const dynamic = "force-static"
-
-const defaultSiteUrl = "https://cheerleaders-krakow.pl"
-
-function getBaseUrl() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL
-
-  if (!siteUrl) {
-    return defaultSiteUrl
-  }
-
-  return siteUrl.replace(/\/+$/, "")
-}
-
-function toAbsoluteUrl(pathname: string) {
-  return `${getBaseUrl()}${pathname}`
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -36,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const championships = getChampionshipNavItems()
   const championshipRoutes = championships
-    .map(({ href }) => href)
-    .filter((href) => href.startsWith("/"))
+    .filter(({ href }) => href.startsWith("/"))
+    .flatMap(({ href, englishUrl }) => englishUrl ? [href, englishUrl] : [href])
   if (championships[0]?.href.startsWith("/")) {
     championshipRoutes.unshift("/championship/")
   }

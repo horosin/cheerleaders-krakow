@@ -1,19 +1,22 @@
 ---
 slug: championship-2027
 redirectUrl: https://icck.pl/
+registrationUrl: https://icck.pl/dla-zawodnikow
+englishUrl: https://icck.pl/en
+englishRegistrationUrl: https://icck.pl/en/athletes
 pl:
   eyebrow: "International Cheerleading Championship"
   title: "Międzynarodowe Mistrzostwa Cheerleadingu"
   subtitle: "Kraków, 6–7 marca 2027"
   dateStart: "2027-03-06"
   dateEnd: "2027-03-07"
-  location: "Kraków"
+  location: "Hala Suche Stawy"
   ctas: []
   sidebarHelp:
-    title: "Więcej informacji wkrótce"
-    description: "Program, regulaminy i pozostałe informacje organizacyjne opublikujemy w późniejszym terminie."
-    ctaLabel: "Sprawdź szczegóły"
-    ctaHref: "#description"
+    title: "Zgłoszenia drużyn"
+    description: "Sposób zgłoszenia zależy od tego, czy drużyna jest z Polski, czy z zagranicy."
+    ctaLabel: "Jak zgłosić drużynę?"
+    ctaHref: "https://icck.pl/dla-zawodnikow"
   sections:
     description:
       title: "Opis wydarzenia"
@@ -21,37 +24,33 @@ pl:
       body: |
         Międzynarodowe Mistrzostwa Cheerleadingu odbędą się w Krakowie **6–7 marca 2027**.
 
-        Pozostałe informacje dotyczące wydarzenia zostaną ogłoszone w późniejszym terminie.
+        Informacje dla kibiców i drużyn znajdziesz na [stronie ICCK](https://icck.pl/).
     files:
       title: "Pliki i dokumenty"
       icon: "folder_open"
       body: |
-        Regulaminy i dokumenty organizacyjne zostaną opublikowane w późniejszym terminie.
+        Informacje o zgłoszeniach i dokumentach publikuje organizator w sekcji [Dla zawodników](https://icck.pl/dla-zawodnikow).
       cards: []
     venue:
       title: "Miejsce"
       icon: "location_on"
       body: |
-        Zawody odbędą się w hali **Suche Stawy** w Krakowie, w tym samym miejscu co poprzednia edycja.
-      address: "Hala Widowiskowo-Sportowa Suche Stawy, ul. Tadeusza Ptaszyckiego 4, 31-979 Kraków, Polska"
+        Zawody odbędą się w hali **Suche Stawy** w Krakowie.
+      address: "ul. Tadeusza Ptaszyckiego 4, Kraków"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
-  richText: |
-    ### Szczegóły wydarzenia
-
-    Więcej informacji o edycji 2027 podamy wkrótce.
 en:
   eyebrow: "International Cheerleading Championship"
   title: "International Cheerleading Championship"
   subtitle: "Kraków, March 6–7, 2027"
   dateStart: "2027-03-06"
   dateEnd: "2027-03-07"
-  location: "Kraków"
+  location: "Suche Stawy Sports Hall"
   ctas: []
   sidebarHelp:
-    title: "More information coming soon"
-    description: "The schedule, regulations, and other organizational details will be published at a later date."
-    ctaLabel: "View details"
-    ctaHref: "#description"
+    title: "Team registration"
+    description: "Entry instructions differ for Polish and international teams."
+    ctaLabel: "How to enter a team"
+    ctaHref: "https://icck.pl/en/athletes"
   sections:
     description:
       title: "Event description"
@@ -59,12 +58,12 @@ en:
       body: |
         The International Cheerleading Championship will take place in Kraków on **March 6–7, 2027**.
 
-        All other event information will be announced at a later date.
+        Visit the [ICCK website](https://icck.pl/en) for information for spectators and teams.
     files:
       title: "Files and documents"
       icon: "folder_open"
       body: |
-        Regulations and organizational documents will be published at a later date.
+        The [athlete page](https://icck.pl/en/athletes) has team registration instructions and information about competition documents.
       cards: []
     venue:
       title: "Venue"
@@ -73,8 +72,4 @@ en:
         The championship will be held at **Suche Stawy Sports Hall** in Kraków, the same venue as the previous edition.
       address: "Suche Stawy Sports Hall, 4 Tadeusza Ptaszyckiego Street, 31-979 Kraków, Poland"
       mapEmbed: "https://www.google.com/maps?q=Suche%20Stawy%20Krakow&output=embed"
-  richText: |
-    ### Event details
-
-    More information about the 2027 edition is coming soon.
 ---
