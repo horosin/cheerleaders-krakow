@@ -1,66 +1,133 @@
 ---
 title: Cheerleaders Kraków
 logo: /uploads/logos/cheerleaders-krakow.svg
-tagline: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Kraków
-  na zawodach w Polsce i za granicą.
+tagline:
+  pl: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Kraków
+    na zawodach w Polsce i za granicą.
+  en: We train in Nowa Huta. Our teams and duos represent Kraków at competitions
+    in Poland and abroad.
 nav:
-  - label: Strona Główna
-    href: /
-  - label: Championship
-    href: /championship/
-    autoChildren: championship
-  - label: Aktualności
-    href: /news/
-  - label: Stowarzyszenie
-    children:
-      - label: O nas
-        href: /stowarzyszenie/o-nas/
-      - label: Statut
-        href: /stowarzyszenie/statut/
-      - label: Deklaracje
-        href: /stowarzyszenie/deklaracje/
-      - label: Walne zgromadzenie
-        href: /stowarzyszenie/walne-zgromadzenie/
-      - label: Standardy Ochrony Małoletnich
-        href: /stowarzyszenie/standardy-ochrony-maloletnich/
-  - label: Pozostałe
-    autoChildren: pozostale
-    children:
-      - label: Filmy
-        href: /filmy/
-      - label: Finansowanie
-        href: /finansowanie/
+  pl:
+    - label: Strona Główna
+      href: /
+    - label: Championship
+      href: /championship/
+      autoChildren: championship
+    - label: Aktualności
+      href: /news/
+    - label: Stowarzyszenie
+      children:
+        - label: O nas
+          href: /stowarzyszenie/o-nas/
+        - label: Statut
+          href: /stowarzyszenie/statut/
+        - label: Deklaracje
+          href: /stowarzyszenie/deklaracje/
+        - label: Walne zgromadzenie
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Standardy Ochrony Małoletnich
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
+    - label: Pozostałe
+      autoChildren: pozostale
+      children:
+        - label: Filmy
+          href: /filmy/
+        - label: Finansowanie
+          href: /finansowanie/
+  en:
+    - label: Home
+      href: /en/
+    - label: Championship
+      href: /championship/en/
+      autoChildren: championship
+    - label: Teams
+      href: /en/#teams
+    - label: Videos
+      href: /en/videos/
+    - label: In Polish
+      children:
+        - label: Club news
+          href: /news/
+        - label: About the association
+          href: /stowarzyszenie/o-nas/
+        - label: Statutes
+          href: /stowarzyszenie/statut/
+        - label: Membership forms
+          href: /stowarzyszenie/deklaracje/
+        - label: General meeting
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Child safeguarding
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
+        - label: Public funding
+          href: /finansowanie/
+        - label: Donate 1.5% of your tax
+          href: /pozostale/1-5-podatku/
 cta:
-  label: Dołącz do nas
-  href: /#kontakt
+  pl:
+    label: Dołącz do nas
+    href: /#kontakt
+  en:
+    label: Join us
+    href: /en/#kontakt
 footerColumns:
-  - title: Na skróty
-    links:
-      - label: Strona Główna
-        href: /
-      - label: Zawody ICCK
-        href: /championship/
-      - label: Archiwum zawodów
-        href: /#archiwum-zawodow
-      - label: Aktualności
-        href: /news/
-      - label: Filmy
-        href: /filmy/
-  - title: Informacje
-    links:
-      - label: Materiały marki
-        href: /marka/
-      - label: 1,5% podatku
-        href: /pozostale/1-5-podatku/
-      - label: Finansowanie
-        href: /finansowanie/
+  pl:
+    - title: Na skróty
+      links:
+        - label: Strona Główna
+          href: /
+        - label: Zawody ICCK
+          href: /championship/
+        - label: Archiwum zawodów
+          href: /#archiwum-zawodow
+        - label: Aktualności
+          href: /news/
+        - label: Filmy
+          href: /filmy/
+    - title: Informacje
+      links:
+        - label: Materiały marki
+          href: /marka/
+        - label: 1,5% podatku
+          href: /pozostale/1-5-podatku/
+        - label: Finansowanie
+          href: /finansowanie/
+  en:
+    - title: Explore
+      links:
+        - label: Home
+          href: /en/
+        - label: ICCK
+          href: /championship/en/
+        - label: Past editions
+          href: /en/#archiwum-zawodow
+        - label: Videos
+          href: /en/videos/
+        - label: Brand assets
+          href: /en/brand/
+    - title: In Polish
+      links:
+        - label: Club news
+          href: /news/
+        - label: About the association
+          href: /stowarzyszenie/o-nas/
+        - label: Membership forms
+          href: /stowarzyszenie/deklaracje/
+        - label: Public funding
+          href: /finansowanie/
+        - label: Donate 1.5% of your tax
+          href: /pozostale/1-5-podatku/
 contact:
   email: cheerleaders.krakow@gmail.com
   phone: +48 690 278 117
   addressLines:
-    - Treningi w sali gimnastycznej
-    - MDK im. Janusza Korczaka
-    - os. Kalinowe 18, 31-814 Kraków
+    pl:
+      - Treningi w sali gimnastycznej
+      - MDK im. Janusza Korczaka
+      - os. Kalinowe 18, 31-814 Kraków
+    en:
+      - Training at the gym
+      - Janusz Korczak Youth Cultural Centre
+      - os. Kalinowe 18, 31-814 Kraków, Poland
 socials:
   - label: Facebook
     href: https://www.facebook.com/cheerleaderskrakow1/
@@ -71,7 +138,9 @@ socials:
   - label: YouTube
     href: https://www.youtube.com/@cheerleaderskrakow711
 legal:
-  copyright: © {{year}} Cheerleaders Kraków. Wszystkie prawa zastrzeżone.
+  copyright:
+    pl: © {{year}} Cheerleaders Kraków. Wszystkie prawa zastrzeżone.
+    en: © {{year}} Cheerleaders Kraków. All rights reserved.
 newsIndex:
   eyebrow: Z życia klubu
   title: Aktualności
@@ -133,45 +202,77 @@ fundingIndex:
       accentColor: "#7c3aed"
       icon: badge
 videosIndex:
-  eyebrow: Cheerleaders Kraków na YouTube
-  title: Występy naszych zespołów
-  description: Zobacz dwa układy Mini Stars, występy Chilli, Małych Gwiazdek
-    i V.I.P oraz skrót z mistrzostw w Krakowie. Pod każdym filmem znajdziesz
-    datę publikacji na YouTube.
+  eyebrow:
+    pl: Cheerleaders Kraków na YouTube
+    en: Cheerleaders Kraków on YouTube
+  title:
+    pl: Występy naszych zespołów
+    en: Watch our teams perform
+  description:
+    pl: Zobacz dwa układy Mini Stars, występy Chilli, Małych Gwiazdek
+      i V.I.P oraz skrót z mistrzostw w Krakowie. Pod każdym filmem znajdziesz
+      datę publikacji na YouTube.
+    en: Watch two Mini Stars routines, performances by Chilli, Małe Gwiazdki
+      and V.I.P, and highlights from the championship in Kraków.
+      The dates show when each video was published on YouTube.
   videos:
-    - title: Mini Stars (freestyle pom)
+    - title:
+        pl: Mini Stars (freestyle pom)
+        en: Mini Stars (freestyle pom)
       date: 2025-04-20
-      category: Występ
+      category:
+        pl: Występ
+        en: Performance
       thumbnail: https://i.ytimg.com/vi/BnQwIy1CGLU/hqdefault.jpg
       youtubeId: BnQwIy1CGLU
       order: 1
-    - title: Mini Stars (cheer jazz)
+    - title:
+        pl: Mini Stars (cheer jazz)
+        en: Mini Stars (cheer jazz)
       date: 2025-04-20
-      category: Występ
+      category:
+        pl: Występ
+        en: Performance
       thumbnail: https://i.ytimg.com/vi/TtxJm-wcySM/hqdefault.jpg
       youtubeId: TtxJm-wcySM
       order: 2
-    - title: Chilli (freestyle pom)
+    - title:
+        pl: Chilli (freestyle pom)
+        en: Chilli (freestyle pom)
       date: 2025-04-20
-      category: Występ
+      category:
+        pl: Występ
+        en: Performance
       thumbnail: https://i.ytimg.com/vi/LXzkdNP_bC0/hqdefault.jpg
       youtubeId: LXzkdNP_bC0
       order: 3
-    - title: Małe Gwiazdki (pom dance elite)
+    - title:
+        pl: Małe Gwiazdki (pom dance elite)
+        en: Małe Gwiazdki (pom dance elite)
       date: 2025-04-20
-      category: Występ
+      category:
+        pl: Występ
+        en: Performance
       thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/hqdefault.jpg
       youtubeId: 4PhnO9vL164
       order: 4
-    - title: V.I.P (pom dance elite masters)
+    - title:
+        pl: V.I.P (pom dance elite masters)
+        en: V.I.P (pom dance elite masters)
       date: 2025-04-20
-      category: Występ
+      category:
+        pl: Występ
+        en: Performance
       thumbnail: https://i.ytimg.com/vi/8lsagRoZwBg/hqdefault.jpg
       youtubeId: 8lsagRoZwBg
       order: 5
-    - title: Międzynarodowe mistrzostwa w Krakowie (2024)
+    - title:
+        pl: Międzynarodowe mistrzostwa w Krakowie (2024)
+        en: International Cheerleading Championship in Kraków (2024)
       date: 2025-02-28
-      category: Relacja
+      category:
+        pl: Relacja
+        en: Highlights
       thumbnail: https://i.ytimg.com/vi/r92KW5TyMhA/hqdefault.jpg
       youtubeId: r92KW5TyMhA
       order: 6

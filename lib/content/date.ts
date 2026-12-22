@@ -43,6 +43,7 @@ export function formatDateLong(dateString: string, locale: string) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date)
 }
 

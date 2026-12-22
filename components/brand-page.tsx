@@ -1,12 +1,23 @@
 import { Icon } from "@/components/icon"
 import { PageIntro, SectionHeading } from "@/components/section-heading"
 import { getBrandPage, getHomePage, getSiteConfig } from "@/lib/content"
+import { routes, type Locale } from "@/lib/i18n"
+import { alternates } from "@/lib/site-url"
 
-export default function BrandPage() {
-  const brand = getBrandPage()
-  const site = getSiteConfig()
-  const { teamsSection, hero } = getHomePage()
-  const marks = [{ name: site.title, logo: site.logo }, ...teamsSection.teams]
+export function getBrandMetadata(lang: Locale) {
+  const { title, description } = getBrandPage(lang)
+  return {
+    title: `${title} | Cheerleaders Kraków`,
+    description,
+    alternates: alternates(routes.brand, lang),
+  }
+}
+
+export function BrandPage({ lang }: { lang: Locale }) {
+  const brand = getBrandPage(lang)
+  const site = getSiteConfig(lang)
+  const { teams, hero } = getHomePage(lang)
+  const marks = [{ name: site.title, logo: site.logo }, ...teams]
 
   return (
     <main>
@@ -27,7 +38,7 @@ export default function BrandPage() {
               <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm font-bold group-hover:text-primary">
                 {name}
                 <span className="flex items-center gap-2 text-primary">
-                  <span className="sr-only">Pobierz logo</span>
+                  <span className="sr-only">{lang === "pl" ? "Pobierz logo" : "Download logo"}</span>
                   {logo.split(".").pop()?.toUpperCase()}
                   <Icon name="download" className="size-4" />
                 </span>

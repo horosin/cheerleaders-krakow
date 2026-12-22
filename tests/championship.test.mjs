@@ -17,27 +17,24 @@ function calendarDate(value) {
 }
 
 for (const file of readdirSync(directory).filter((name) => name.endsWith(".md"))) {
-  test(`${file} has matching PL and EN dates and usable competition links`, () => {
+  test(`${file} has shared dates and usable PL and EN competition links`, () => {
     const { data } = matter(readFileSync(new URL(file, directory), "utf8"))
-    for (const key of ["dateStart", "dateEnd"]) {
-      const pl = calendarDate(data.pl[key])
-      const en = calendarDate(data.en[key])
-      if (pl && en) assert.equal(pl, en, `Different PL and EN values for ${key}`)
-    }
+    const start = calendarDate(data.dateStart)
+    const end = calendarDate(data.dateEnd)
+    if (start && end) assert.ok(start <= end, "Competition ends before it starts")
 
-    for (const [info, registration] of [
-      [data.redirectUrl, data.registrationUrl],
-      [data.englishUrl, data.englishRegistrationUrl],
-    ]) {
-      if (info && registration) {
-        assert.notEqual(new URL(info).href, new URL(registration).href, "Duplicate entry and event links")
+    for (const lang of ["pl", "en"]) {
+      const page = data.details[lang]
+      assert.ok(page.title.trim(), `Missing ${lang} title`)
+      assert.equal(page.dateStart, undefined)
+      assert.equal(page.dateEnd, undefined)
+      const { redirectUrl, registrationUrl } = page
+      for (const url of [redirectUrl, registrationUrl]) {
+        if (url) assert.equal(new URL(url).protocol, "https:")
       }
-    }
-
-    for (const page of [data.pl, data.en]) {
-      const start = calendarDate(page.dateStart)
-      const end = calendarDate(page.dateEnd)
-      if (start && end) assert.ok(start <= end, "Competition ends before it starts")
+      if (redirectUrl && registrationUrl) {
+        assert.notEqual(new URL(redirectUrl).href, new URL(registrationUrl).href, "Duplicate entry and event links")
+      }
 
       const cards = page.sections?.files?.cards ?? []
       for (const item of [...(page.ctas ?? []), ...cards]) {

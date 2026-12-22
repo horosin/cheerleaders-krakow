@@ -2,9 +2,10 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
+import type { Locale } from "@/lib/i18n"
 import type { Team } from "@/lib/content/types"
 
-export function TeamCard({ name, coach, logo, icon }: Team) {
+export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Locale }) {
   return (
     <article className="flex snap-start flex-col items-center gap-3 px-2 text-center [overflow-wrap:anywhere] lg:max-xl:px-1">
       <h3 className="flex min-h-20 w-full items-center justify-center gap-2 text-2xl leading-none font-extrabold tracking-[-0.04em] text-balance xl:min-h-24 xl:text-[1.75rem]">
@@ -23,7 +24,7 @@ export function TeamCard({ name, coach, logo, icon }: Team) {
         )}
       </h3>
       <p className="text-sm font-medium text-balance max-[350px]:max-w-[12ch]">
-        <span className="mb-0.5 block text-xs font-medium text-muted-foreground">Trener</span>
+        <span className="mb-0.5 block text-xs font-medium text-muted-foreground">{lang === "pl" ? "Trener" : "Coach"}</span>
         {coach}
       </p>
     </article>
@@ -31,10 +32,12 @@ export function TeamCard({ name, coach, logo, icon }: Team) {
 }
 
 export function SponsorCard({
+  lang,
   name,
   logo,
   href,
 }: {
+  lang: Locale
   name: string
   logo?: string
   href?: string
@@ -63,7 +66,9 @@ export function SponsorCard({
       href={href}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Otwórz stronę sponsora ${name} w nowej karcie`}
+      aria-label={lang === "pl"
+        ? `Otwórz stronę sponsora ${name} w nowej karcie`
+        : `Open ${name} in a new tab`}
       className="block snap-start rounded-lg hover:bg-background-soft focus-visible:-outline-offset-4 active:opacity-80"
     >
       {content}
@@ -140,8 +145,12 @@ export function VideoCard({
       <div className="flex flex-col gap-3 px-1">
         <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-muted-foreground uppercase">
           <span className="text-primary">{date}</span>
-          <span className="w-1 h-1 rounded-full bg-input" />
-          <span>{category}</span>
+          {category && (
+            <>
+              <span className="w-1 h-1 rounded-full bg-input" />
+              <span>{category}</span>
+            </>
+          )}
         </div>
         <h2 className="text-2xl font-bold tracking-tight group-hover:text-primary">
           {title}

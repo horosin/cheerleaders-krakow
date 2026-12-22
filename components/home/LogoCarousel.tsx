@@ -5,16 +5,18 @@ import * as React from "react"
 import { Icon } from "@/components/icon"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
+import type { Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 type LogoCarouselProps = {
+  lang: Locale
   id: "teams" | "sponsors"
   eyebrow: string
   title: string
   children: React.ReactNode
 }
 
-export function LogoCarousel({ id, eyebrow, title, children }: LogoCarouselProps) {
+export function LogoCarousel({ lang, id, eyebrow, title, children }: LogoCarouselProps) {
   const containerRef = React.useRef<HTMLDivElement>(null)
   const drag = React.useRef<{ x: number; left: number } | null>(null)
   const destination = React.useRef<number | null>(null)
@@ -23,6 +25,12 @@ export function LogoCarousel({ id, eyebrow, title, children }: LogoCarouselProps
   const count = React.Children.count(children)
   const scrollable = visible > 0 && visible < count
   const teams = id === "teams"
+  const previous = teams
+    ? { pl: "Poprzedni zespół", en: "Previous team" }
+    : { pl: "Poprzedni sponsor", en: "Previous sponsor" }
+  const next = teams
+    ? { pl: "Następny zespół", en: "Next team" }
+    : { pl: "Następny sponsor", en: "Next sponsor" }
   const controlStyle = "aria-disabled:pointer-events-none aria-disabled:border-border aria-disabled:text-muted-foreground/60"
 
   React.useEffect(() => {
@@ -105,7 +113,7 @@ export function LogoCarousel({ id, eyebrow, title, children }: LogoCarouselProps
         {scrollable && (
           <div className="grid shrink-0 grid-cols-2 items-center gap-x-2 gap-y-1 sm:flex">
             <span role="status" className="col-span-2 text-center text-sm font-medium text-muted-foreground tabular-nums sm:mr-2">
-              {first + 1}–{first + visible} z {count}
+              {first + 1}–{first + visible} {lang === "pl" ? "z" : "of"} {count}
             </span>
             <Button
               size="icon"
@@ -114,7 +122,7 @@ export function LogoCarousel({ id, eyebrow, title, children }: LogoCarouselProps
               aria-disabled={first === 0}
               aria-controls={`${id}-list`}
               onClick={first === 0 ? undefined : () => moveBy(-1)}
-              aria-label={teams ? "Poprzedni zespół" : "Poprzedni sponsor"}
+              aria-label={previous[lang]}
             >
               <Icon name="arrow_back" className="size-5" />
             </Button>
@@ -125,7 +133,7 @@ export function LogoCarousel({ id, eyebrow, title, children }: LogoCarouselProps
               aria-disabled={first + visible === count}
               aria-controls={`${id}-list`}
               onClick={first + visible === count ? undefined : () => moveBy(1)}
-              aria-label={teams ? "Następny zespół" : "Następny sponsor"}
+              aria-label={next[lang]}
             >
               <Icon name="arrow_forward" className="size-5" />
             </Button>

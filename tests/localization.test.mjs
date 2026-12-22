@@ -1,0 +1,82 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import test from "node:test"
+import matter from "gray-matter"
+
+const config = readFileSync(new URL("../.pages.yml", import.meta.url), "utf8")
+const { data: cms } = matter(`---\n${config}\n---`)
+const locales = cms.i18n.locales.map(({ code }) => code)
+
+function frontmatter(file) {
+  return matter(readFileSync(new URL(`../content/${file}.md`, import.meta.url), "utf8")).data
+}
+
+test("Pages CMS keeps Polish publishing independent of the bilingual pages", () => {
+  assert.equal(cms.i18n.default, "pl")
+  assert.deepEqual(locales, ["pl", "en"])
+  const entries = Object.fromEntries(cms.content.map((entry) => [entry.name, entry]))
+  for (const name of ["site_settings", "home", "brand", "championship"]) {
+    assert.equal(entries[name].i18n.scheme, "fields", name)
+  }
+  for (const name of ["news_posts", "association_pages", "other_pages"]) {
+    assert.equal(entries[name].i18n, undefined, name)
+  }
+  const details = entries.championship.fields.find(({ name }) => name === "details")
+  assert.equal(details.localized, true)
+  assert.equal(details.required, true)
+})
+
+// A locale map without a matching CMS setting can be overwritten by the editor.
+function checkFields(fields, data, path) {
+  for (const field of fields) {
+    const value = data[field.name]
+    const key = `${path}.${field.name}`
+    if (value == null) {
+      assert.ok(!field.required, key)
+      continue
+    }
+
+    const localized = locales.some((lang) => Object.hasOwn(value, lang))
+    assert.equal(localized, !!field.localized, key)
+    for (const lang of localized ? locales : [null]) {
+      const current = lang ? value[lang] : value
+      const name = lang ? `${key}.${lang}` : key
+      if (field.required) assert.ok(current, name)
+      if (!field.fields || current == null) continue
+      for (const item of field.list ? current : [current]) checkFields(field.fields, item, name)
+    }
+  }
+}
+
+for (const entry of cms.content.filter((entry) => entry.type === "file" && entry.i18n)) {
+  test(`${entry.path} matches the localized fields in Pages CMS`, () => {
+    const { data } = matter(readFileSync(new URL(`../${entry.path}`, import.meta.url), "utf8"))
+    checkFields(entry.fields, data, entry.path)
+  })
+}
+
+test("English navigation links directly to the Polish news and association pages", () => {
+  const { nav, footerColumns } = frontmatter("site")
+  const links = nav.en.flatMap((item) => item.children ?? [item])
+  for (const path of ["/news/", "/stowarzyszenie/o-nas/"]) {
+    assert.ok(links.some(({ href }) => href === path), path)
+    assert.ok(footerColumns.en.some(({ links }) => links?.some(({ href }) => href === path)), path)
+  }
+})
+
+test("Home page lists are shared and section links stay in the current language", () => {
+  const home = frontmatter("home")
+  const site = frontmatter("site")
+  assert.ok(Array.isArray(home.teams))
+  assert.ok(Array.isArray(home.sponsors))
+  for (const lang of locales) {
+    const hero = home.hero[lang]
+    const links = [hero.primaryCta, hero.secondaryCta, site.cta?.[lang], ...site.nav[lang]]
+    for (const link of links) {
+      const href = link?.href
+      if (href?.match(/^\/(en\/)?#/)) {
+        assert.ok(href.startsWith(lang === "pl" ? "/#" : "/en/#"), href)
+      }
+    }
+  }
+})

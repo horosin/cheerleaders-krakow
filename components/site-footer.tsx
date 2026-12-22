@@ -1,10 +1,11 @@
 import Link from "next/link"
 
+import { polishOnly, type Locale } from "@/lib/i18n"
 import type { SiteConfig } from "@/lib/content/types"
 import { Icon } from "@/components/icon"
 import { CurrentYear } from "@/components/current-year"
 
-export function SiteFooter({ site }: { site: SiteConfig }) {
+export function SiteFooter({ site, lang }: { site: SiteConfig; lang: Locale }) {
   const footerColumns = (site.footerColumns ?? []).filter(
     (column) => (column.links?.length ?? 0) > 0
   )
@@ -45,7 +46,7 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
                       key={link.label}
                       href={link.href}
                       lang={link.lang}
-                      hrefLang={link.lang}
+                      hrefLang={polishOnly(link.href) ? "pl" : link.lang}
                       className="group flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       <span className="w-1 h-1 rounded-full bg-rose-stripe group-hover:bg-primary transition-colors" />
@@ -58,7 +59,7 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
             </div>
           ))}
           <div className="flex flex-col gap-3">
-            <h3 className="text-lg font-bold tracking-tight">Kontakt</h3>
+            <h3 className="text-lg font-bold tracking-tight">{lang === "pl" ? "Kontakt" : "Contact"}</h3>
             <div className="flex flex-col gap-4">
               {hasContactInfo ? (
                 <>
@@ -95,7 +96,7 @@ export function SiteFooter({ site }: { site: SiteConfig }) {
                   ) : null}
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm">Dane dostępne wkrótce</p>
+                <p className="text-muted-foreground text-sm">{lang === "pl" ? "Dane dostępne wkrótce" : "Contact details coming soon"}</p>
               )}
             </div>
           </div>

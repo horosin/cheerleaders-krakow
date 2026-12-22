@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { dateLocales, type Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
@@ -16,11 +17,11 @@ import {
   getHomePage,
 } from "@/lib/content"
 
-export default function HomePage() {
-  const home = getHomePage()
-  const event = getChampionshipOverview(home.eventHighlight)
-  const newsPosts = getAllNewsPosts().slice(0, 3)
-  const funding = getFunding().slice(0, 3)
+export function HomePage({ lang }: { lang: Locale }) {
+  const home = getHomePage(lang)
+  const event = getChampionshipOverview(lang)
+  const newsPosts = lang === "pl" ? getAllNewsPosts().slice(0, 3) : []
+  const funding = lang === "pl" ? getFunding().slice(0, 3) : []
 
   const titleParts = home.hero.title.split(" ")
   const highlight = titleParts.pop() ?? ""
@@ -63,37 +64,58 @@ export default function HomePage() {
       </section>
 
       <LogoCarousel
+        lang={lang}
         id="teams"
         eyebrow={home.teamsSection.eyebrow}
         title={home.teamsSection.title}
       >
-        {home.teamsSection.teams.map((item) => (
-          <TeamCard key={item.name} {...item} />
+        {home.teams.map((item) => (
+          <TeamCard lang={lang} key={item.name} {...item} />
         ))}
       </LogoCarousel>
 
       <section className="section-pad bg-background-soft">
-        <div className="site-wrap">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-3 lg:mb-8">
-            <SectionHeading {...home.newsSection} />
-            <Link className="text-link max-sm:text-sm" href={home.newsSection.ctaHref}>
-              {home.newsSection.ctaLabel}
-              <Icon name="arrow_forward" className="size-4" />
-            </Link>
+        {lang === "pl" ? (
+          <div className="site-wrap">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-3 lg:mb-8">
+              <SectionHeading {...home.clubSection} />
+              <Link className="text-link max-sm:text-sm" href={home.clubSection.ctaHref}>
+                {home.clubSection.ctaLabel}
+                <Icon name="arrow_forward" className="size-4" />
+              </Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 sm:max-lg:[&>article:first-child:nth-last-child(odd)]:col-span-2 lg:grid-cols-3 xl:gap-6">
+              {newsPosts.map((post) => (
+                <NewsCard
+                  key={post.slug}
+                  title={post.title}
+                  excerpt={post.excerpt}
+                  date={formatDateShort(post.date)}
+                  category={post.category}
+                  href={`/news/${post.slug}/`}
+                />
+              ))}
+            </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 sm:max-lg:[&>article:first-child:nth-last-child(odd)]:col-span-2 lg:grid-cols-3 xl:gap-6">
-            {newsPosts.map((post) => (
-              <NewsCard
-                key={post.slug}
-                title={post.title}
-                excerpt={post.excerpt}
-                date={formatDateShort(post.date)}
-                category={post.category}
-                href={`/news/${post.slug}/`}
+        ) : (
+          <div className="site-wrap grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+            {home.clubSection.image && (
+              <img
+                className="aspect-4/3 w-full rounded-xl object-cover object-[50%_39%]"
+                src={home.clubSection.image}
+                alt={home.clubSection.imageAlt ?? ""}
+                loading="lazy"
               />
-            ))}
+            )}
+            <div>
+              <SectionHeading {...home.clubSection} />
+              <Link className="text-link mt-4" href={home.clubSection.ctaHref} hrefLang="pl">
+                {home.clubSection.ctaLabel}
+                <Icon name="arrow_forward" className="size-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {event && (
@@ -103,7 +125,7 @@ export default function HomePage() {
             {event.dateStart && (
               <p className="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap">
                 <Icon name="calendar_month" className="size-6 shrink-0 text-primary" />
-                {formatDateRange(event.dateStart, event.dateEnd, "pl-PL")}
+                {formatDateRange(event.dateStart, event.dateEnd, dateLocales[lang])}
               </p>
             )}
             {(event.location || event.address) && (
@@ -139,8 +161,8 @@ export default function HomePage() {
             )}
           </div>
           {!!event.archive.length && (
-            <nav id="archiwum-zawodow" aria-label="Archiwum zawodów" className="mt-6 flex border-t pt-6 sm:justify-center">
-              <ChampionshipArchive editions={event.archive} />
+            <nav id="archiwum-zawodow" aria-label={lang === "pl" ? "Archiwum zawodów" : "Championship archive"} className="mt-6 flex border-t pt-6 sm:justify-center">
+              <ChampionshipArchive language={lang} editions={event.archive} />
             </nav>
           )}
         </section>
@@ -161,7 +183,7 @@ export default function HomePage() {
             className="aspect-video w-full rounded-xl bg-foreground lg:w-7/12"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
-            src={`https://www.youtube.com/embed/${home.videoHighlight.youtubeId}`}
+            src={`https://www.youtube.com/embed/${home.youtubeId}`}
             title={home.videoHighlight.title}
           />
         </div>
@@ -175,7 +197,7 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild variant="inverse" size="lg">
-              <Link href={home.ctaBand.primaryCta.href}>
+              <Link href={home.ctaBand.primaryCta.href} hrefLang="pl">
                 {home.ctaBand.primaryCta.label}
                 <Icon name="arrow_outward" className="size-5" />
               </Link>
@@ -190,25 +212,26 @@ export default function HomePage() {
       </section>
 
       <LogoCarousel
+        lang={lang}
         id="sponsors"
         eyebrow={home.sponsorsSection.eyebrow}
         title={home.sponsorsSection.title}
       >
-        {home.sponsorsSection.sponsors.map((item) => (
-          <SponsorCard key={item.name} {...item} />
+        {home.sponsors.map((item) => (
+          <SponsorCard lang={lang} key={item.name} {...item} />
         ))}
       </LogoCarousel>
 
       <section className="section-pad bg-background-soft">
         <div className="site-wrap">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading {...home.fundingSummarySection} />
-            <Link className="text-link" href={home.fundingSummarySection.ctaHref}>
+            <Link className="text-link" href={home.fundingSummarySection.ctaHref} hrefLang="pl">
               {home.fundingSummarySection.ctaLabel}
               <Icon name="arrow_forward" className="size-4" />
             </Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-6 empty:hidden md:grid-cols-2 lg:grid-cols-3">
             {funding.map((grant) => (
               <article
                 key={`${grant.organization}-${grant.title}`}
