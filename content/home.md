@@ -38,9 +38,9 @@ teams:
     coach: Agnieszka Tarkowska
   - name: Mini Stars
     logo: /uploads/logos/mini-stars.svg
-    coach: Agnieszka Tarkowska
-  - name: Show Dance II
     coach: Dorota Krzysztofik
+  - name: Małe Gwiazdki
+    coach: Agnieszka Tarkowska
 clubSection:
   pl:
     eyebrow: Z życia klubu
