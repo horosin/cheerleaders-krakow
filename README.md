@@ -4,6 +4,17 @@ This is a project for a non-profit organization that my mom is involved in.
 
 A Next.js static export site for a cheerleading team in Kraków, Poland. It showcases the team, news, and championship information, with content managed via PagesCMS markdown files under `content/`.
 
+## Edycja języków w Pages CMS
+
+Polska strona działa pod `/`, a angielska pod `/en/`. W [Pages CMS](https://pagescms.org/docs/configuration/localization/) wybierz **Polski** lub **English** w edytowanym wpisie. Obie wersje zapisują się w tym samym pliku. Zmiana wspólnego pola, np. telefonu, logo, listy zespołów lub sponsorów, dotyczy obu języków.
+
+- **Strona główna** i **Ogólne** mają osobne teksty, menu i stopki. W sekcji „Z życia klubu” na polskiej stronie pojawiają się najnowsze wpisy, a na angielskiej opis i zdjęcie klubu.
+- **Aktualności**, **strony stowarzyszenia**, **pozostałe strony** i **finansowanie** publikuj tylko po polsku. Link do ważnej nowej podstrony możesz dodać w angielskim menu „In Polish”. Na stronach bez tłumaczenia przycisk EN prowadzi do angielskiej strony głównej.
+- **Filmy** dodawaj raz w sekcji „Ogólne”. Film pojawi się w każdym języku, w którym wpiszesz tytuł.
+- **Mistrzostwa** dodawaj jako jeden wpis z tytułem w obu językach. Nazwa pliku, daty i film są wspólne. Linki do strony zawodów i zgłoszeń wpisuj osobno dla każdego języka. Zachowaj adresy w formacie `/championship-2026/` i `/championship-2026/en/`.
+
+Po zapisaniu zmian na głównej gałęzi wybierz **Publikuj stronę** w Pages CMS.
+
 ## Basic setup
 
 ```bash

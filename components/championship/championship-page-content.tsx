@@ -1,15 +1,26 @@
-import "server-only"
+import { notFound } from "next/navigation"
 
 import { ChampionshipView } from "@/components/championship/ChampionshipView"
-import { formatDateRange, getChampionshipContentBySlug } from "@/lib/content"
+import {
+  formatDateRange,
+  getChampionshipContentBySlug,
+  getChampionshipSlugs,
+  getLatestChampionshipSlug,
+} from "@/lib/content"
+import { championshipPaths, dateLocales, type Locale } from "@/lib/i18n"
 import { renderMarkdown } from "@/lib/markdown"
-import { toAbsoluteUrl } from "@/lib/site-url"
+import { alternates } from "@/lib/site-url"
 
-export function getChampionshipMetadata(slug: string, lang: "pl" | "en") {
-  const content = getChampionshipContentBySlug(slug)
-  if (!content?.pl) return {}
+export function getChampionshipParams() {
+  return getChampionshipSlugs().map((slug) => ({ slug }))
+}
 
-  const { title, subtitle } = content[lang].page
+export function getChampionshipMetadata(lang: Locale, slug = getLatestChampionshipSlug()) {
+  if (!slug) return {}
+  const content = getChampionshipContentBySlug(slug, lang)
+  if (!content || content.redirectUrl !== undefined) return {}
+
+  const { title, subtitle } = content.page
   const archiveDescription = lang === "en"
     ? "Competition report and original materials from the Cheerleaders Kraków archive."
     : "Relacja z zawodów i materiały z archiwum Cheerleaders Kraków."
@@ -18,18 +29,19 @@ export function getChampionshipMetadata(slug: string, lang: "pl" | "en") {
     description: content.currentEdition
       ? [subtitle, archiveDescription].filter(Boolean).join(". ")
       : [title, subtitle].filter(Boolean).join(". "),
-    alternates: {
-      languages: {
-        pl: toAbsoluteUrl(`/${slug}/`),
-        en: toAbsoluteUrl(`/${slug}/en/`),
-      },
-    },
+    alternates: alternates(championshipPaths(slug), lang),
   }
 }
 
-export async function renderChampionshipPageBySlug(slug: string, lang: "pl" | "en" = "pl") {
-  const content = getChampionshipContentBySlug(slug)
-  if (!content) return null
+export function LatestChampionshipPage({ lang }: { lang: Locale }) {
+  const slug = getLatestChampionshipSlug()
+  if (!slug) notFound()
+  return <ChampionshipYearPage slug={slug} lang={lang} />
+}
+
+export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang: Locale }) {
+  const content = getChampionshipContentBySlug(slug, lang)
+  if (!content) notFound()
 
   if (content.redirectUrl !== undefined) {
     // GitHub Pages serves static HTML, so the redirect must work without a server.
@@ -43,8 +55,7 @@ export async function renderChampionshipPageBySlug(slug: string, lang: "pl" | "e
     )
   }
 
-  const { page, sections } = content[lang]
-  const other = content[lang === "pl" ? "en" : "pl"].page
+  const { page, sections } = content
   const richTextHtml = page.richText ? await renderMarkdown(page.richText) : ""
   const renderedSections = await Promise.all(
     sections.map(async (section) => ({
@@ -57,14 +68,12 @@ export async function renderChampionshipPageBySlug(slug: string, lang: "pl" | "e
     <main>
       <ChampionshipView
         lang={lang}
-        slug={slug}
         currentEdition={content.currentEdition}
         archive={content.archive}
         page={{
           ...page,
-          videoUrl: page.videoUrl ?? other.videoUrl,
           dateLabel: page.dateStart
-            ? formatDateRange(page.dateStart, page.dateEnd || page.dateStart, lang === "pl" ? "pl-PL" : "en-US")
+            ? formatDateRange(page.dateStart, page.dateEnd, dateLocales[lang])
             : "",
           richTextHtml,
         }}

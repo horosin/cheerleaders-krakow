@@ -4,19 +4,19 @@ import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
 import type {
-  BrandPage,
+  BrandFile,
   ChampionshipPage,
   ChampionshipSection,
   FundingGrant,
   FundingIndex,
-  HomePage,
+  HomeFile,
   NewsIndex,
   NewsPost,
   SimplePage,
   SiteConfig,
-  VideoEntry,
-  VideoIndex,
+  SiteFile,
 } from "@/lib/content/types"
+import { championshipPaths, locales, type Locale, type Localized } from "@/lib/i18n"
 import { formatDateLong, formatDateRange, formatDateShort } from "./date"
 
 const contentRoot = path.join(process.cwd(), "content")
@@ -49,21 +49,20 @@ type FixedChampionshipSections = {
   venue?: Omit<ChampionshipSection, "id">
 }
 
-type ChampionshipLocalizedContent = ChampionshipPage & {
+type ChampionshipDates = Pick<ChampionshipPage, "dateStart" | "dateEnd" | "videoUrl">
+type ChampionshipDetails = Omit<ChampionshipPage, keyof ChampionshipDates> & {
+  redirectUrl?: string
+  registrationUrl?: string
   sections?: ChampionshipSection[] | FixedChampionshipSections
 }
 
-type ChampionshipRecord = Record<"pl" | "en", ChampionshipLocalizedContent> & {
-  redirectUrl?: string
-  registrationUrl?: string
-  englishUrl?: string
-  englishRegistrationUrl?: string
+type ChampionshipRecord = ChampionshipDates & {
+  details: Localized<ChampionshipDetails>
 }
 
 type ChampionshipFileEntry = {
   slug: string
   year: number | null
-  dateStart: string
   data: ChampionshipRecord
 }
 
@@ -119,8 +118,9 @@ function getYearFromSlug(slug: string): number | null {
   return Number(match[1])
 }
 
-function normalizeChampionshipContent(localized: ChampionshipLocalizedContent) {
-  const { sections, ...page } = localized
+function normalizeChampionshipContent(data: ChampionshipRecord, lang: Locale) {
+  const { details, dateStart, dateEnd, videoUrl } = data
+  const { sections, ...page } = details[lang]
   const fixedOrder = ["description", "files", "venue"] as const
   const normalizedSections = Array.isArray(sections)
     ? (fixedOrder
@@ -136,7 +136,9 @@ function normalizeChampionshipContent(localized: ChampionshipLocalizedContent) {
   return {
     page: {
       ...page,
-      videoUrl: page.videoUrl?.trim() || undefined,
+      dateStart,
+      dateEnd: dateEnd || dateStart,
+      videoUrl: videoUrl?.trim() || undefined,
       richText: page.richText?.trim() || undefined,
     },
     sections: normalizedSections,
@@ -153,62 +155,88 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
       const { data } = readMarkdownFile<ChampionshipRecord>(
         path.join(dirPath, file)
       )
-      for (const field of ["redirectUrl", "registrationUrl", "englishUrl", "englishRegistrationUrl"] as const) {
-        const href = data[field]
-        if (!href) continue
-        const url = new URL(href)
-        if (url.protocol !== "https:") {
-          throw new Error(`Championship links must use HTTPS in ${file}`)
+      for (const lang of locales) {
+        const details = data.details?.[lang]
+        if (!details?.title?.trim()) {
+          throw new Error(`Missing ${lang} championship title in ${file}`)
         }
-        data[field] = url.href
+        for (const field of ["redirectUrl", "registrationUrl"] as const) {
+          const href = details[field]
+          if (!href) continue
+          const url = new URL(href)
+          if (url.protocol !== "https:") {
+            throw new Error(`Championship links must use HTTPS in ${file}`)
+          }
+          details[field] = url.href
+        }
       }
       // Pages CMS can save unquoted dates, which gray-matter parses as Date objects.
-      for (const page of [data.pl, data.en]) {
-        if (!page) continue
-        for (const key of ["dateStart", "dateEnd"] as const) {
-          const value: unknown = page[key]
-          if (value instanceof Date) page[key] = value.toISOString().slice(0, 10)
-        }
+      for (const key of ["dateStart", "dateEnd"] as const) {
+        const value: unknown = data[key]
+        if (value instanceof Date) data[key] = value.toISOString().slice(0, 10)
       }
-      const parsedYearFromDate = data.pl?.dateStart
-        ? Number(data.pl.dateStart.slice(0, 4))
-        : null
-      const yearFromDate =
-        parsedYearFromDate !== null && Number.isFinite(parsedYearFromDate)
-          ? parsedYearFromDate
-          : null
+      const dateYear = Number(data.dateStart?.slice(0, 4))
       return {
         slug,
-        year: getYearFromSlug(slug) ?? yearFromDate,
-        dateStart: data.pl?.dateStart ?? data.en?.dateStart ?? "",
+        year: getYearFromSlug(slug) ?? (dateYear || null),
         data,
       }
     })
-    .sort((a, b) => {
-      const yearA = a.year ?? 0
-      const yearB = b.year ?? 0
-      if (yearA !== yearB) return yearB - yearA
-      if (a.dateStart !== b.dateStart) return a.dateStart < b.dateStart ? 1 : -1
-      return a.slug < b.slug ? 1 : -1
-    })
+    .sort((a, b) =>
+      (b.year ?? 0) - (a.year ?? 0) ||
+      (b.data.dateStart ?? "").localeCompare(a.data.dateStart ?? "") ||
+      b.slug.localeCompare(a.slug)
+    )
 }
 
 export { formatDateLong, formatDateRange, formatDateShort }
 
-export function getSiteConfig(): SiteConfig {
-  const filePath = path.join(contentRoot, "site.md")
-  const { data } = readMarkdownFile<SiteConfig>(filePath)
-  return data
+function readSiteFile() {
+  return readMarkdownFile<SiteFile>(path.join(contentRoot, "site.md")).data
 }
 
-export function getHomePage(): HomePage {
-  const filePath = path.join(contentRoot, "home.md")
-  const { data } = readMarkdownFile<HomePage>(filePath)
-  return data
+export function getSiteConfig(lang: Locale): SiteConfig {
+  const site = readSiteFile()
+  return {
+    title: site.title,
+    logo: site.logo,
+    tagline: site.tagline?.[lang],
+    nav: site.nav[lang],
+    cta: site.cta?.[lang],
+    footerColumns: site.footerColumns[lang],
+    contact: { ...site.contact, addressLines: site.contact?.addressLines?.[lang] ?? [] },
+    socials: site.socials,
+    legal: { copyright: site.legal?.copyright?.[lang] || `© {{year}} ${site.title}` },
+  }
+}
+
+function readHomeFile() {
+  return readMarkdownFile<HomeFile>(path.join(contentRoot, "home.md")).data
+}
+
+export function getHomePage(lang: Locale) {
+  const home = readHomeFile()
+  const { title, description, primaryCta, secondaryCta } = home.ctaBand
+  return {
+    ...home,
+    hero: home.hero[lang],
+    teamsSection: home.teamsSection[lang],
+    clubSection: home.clubSection[lang],
+    eventHighlight: home.eventHighlight[lang],
+    videoHighlight: home.videoHighlight[lang],
+    ctaBand: {
+      title: title[lang],
+      description: description[lang],
+      primaryCta: { ...primaryCta, label: primaryCta.label[lang] },
+      secondaryCta: { ...secondaryCta, label: secondaryCta.label[lang] },
+    },
+    sponsorsSection: home.sponsorsSection[lang],
+    fundingSummarySection: home.fundingSummarySection[lang],
+  }
 }
 
 export function getNewsIndex(): NewsIndex {
-  const site = getSiteConfig()
+  const site = readSiteFile()
   return (
     site.newsIndex ?? {
       eyebrow: "",
@@ -257,101 +285,98 @@ export function getLatestChampionshipSlug(): string | null {
   return getChampionshipEntries()[0]?.slug ?? null
 }
 
-function championshipLink(entry: ChampionshipFileEntry) {
+function championshipLink({ slug, year, data }: ChampionshipFileEntry, lang: Locale) {
   return {
-    slug: entry.slug,
-    href: entry.data.redirectUrl || `/${entry.slug}/`,
-    englishUrl: entry.data.redirectUrl ? entry.data.englishUrl : `/${entry.slug}/en/`,
-    year: entry.year,
-    label: entry.year ? `ICCK ${entry.year}` : entry.slug,
+    href: data.details[lang].redirectUrl || championshipPaths(slug)[lang],
+    label: year ? `ICCK ${year}` : slug,
   }
 }
 
-export function getChampionshipNavItems() {
-  return getChampionshipEntries().map(championshipLink)
+export function getLocalChampionshipPaths() {
+  return getChampionshipEntries().flatMap(({ slug, data }) =>
+    locales.filter((lang) => !data.details[lang].redirectUrl)
+      .map((lang) => championshipPaths(slug)[lang])
+  )
 }
 
-function archiveLinks([current, ...older]: ChampionshipFileEntry[]) {
+function archiveLinks([current, ...older]: ChampionshipFileEntry[], lang: Locale) {
   // The event site can reuse its homepage for the next edition.
-  const latestHref = championshipLink(current).href
-  return older.map(championshipLink)
-    .filter(({ href }) => href !== latestHref)
-    .map(({ href, englishUrl, year, slug }) => ({ href, englishUrl, label: year?.toString() ?? slug }))
+  const latestHref = championshipLink(current, lang).href
+  return older.map((entry) => ({
+    href: championshipLink(entry, lang).href,
+    label: entry.year?.toString() ?? entry.slug,
+  })).filter(({ href }) => href !== latestHref)
 }
 
-export function getChampionshipOverview(labels = getHomePage().eventHighlight) {
+export function getChampionshipOverview(lang: Locale) {
   const entries = getChampionshipEntries()
   const current = entries[0]
   if (!current) return null
 
-  const { registrationUrl, englishRegistrationUrl, pl } = current.data
-  const venue = pl && normalizeChampionshipContent(pl).sections.find(
-    ({ id }) => id === "venue"
-  )
-  const latest = championshipLink(current)
-  const { englishUrl } = latest
+  const { eventHighlight } = readHomeFile()
+  const labels = eventHighlight[lang]
+  const { page, sections } = normalizeChampionshipContent(current.data, lang)
+  const address = sections.find(({ id }) => id === "venue")?.address
+  const locationPrefix = `${page.location}, `
+  const latest = championshipLink(current, lang)
+  const englishUrl = championshipLink(current, "en").href
+  const englishRegistrationUrl = current.data.details.en.registrationUrl
+  const registration = page.registrationUrl
+  const englishLabel = lang === "pl" && labels.englishLabel
   return {
     ...latest,
-    title: pl?.title,
-    infoLabel: labels?.infoLabel || latest.label,
-    dateStart: pl?.dateStart,
-    dateEnd: pl?.dateEnd || pl?.dateStart,
-    location: pl?.location,
-    address: venue?.address,
-    registration: registrationUrl && registrationUrl !== latest.href && labels?.registrationLabel
-      ? { label: labels.registrationLabel, href: registrationUrl }
+    year: current.year,
+    title: page.title,
+    infoLabel: labels.infoLabel || latest.label,
+    dateStart: page.dateStart,
+    dateEnd: page.dateEnd,
+    location: page.location,
+    address: address?.startsWith(locationPrefix) ? address.slice(locationPrefix.length) : address,
+    registration: registration && registration !== latest.href && labels.registrationLabel
+      ? { label: labels.registrationLabel, href: registration }
       : null,
-    english: englishUrl && englishUrl !== latest.href && labels?.englishLabel
-      ? { label: labels.englishLabel, href: englishUrl, lang: "en" as const }
+    english: englishLabel && englishUrl !== latest.href
+      ? { label: englishLabel, href: englishUrl, lang: "en" as const }
       : null,
-    englishRegistration: englishRegistrationUrl && labels?.englishRegistrationLabel
-      && ![latest.href, englishUrl, registrationUrl].includes(englishRegistrationUrl)
-      ? { label: labels.englishRegistrationLabel, href: englishRegistrationUrl, lang: "en" as const }
+    englishRegistration: lang === "pl" && englishRegistrationUrl && eventHighlight.en.registrationLabel
+      && ![latest.href, englishUrl, registration].includes(englishRegistrationUrl)
+      ? { label: eventHighlight.en.registrationLabel, href: englishRegistrationUrl, lang: "en" as const }
       : null,
-    archive: archiveLinks(entries),
+    archive: archiveLinks(entries, lang),
   }
 }
 
-export function getChampionshipContentBySlug(slug: string) {
+export function getChampionshipContentBySlug(slug: string, lang: Locale) {
   const entries = getChampionshipEntries()
   const entry = entries.find((item) => item.slug === slug)
   if (!entry) return null
-  if (entry.data.redirectUrl) return { redirectUrl: entry.data.redirectUrl }
+  const { redirectUrl } = entry.data.details[lang]
+  if (redirectUrl) return { redirectUrl }
   const latest = entries[0]
   return {
-    archive: archiveLinks(entries),
-    currentEdition: entry === latest ? null : championshipLink(latest),
-    pl: normalizeChampionshipContent(entry.data.pl),
-    en: normalizeChampionshipContent(entry.data.en),
+    ...normalizeChampionshipContent(entry.data, lang),
+    archive: archiveLinks(entries, lang),
+    currentEdition: entry === latest ? null : championshipLink(latest, lang),
   }
 }
 
-export function getChampionshipContent(lang: "pl" | "en") {
-  const [latest] = getChampionshipEntries()
-  if (!latest) {
-    throw new Error("Missing championship content files.")
-  }
-  return normalizeChampionshipContent(latest.data[lang])
-}
-
-export function getVideosIndex(): VideoIndex {
-  const site = getSiteConfig()
-  const data = site.videosIndex
+export function getVideosIndex(lang: Locale) {
+  const data = readSiteFile().videosIndex
   return {
-    eyebrow: data?.eyebrow ?? "",
-    title: data?.title ?? "",
-    description: data?.description ?? "",
-    videos: data?.videos ?? [],
+    eyebrow: data?.eyebrow?.[lang] ?? "",
+    title: data?.title?.[lang] ?? "",
+    description: data?.description?.[lang] ?? "",
+    videos: (data?.videos ?? [])
+      .flatMap((video) => {
+        const title = video.title?.[lang]?.trim()
+        return title ? [{ ...video, title, category: video.category?.[lang] ?? "" }] : []
+      })
+      .sort((a, b) => a.order - b.order),
   }
-}
-
-export function getVideos(): VideoEntry[] {
-  const site = getSiteConfig()
-  return [...(site.videosIndex?.videos ?? [])].sort((a, b) => a.order - b.order)
 }
 
 export function getFundingIndex(): FundingIndex {
-  const site = getSiteConfig()
+  const site = readSiteFile()
   const data = site.fundingIndex
   return {
     eyebrow: data?.eyebrow ?? "",
@@ -362,14 +387,25 @@ export function getFundingIndex(): FundingIndex {
 }
 
 export function getFunding(): FundingGrant[] {
-  const site = getSiteConfig()
+  const site = readSiteFile()
   return site.fundingIndex?.entries ?? []
 }
 
-export function getBrandPage(): BrandPage {
-  const filePath = path.join(contentRoot, "marka.md")
-  const { data } = readMarkdownFile<BrandPage>(filePath)
-  return data
+export function getBrandPage(lang: Locale) {
+  const { data } = readMarkdownFile<BrandFile>(path.join(contentRoot, "marka.md"))
+  return {
+    eyebrow: data.eyebrow,
+    title: data.title[lang],
+    description: data.description[lang],
+    paletteIntro: data.paletteIntro[lang],
+    palette: data.palette.map((color) => ({ ...color, name: color.name[lang] })),
+    typography: {
+      ...data.typography,
+      title: data.typography.title[lang],
+      description: data.typography.description[lang],
+    },
+    guidelines: data.guidelines[lang],
+  }
 }
 
 export function getStowarzyszeniePages(): SimplePage[] {

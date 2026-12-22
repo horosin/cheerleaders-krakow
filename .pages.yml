@@ -13,11 +13,21 @@ media:
   input: public/uploads
   output: /uploads
 
+i18n:
+  default: pl
+  locales:
+    - code: pl
+      label: Polski
+    - code: en
+      label: English
+
 content:
   - name: site_settings
     label: Ogólne
     type: file
     path: content/site.md
+    i18n:
+      scheme: fields
     fields:
       - name: title
         label: Tytuł
@@ -27,10 +37,14 @@ content:
         description: "Pełny znak na przezroczystym tle, najlepiej w formacie SVG."
         type: image
       - name: tagline
+        localized: true
         label: Hasło
         type: text
       - name: nav
+        localized: true
+        required: true
         label: Nawigacja
+        description: "Osobne menu dla każdego języka. W wersji EN umieszczaj odnośniki do polskich stron w grupie „In Polish”."
         type: object
         list:
           collapsible:
@@ -69,6 +83,7 @@ content:
                 description: "Link wewnętrzny zaczynaj od '/' (np. '/stowarzyszenie/o-nas/')."
                 type: string
       - name: cta
+        localized: true
         label: Przycisk w nagłówku
         description: "Przycisk w prawym górnym rogu nagłówka."
         type: object
@@ -81,6 +96,8 @@ content:
             description: "Link wewnętrzny: '/#sekcja' lub '/podstrona/'. Link zewnętrzny: 'https://...'."
             type: string
       - name: footerColumns
+        localized: true
+        required: true
         label: Kolumny stopki
         type: object
         list:
@@ -105,7 +122,7 @@ content:
                 type: string
               - name: href
                 label: Link
-                description: "Link wewnętrzny zaczynaj od '/' lub '#'. Wpisz '/championship/', aby automatycznie kierować do najnowszej edycji i dodać jej rok do etykiety."
+                description: "Link wewnętrzny zaczynaj od '/' lub '#'. Wpisz '/championship/' (PL) lub '/championship/en/' (EN), aby automatycznie kierować do najnowszej edycji i dodać jej rok do etykiety."
                 type: string
       - name: contact
         label: Kontakt
@@ -120,6 +137,7 @@ content:
             description: "Numer telefonu w formacie międzynarodowym, np. '+48 123 456 789'."
             type: string
           - name: addressLines
+            localized: true
             label: Linie adresu
             description: "Każdy wpis to osobna linia adresu."
             type: string
@@ -146,10 +164,11 @@ content:
         type: object
         fields:
           - name: copyright
+            localized: true
             label: Prawa autorskie
             type: string
       - name: newsIndex
-        label: Aktualności - strona główna
+        label: Aktualności (tylko PL)
         type: object
         fields:
           - name: eyebrow
@@ -162,7 +181,7 @@ content:
             label: Opis
             type: text
       - name: fundingIndex
-        label: Finansowanie - strona główna
+        label: Finansowanie (tylko PL)
         description: "Treści i listę wpisów finansowania z sekcji na stronie głównej edytujesz tutaj."
         type: object
         fields:
@@ -215,16 +234,22 @@ content:
                 type: string
       - name: videosIndex
         label: Filmy
-        description: "Treść podstrony /filmy/. Film na stronie głównej wybierzesz osobno w sekcji „Wyróżnione wideo”."
+        description: "Tytuły i kategorie edytujesz osobno dla każdego języka. Film bez tytułu w danym języku nie pojawi się na tej liście. Data, miniatura i ID są wspólne."
         type: object
         fields:
           - name: eyebrow
+            localized: true
+            required: true
             label: Nadtytuł
             type: string
           - name: title
+            localized: true
+            required: true
             label: Tytuł
             type: string
           - name: description
+            localized: true
+            required: true
             label: Opis
             type: text
           - name: videos
@@ -236,6 +261,7 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: title
+                localized: true
                 label: Tytuł
                 type: string
               - name: date
@@ -245,6 +271,7 @@ content:
                 options:
                   format: yyyy-MM-dd
               - name: category
+                localized: true
                 label: Kategoria
                 description: "Krótka kategoria wyświetlana przy filmie."
                 type: string
@@ -265,8 +292,12 @@ content:
     label: Strona główna
     type: file
     path: content/home.md
+    i18n:
+      scheme: fields
     fields:
       - name: hero
+        localized: true
+        required: true
         label: Sekcja hero
         description: "Główna sekcja otwierająca stronę główną."
         type: object
@@ -300,8 +331,10 @@ content:
                 description: "Link wewnętrzny: '/#sekcja' lub '/podstrona/'."
                 type: string
       - name: teamsSection
+        localized: true
+        required: true
         label: Sekcja zespołów
-        description: "Treść sekcji oraz kolejność zespołów na stronie głównej."
+        description: "Nagłówek sekcji. Lista zespołów jest wspólna dla obu języków."
         type: object
         fields:
           - name: eyebrow
@@ -313,30 +346,33 @@ content:
           - name: subtitle
             label: Podtytuł
             type: text
-          - name: teams
-            label: Lista zespołów
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.name}"
-            fields:
-              - name: name
-                label: Nazwa
-                type: string
-              - name: coach
-                label: Trener
-                type: string
-              - name: logo
-                label: Logo zespołu
-                description: "Opcjonalne. Wybierz znak zespołu na białe tło."
-                type: image
-              - name: icon
-                label: Ikona
-                description: "Nazwa ikony z mapy w 'components/icon.tsx'."
-                type: string
-      - name: newsSection
-        label: Sekcja aktualności
+      - name: teams
+        label: Lista zespołów
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            label: Nazwa
+            type: string
+          - name: coach
+            label: Trener
+            type: string
+          - name: logo
+            label: Logo zespołu
+            description: "Opcjonalne. Wybierz znak zespołu na białe tło."
+            type: image
+          - name: icon
+            label: Ikona
+            description: "Nazwa ikony z mapy w 'components/icon.tsx'."
+            type: string
+      - name: clubSection
+        localized: true
+        required: true
+        label: Z życia klubu
+        description: "Po polsku pod nagłówkiem widać trzy najnowsze wpisy. Po angielsku zamiast wpisów pokaż opis klubu i zdjęcie. Zaznacz język w linku do polskich aktualności."
         type: object
         fields:
           - name: eyebrow
@@ -344,6 +380,15 @@ content:
             type: string
           - name: title
             label: Tytuł
+            type: string
+          - name: description
+            label: Opis klubu
+            type: text
+          - name: image
+            label: Zdjęcie zespołu
+            type: image
+          - name: imageAlt
+            label: Opis zdjęcia dla czytników ekranu
             type: string
           - name: ctaLabel
             label: Etykieta przycisku
@@ -353,8 +398,10 @@ content:
             description: "Link do archiwum aktualności, np. '/news/'."
             type: string
       - name: eventHighlight
+        localized: true
+        required: true
         label: Zawody ICCK
-        description: "Tytuł, daty i adres hali pochodzą z polskiej wersji najnowszej edycji w sekcji Mistrzostwa. Tam też ustawisz linki do strony zawodów, zgłoszeń i wersji angielskiej."
+        description: "Tytuł, daty i adres hali pochodzą z najnowszej edycji w sekcji Mistrzostwa. Tam też ustawisz linki do strony zawodów i zgłoszeń dla każdego języka."
         type: object
         fields:
           - name: infoLabel
@@ -366,13 +413,11 @@ content:
             type: string
           - name: englishLabel
             label: Etykieta wersji angielskiej
-            description: "Tekst widoczny też w menu i stopce."
-            type: string
-          - name: englishRegistrationLabel
-            label: Etykieta zasad zgłaszania drużyn po angielsku
-            description: "Odnośnik w menu dla drużyn zagranicznych."
+            description: "Dodatkowy link do angielskiej strony zawodów w polskiej wersji witryny. Wypełnij tylko w PL."
             type: string
       - name: videoHighlight
+        localized: true
+        required: true
         label: Wyróżnione wideo
         type: object
         fields:
@@ -392,18 +437,22 @@ content:
             label: Link przycisku
             description: "Link do podstrony z filmami, np. '/filmy/'."
             type: string
-          - name: youtubeId
-            label: ID YouTube
-            description: "Podaj tylko ID filmu z kanału klubu, np. 'BnQwIy1CGLU'."
-            type: string
+      - name: youtubeId
+        label: ID YouTube
+        description: "Podaj tylko ID filmu z kanału klubu, np. 'BnQwIy1CGLU'."
+        type: string
       - name: ctaBand
         label: Kontakt w sprawie treningów
         type: object
         fields:
           - name: title
+            localized: true
+            required: true
             label: Tytuł
             type: string
           - name: description
+            localized: true
+            required: true
             label: Opis
             type: text
           - name: primaryCta
@@ -411,6 +460,8 @@ content:
             type: object
             fields:
               - name: label
+                localized: true
+                required: true
                 label: Etykieta
                 type: string
               - name: href
@@ -422,6 +473,8 @@ content:
             type: object
             fields:
               - name: label
+                localized: true
+                required: true
                 label: Etykieta
                 type: string
               - name: href
@@ -429,8 +482,10 @@ content:
                 description: "Wpisz adres z prefiksem mailto: lub tel: albo ścieżkę do podstrony."
                 type: string
       - name: sponsorsSection
+        localized: true
+        required: true
         label: Sekcja sponsorów
-        description: "Treść sekcji oraz kolejność sponsorów na stronie głównej."
+        description: "Nagłówek sekcji. Lista sponsorów jest wspólna dla obu języków."
         type: object
         fields:
           - name: eyebrow
@@ -439,28 +494,30 @@ content:
           - name: title
             label: Tytuł
             type: string
-          - name: sponsors
-            label: Lista sponsorów
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.name}"
-            fields:
-              - name: name
-                label: Nazwa
-                type: string
-              - name: logo
-                label: Logo
-                description: "Opcjonalne logo sponsora. Jeśli pole zostanie puste, pokaże się placeholder z nazwą."
-                type: image
-                options:
-                  rename: random
-              - name: href
-                label: Link do strony
-                description: "Opcjonalny pełny adres strony sponsora, np. 'https://example.com'. Link otworzy się w nowej karcie."
-                type: string
+      - name: sponsors
+        label: Lista sponsorów
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            label: Nazwa
+            type: string
+          - name: logo
+            label: Logo
+            description: "Opcjonalne logo sponsora. Jeśli pole zostanie puste, pokaże się placeholder z nazwą."
+            type: image
+            options:
+              rename: random
+          - name: href
+            label: Link do strony
+            description: "Opcjonalny pełny adres strony sponsora, np. 'https://example.com'. Link otworzy się w nowej karcie."
+            type: string
       - name: fundingSummarySection
+        localized: true
+        required: true
         label: Sekcja podsumowania finansowania
         type: object
         fields:
@@ -481,7 +538,7 @@ content:
             description: "Link do strony finansowania, np. '/finansowanie/'."
             type: string
   - name: news_posts
-    label: Wpisy aktualności
+    label: Wpisy aktualności (tylko PL)
     type: collection
     path: content/news
     exclude:
@@ -521,71 +578,67 @@ content:
     path: content/championship
     filename: "{slug}.md"
     view:
-      fields: [ slug, pl.subtitle, pl.dateStart ]
+      fields: [ slug, details.subtitle, dateStart ]
       primary: slug
-      sort: [ pl.dateStart, slug ]
+      sort: [ dateStart, slug ]
       default:
-        sort: pl.dateStart
+        sort: dateStart
         order: desc
+    i18n:
+      scheme: fields
     fields:
       - name: slug
         label: Slug (nazwa URL)
         description: "Adres strony i nazwa pliku, np. 'championship-2026'. Używaj małych liter, cyfr i myślników."
         type: string
         pattern: "^[a-z0-9-]+$"
-      - name: redirectUrl
-        label: Przekierowanie na stronę wydarzenia
-        description: "Adres HTTPS strony zawodów. Zostaw puste, aby pokazać tę edycję na stronie klubu. W archiwum pomijamy odnośniki prowadzące pod ten sam adres co najnowsza edycja."
+      - name: dateStart
+        label: Data rozpoczęcia
+        description: "Wybierz pierwszy dzień wydarzenia z kalendarza."
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: dateEnd
+        label: Data zakończenia
+        description: "Wybierz ostatni dzień wydarzenia z kalendarza."
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: videoUrl
+        label: Wideorelacja (YouTube)
+        description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
         type: string
-        pattern: "^(https://.+)?$"
-      - name: registrationUrl
-        label: Zasady zgłaszania drużyn
-        description: "Adres HTTPS instrukcji dla drużyn, inny niż strona główna zawodów. Zostaw puste, jeśli organizator ich nie ogłosił."
-        type: string
-        pattern: "^(https://.+)?$"
-      - name: englishUrl
-        label: Strona zawodów po angielsku
-        description: "Adres HTTPS angielskiej strony zewnętrznej przy przekierowaniu. Dla edycji na stronie klubu wersja EN powstaje automatycznie pod adresem zakończonym na /en/."
-        type: string
-        pattern: "^(https://.+)?$"
-      - name: englishRegistrationUrl
-        label: Zasady zgłaszania drużyn po angielsku
-        description: "Opcjonalny adres HTTPS z instrukcją dla zagranicznych drużyn."
-        type: string
-        pattern: "^(https://.+)?$"
-      - name: pl
-        label: Wersja PL
+      - name: details
+        label: Informacje o zawodach
         type: object
+        localized: true
+        required: true
+        description: "Przełącz język, żeby uzupełnić drugą wersję. Slug, daty i film są wspólne dla obu wersji."
         fields:
+          - name: redirectUrl
+            label: Przekierowanie na stronę wydarzenia
+            description: "Adres HTTPS strony zawodów w wybranym języku. Zostaw puste, aby pokazać tę edycję na stronie klubu. W archiwum pomijamy odnośniki prowadzące pod ten sam adres co najnowsza edycja."
+            type: string
+            pattern: "^(https://.+)?$"
+          - name: registrationUrl
+            label: Zasady zgłaszania drużyn
+            description: "Adres HTTPS instrukcji dla drużyn, inny niż strona główna zawodów. Zostaw puste, jeśli organizator ich nie ogłosił."
+            type: string
+            pattern: "^(https://.+)?$"
           - name: eyebrow
             label: Nadtytuł
             type: string
           - name: title
             label: Tytuł
             type: string
+            required: true
           - name: subtitle
             label: Podtytuł
             type: string
-          - name: dateStart
-            label: Data rozpoczęcia
-            description: "Wybierz pierwszy dzień wydarzenia z kalendarza."
-            type: date
-            default: ""
-            options:
-              format: yyyy-MM-dd
-          - name: dateEnd
-            label: Data zakończenia
-            description: "Wybierz ostatni dzień wydarzenia z kalendarza."
-            type: date
-            default: ""
-            options:
-              format: yyyy-MM-dd
           - name: location
             label: Lokalizacja
-            type: string
-          - name: videoUrl
-            label: Wideorelacja (YouTube)
-            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
             type: string
           - name: ctas
             label: Przyciski CTA
@@ -722,176 +775,8 @@ content:
             label: Dodatkowa treść
             type: rich-text
 
-      - name: en
-        label: Wersja EN
-        type: object
-        fields:
-          - name: eyebrow
-            label: Nadtytuł
-            type: string
-          - name: title
-            label: Tytuł
-            type: string
-          - name: subtitle
-            label: Podtytuł
-            type: string
-          - name: dateStart
-            label: Data rozpoczęcia
-            description: "Wybierz pierwszy dzień wydarzenia z kalendarza."
-            type: date
-            default: ""
-            options:
-              format: yyyy-MM-dd
-          - name: dateEnd
-            label: Data zakończenia
-            description: "Wybierz ostatni dzień wydarzenia z kalendarza."
-            type: date
-            default: ""
-            options:
-              format: yyyy-MM-dd
-          - name: location
-            label: Lokalizacja
-            type: string
-          - name: videoUrl
-            label: Wideorelacja (YouTube)
-            description: "Wklej link do filmu na YouTube. Jeśli brakuje filmu w obu językach, najnowsza edycja zapowiada relację, a w archiwum sekcja jest ukryta."
-            type: string
-          - name: ctas
-            label: Przyciski CTA
-            description: "Przyciski widoczne na górze strony wydarzenia."
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.label}"
-            fields:
-              - name: label
-                label: Etykieta
-                type: string
-              - name: href
-                label: Link
-                description: "Allowed: section link (e.g. '#files'), internal ('/.../') or external ('https://...')."
-                type: string
-              - name: variant
-                label: Wariant
-                type: select
-                options:
-                  values: [ primary, secondary ]
-          - name: sidebarHelp
-            label: Pomoc boczna (opcjonalna)
-            type: object
-            fields:
-              - name: title
-                label: Tytuł
-                type: string
-              - name: description
-                label: Opis
-                type: text
-              - name: ctaLabel
-                label: Etykieta przycisku
-                type: string
-              - name: ctaHref
-                label: Link przycisku
-                type: string
-          - name: sections
-            label: Sekcje (stały układ)
-            description: "Sekcje są stałe (jak w edycji 2026): opis, pliki, miejsce. Nie można zmieniać ich kolejności."
-            type: object
-            fields:
-              - name: description
-                label: "Sekcja: Opis wydarzenia"
-                type: object
-                fields:
-                  - name: title
-                    label: Tytuł
-                    type: string
-                  - name: icon
-                    label: Ikona
-                    description: "Icon name from 'components/icon.tsx'."
-                    type: string
-                  - name: body
-                    label: Treść sekcji
-                    type: rich-text
-              - name: files
-                label: "Sekcja: Pliki i dokumenty"
-                type: object
-                fields:
-                  - name: title
-                    label: Tytuł
-                    type: string
-                  - name: icon
-                    label: Ikona
-                    description: "Icon name from 'components/icon.tsx'."
-                    type: string
-                  - name: body
-                    label: Treść sekcji
-                    type: rich-text
-                  - name: cards
-                    label: Karty
-                    description: "Każda karta może prowadzić do wgranego pliku albo zewnętrznego linku."
-                    type: object
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{fields.title}"
-                    fields:
-                      - name: title
-                        label: Tytuł
-                        type: string
-                      - name: description
-                        label: Opis
-                        type: text
-                      - name: file
-                        label: Plik
-                        description: "Upload regulations and other documents via PagesCMS media. Files are stored under 'public/uploads/championship'."
-                        type: file
-                        options:
-                          path: championship
-                          categories: [ document, compressed ]
-                          rename: random
-                      - name: href
-                        label: Link (opcjonalny)
-                        description: "Optional fallback for an external URL. If both file and link are set, file is used."
-                        type: string
-                      - name: meta
-                        label: Dodatkowa informacja
-                        type: string
-                      - name: icon
-                        label: Ikona
-                        type: string
-              - name: venue
-                label: "Sekcja: Miejsce"
-                type: object
-                fields:
-                  - name: title
-                    label: Tytuł
-                    type: string
-                  - name: icon
-                    label: Ikona
-                    description: "Icon name from 'components/icon.tsx'."
-                    type: string
-                  - name: body
-                    label: Treść sekcji
-                    type: rich-text
-                  - name: mapEmbed
-                    label: Osadzenie mapy
-                    description: "Embed URL for map (iframe src)."
-                    type: string
-                  - name: address
-                    label: Adres
-                    description: "Full address shown above map (with copy button)."
-                    type: string
-                  - name: image
-                    label: Obraz
-                    description: "Optional section image."
-                    type: image
-                    options:
-                      rename: random
-          - name: richText
-            label: Dodatkowa treść
-            type: rich-text
   - name: association_pages
-    label: Strony stowarzyszenia
+    label: Strony stowarzyszenia (tylko PL)
     type: collection
     path: content/stowarzyszenie
     description: "Stałe podstrony informacyjne widoczne w sekcji stowarzyszenia."
@@ -918,7 +803,7 @@ content:
         pattern: "^[a-z0-9-]*$"
 
   - name: other_pages
-    label: Pozostałe strony
+    label: Pozostałe strony (tylko PL)
     type: collection
     path: content/pozostale
     description: "Dodatkowe podstrony informacyjne poza aktualnościami i mistrzostwami."
@@ -949,17 +834,25 @@ content:
     type: file
     path: content/marka.md
     description: "Opis marki, pliki do pobrania i podstawowe wytyczne wizualne."
+    i18n:
+      scheme: fields
     fields:
       - name: eyebrow
         label: Nadtytuł
         type: string
       - name: title
+        localized: true
+        required: true
         label: Tytuł
         type: string
       - name: description
+        localized: true
+        required: true
         label: Opis
         type: text
       - name: paletteIntro
+        localized: true
+        required: true
         label: Zastosowanie kolorów
         type: object
         fields:
@@ -978,6 +871,8 @@ content:
             summary: "{fields.name}"
         fields:
           - name: name
+            localized: true
+            required: true
             label: Nazwa
             type: string
           - name: hex
@@ -993,9 +888,13 @@ content:
         type: object
         fields:
           - name: title
+            localized: true
+            required: true
             label: Tytuł
             type: string
           - name: description
+            localized: true
+            required: true
             label: Opis
             type: text
           - name: headingFont
@@ -1007,6 +906,8 @@ content:
             description: "Nazwa fontu używana w treści."
             type: string
       - name: guidelines
+        localized: true
+        required: true
         label: Wytyczne
         type: object
         fields:

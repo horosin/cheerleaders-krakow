@@ -2,6 +2,7 @@ import { NavigationMenu } from "radix-ui"
 
 import { Icon } from "@/components/icon"
 import type { NavItemChild } from "@/lib/content/types"
+import { routes, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const recentYears = 5
@@ -10,7 +11,7 @@ type Props = {
   editions: NavItemChild[]
   menu?: "desktop" | "mobile"
   pathname?: string
-  language?: "pl" | "en"
+  language: Locale
   onNavigate?: () => void
 }
 
@@ -27,25 +28,21 @@ export function ChampionshipArchive({ editions, menu, pathname, language, onNavi
   if (!editions.length) return null
 
   const years = menu ? editions.slice(0, recentYears) : editions
-  const onArchivePage = editions.some(({ href, englishUrl }) => href === pathname || (pathname && englishUrl === pathname))
-  const bilingual = menu || !language
+  const onArchivePage = editions.some(({ href }) => href === pathname)
 
   return (
     <div className={cn(!menu && "mx-auto w-full max-w-sm")}>
       <p className="text-sm font-semibold text-muted-foreground">
-        {(bilingual || language === "pl") && <span lang="pl">Poprzednie edycje</span>}
-        {bilingual && <span aria-hidden="true"> / </span>}
-        {(bilingual || language === "en") && <span lang="en">Past editions</span>}
+        {language === "pl" ? "Poprzednie edycje" : "Past editions"}
       </p>
       <div className={cn("-mx-2 mt-1 grid grid-cols-5 gap-1", menu && "max-w-68")}>
-        {years.map(({ label, href, englishUrl }) => {
-          const url = language === "en" && englishUrl ? englishUrl : href
-          const current = pathname === url
+        {years.map(({ label, href }) => {
+          const current = pathname === href
           return (
             <ArchiveLink
               key={href}
               menu={menu}
-              href={url}
+              href={href}
               aria-label={`ICCK ${label}`}
               aria-current={current ? "page" : undefined}
               onClick={onNavigate}
@@ -62,11 +59,11 @@ export function ChampionshipArchive({ editions, menu, pathname, language, onNavi
       {menu && editions.length > recentYears && (
         <ArchiveLink
           menu={menu}
-          href={onArchivePage ? "#archiwum-zawodow" : "/#archiwum-zawodow"}
+          href={onArchivePage ? "#archiwum-zawodow" : `${routes.home[language]}#archiwum-zawodow`}
           onClick={onNavigate}
           className="text-link text-sm"
         >
-          <span>Całe archiwum / <span lang="en">Full archive</span></span>
+          {language === "pl" ? "Całe archiwum" : "Full archive"}
           <Icon name="arrow_forward" className="size-4" />
         </ArchiveLink>
       )}

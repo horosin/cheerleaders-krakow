@@ -1,33 +1,18 @@
-import type { Metadata } from "next"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/dm-sans/wght-italic.css"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GoogleAnalytics } from "@/components/google-analytics"
-import {
-  getChampionshipOverview,
-  getPozostalePages,
-  getSiteConfig,
-} from "@/lib/content"
+import { getChampionshipOverview, getPozostalePages, getSiteConfig } from "@/lib/content"
+import { routes, type Locale } from "@/lib/i18n"
 
-export const metadata: Metadata = {
-  title: "Cheerleaders Kraków",
-  description:
-    "Elegancja, pasja i przyjaźń. Cheerleaders Kraków to stowarzyszenie cheerleadingu w Krakowie.",
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const site = getSiteConfig()
-  const pozostalePages = getPozostalePages()
-  const championship = getChampionshipOverview()
-  const resolvedNav = site.nav.map((item) => {
+export function SiteLayout({ children, lang }: { children: React.ReactNode; lang: Locale }) {
+  const site = getSiteConfig(lang)
+  const championship = getChampionshipOverview(lang)
+  const nav = site.nav.map((item) => {
     if (item.autoChildren === "pozostale") {
-      const dynamicChildren = pozostalePages.map((page) => ({
+      const dynamicChildren = getPozostalePages().map((page) => ({
         label: page.navLabel ?? page.title,
         href: `/pozostale/${page.slug}/`,
       }))
@@ -37,8 +22,7 @@ export default function RootLayout({
       }
     }
     if (item.autoChildren === "championship" && championship) {
-      const { year, href, infoLabel, registration, english, englishRegistration, archive } = championship
-      const otherLinks = item.children ?? []
+      const { year, href, registration, english, englishRegistration, archive } = championship
       return {
         ...item,
         year,
@@ -47,17 +31,8 @@ export default function RootLayout({
           ...(registration ? [registration] : []),
           ...(english ? [english] : []),
           ...(englishRegistration ? [englishRegistration] : []),
-          ...otherLinks,
+          ...(item.children ?? []),
         ],
-        englishMenu: english ? {
-          href: english.href,
-          children: [
-            ...(englishRegistration ? [englishRegistration] : []),
-            { label: infoLabel, href },
-            ...(registration ? [registration] : []),
-            ...otherLinks,
-          ],
-        } : undefined,
         archive,
       }
     }
@@ -66,8 +41,8 @@ export default function RootLayout({
   const footerColumns = (site.footerColumns ?? []).map((column) => ({
     ...column,
     links: column.links?.flatMap((link) => {
-      if (link.href === "/#archiwum-zawodow" && !championship?.archive.length) return []
-      if (link.href !== "/championship/" || !championship) return [link]
+      if (link.href === `${routes.home[lang]}#archiwum-zawodow` && !championship?.archive.length) return []
+      if (link.href !== routes.championship[lang] || !championship) return [link]
       const { year, href, registration, english } = championship
       return [
         { label: year ? `${link.label} ${year}` : link.label, href },
@@ -76,14 +51,14 @@ export default function RootLayout({
       ]
     }),
   }))
-  const resolvedSite = { ...site, nav: resolvedNav, footerColumns }
+
   return (
-    <html lang="pl">
+    <html lang={lang}>
       <body className="min-h-screen font-sans antialiased selection:bg-primary selection:text-primary-foreground">
         <GoogleAnalytics />
-        <SiteHeader site={resolvedSite} />
+        <SiteHeader lang={lang} site={{ ...site, nav }} />
         {children}
-        <SiteFooter site={resolvedSite} />
+        <SiteFooter lang={lang} site={{ ...site, footerColumns }} />
       </body>
     </html>
   )

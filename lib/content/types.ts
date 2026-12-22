@@ -1,3 +1,5 @@
+import type { Locale, Localized } from "@/lib/i18n"
+
 export type NavItem = {
   label: string
   href?: string
@@ -6,14 +8,12 @@ export type NavItem = {
   autoChildren?: string
   archive?: NavItemChild[]
   year?: number | null
-  englishMenu?: { href: string; children: NavItemChild[] }
 }
 
 export type NavItemChild = {
   label: string
   href: string
-  englishUrl?: string
-  lang?: "en"
+  lang?: Locale
 }
 
 export type SiteConfig = {
@@ -21,10 +21,7 @@ export type SiteConfig = {
   logo?: string
   tagline?: string
   nav: NavItem[]
-  cta?: {
-    label: string
-    href: string
-  }
+  cta?: ButtonLink
   footerColumns: Array<{
     title: string
     links?: NavItemChild[]
@@ -34,66 +31,74 @@ export type SiteConfig = {
     phone: string
     addressLines: string[]
   }
-  socials: Array<{ label: string; href: string }>
+  socials: ButtonLink[]
   legal: {
     copyright: string
   }
-  newsIndex?: NewsIndex
-  fundingIndex?: FundingIndex
-  videosIndex?: VideoIndex
 }
 
-export type HomePage = {
-  hero: {
+// These types mirror the localization boundaries in .pages.yml.
+type ButtonLink = { label: string; href: string }
+type SharedLink = { label: Localized<string>; href: string }
+type Heading = { eyebrow: string; title: string }
+type Highlight = Heading & { description: string; ctaLabel: string; ctaHref: string }
+
+export type SiteFile = {
+  title: string
+  logo?: string
+  tagline?: Localized<string>
+  nav: Localized<NavItem[]>
+  cta?: Localized<ButtonLink>
+  footerColumns: Localized<SiteConfig["footerColumns"]>
+  contact: {
+    email: string
+    phone: string
+    addressLines?: Localized<string[]>
+  }
+  socials: ButtonLink[]
+  legal?: { copyright?: Localized<string> }
+  newsIndex?: NewsIndex
+  fundingIndex?: FundingIndex
+  videosIndex?: {
+    eyebrow: Localized<string>
+    title: Localized<string>
+    description: Localized<string>
+    videos?: VideoEntry[]
+  }
+}
+
+export type HomeFile = {
+  hero: Localized<{
     title: string
     subtitle: string
-    primaryCta: { label: string; href: string }
-    secondaryCta: { label: string; href: string }
-  }
-  teamsSection: {
-    eyebrow: string
-    title: string
-    subtitle?: string
-    teams: Team[]
-  }
-  newsSection: {
-    eyebrow: string
-    title: string
+    primaryCta: ButtonLink
+    secondaryCta: ButtonLink
+  }>
+  teamsSection: Localized<Heading & { subtitle?: string }>
+  teams: Team[]
+  clubSection: Localized<Heading & {
+    description?: string
+    image?: string
+    imageAlt?: string
     ctaLabel: string
     ctaHref: string
-  }
-  eventHighlight: {
+  }>
+  eventHighlight: Localized<{
     infoLabel: string
     registrationLabel: string
-    englishLabel: string
-    englishRegistrationLabel: string
-  }
-  videoHighlight: {
-    eyebrow: string
-    title: string
-    description: string
-    ctaLabel: string
-    ctaHref: string
-    youtubeId: string
-  }
+    englishLabel?: string
+  }>
+  videoHighlight: Localized<Highlight>
+  youtubeId: string
   ctaBand: {
-    title: string
-    description: string
-    primaryCta: { label: string; href: string }
-    secondaryCta: { label: string; href: string }
+    title: Localized<string>
+    description: Localized<string>
+    primaryCta: SharedLink
+    secondaryCta: SharedLink
   }
-  sponsorsSection: {
-    eyebrow: string
-    title: string
-    sponsors: Sponsor[]
-  }
-  fundingSummarySection: {
-    eyebrow: string
-    title: string
-    description: string
-    ctaLabel: string
-    ctaHref: string
-  }
+  sponsorsSection: Localized<Heading>
+  sponsors: Sponsor[]
+  fundingSummarySection: Localized<Highlight>
 }
 
 export type Team = {
@@ -162,17 +167,10 @@ export type ChampionshipSection = {
   image?: string
 }
 
-export type VideoIndex = {
-  eyebrow: string
-  title: string
-  description: string
-  videos: VideoEntry[]
-}
-
-export type VideoEntry = {
-  title: string
+type VideoEntry = {
+  title?: Partial<Localized<string>>
   date: string
-  category: string
+  category?: Partial<Localized<string>>
   thumbnail: string
   youtubeId: string
   order: number
@@ -196,25 +194,21 @@ export type FundingGrant = {
   icon: string
 }
 
-export type BrandPage = {
+type Description = { title: string; description: string }
+
+export type BrandFile = {
   eyebrow: string
-  title: string
-  description: string
-  paletteIntro: {
-    title: string
-    description: string
-  }
-  palette: Array<{ name: string; hex: string; rgb: string }>
+  title: Localized<string>
+  description: Localized<string>
+  paletteIntro: Localized<Description>
+  palette: Array<{ name: Localized<string>; hex: string; rgb: string }>
   typography: {
-    title: string
-    description: string
+    title: Localized<string>
+    description: Localized<string>
     headingFont: string
     bodyFont: string
   }
-  guidelines: {
-    title: string
-    description: string
-  }
+  guidelines: Localized<Description>
 }
 
 export type SimplePage = {

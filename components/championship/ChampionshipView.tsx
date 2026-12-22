@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import type { ChampionshipPage, ChampionshipSection, NavItemChild } from "@/lib/content/types"
+import { routes, type Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/button"
@@ -18,11 +19,10 @@ type ChampionshipPageView = ChampionshipPage & {
 }
 
 type ChampionshipViewProps = {
-  slug: string
-  lang: "pl" | "en"
+  lang: Locale
   page: ChampionshipPageView
   sections: SectionView[]
-  currentEdition: { label: string; href: string; englishUrl?: string } | null
+  currentEdition: NavItemChild | null
   archive: NavItemChild[]
 }
 
@@ -54,22 +54,20 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
   }
 }
 
-export function ChampionshipView({ slug, lang, page, sections, currentEdition, archive }: ChampionshipViewProps) {
+export function ChampionshipView({ lang, page, sections, currentEdition, archive }: ChampionshipViewProps) {
   const pathname = usePathname()
   const [copiedAddressSection, setCopiedAddressSection] = React.useState<
     string | null
   >(null)
   const ctas = page.ctas ?? []
   const archiveLabel = lang === "pl" ? "Poprzednie edycje" : "Past editions"
-  const activeYear = archive.find(({ href, englishUrl }) => href === pathname || englishUrl === pathname)?.label
+  const activeYear = archive.find(({ href }) => href === pathname)?.label
   const moreLabel = lang === "pl" ? "Więcej" : "More"
   const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
   const videoUnavailableLabel = currentEdition
     ? (lang === "pl" ? "W archiwum tej edycji nie ma nagrania." : "No video is available in this edition’s archive.")
     : (lang === "pl" ? "Wideorelacja będzie dostępna wkrótce." : "Video coverage will be available soon.")
-  const currentHref = lang === "en" && currentEdition?.englishUrl
-    ? currentEdition.englishUrl
-    : currentEdition?.href
+  const currentHref = currentEdition?.href
   const openOnYoutubeLabel =
     lang === "pl" ? "Otwórz na YouTube" : "Open on YouTube"
   const addressLabel = lang === "pl" ? "Adres" : "Address"
@@ -121,29 +119,6 @@ export function ChampionshipView({ slug, lang, page, sections, currentEdition, a
       <section className="relative isolate overflow-hidden bg-background-soft">
         <IntroRibbon />
         <div className="site-wrap section-pad flex flex-col items-center gap-6 text-center">
-          <div
-            className="inline-flex rounded-full border bg-white p-1"
-            role="group"
-            aria-label={lang === "pl" ? "Język" : "Language"}
-          >
-            {(["pl", "en"] as const).map((code) => (
-              <Button
-                key={code}
-                asChild
-                variant={code === lang ? "default" : "ghost"}
-                className="px-5 uppercase"
-              >
-                <a
-                  href={code === "en" ? `/${slug}/en/` : `/${slug}/`}
-                  lang={code}
-                  hrefLang={code}
-                  aria-current={lang === code ? "page" : undefined}
-                >
-                  {code.toUpperCase()}
-                </a>
-              </Button>
-            ))}
-          </div>
           {page.eyebrow !== page.title && (
             <p className="eyebrow">{page.eyebrow}</p>
           )}
@@ -161,10 +136,12 @@ export function ChampionshipView({ slug, lang, page, sections, currentEdition, a
                   {page.dateLabel}
                 </span>
               )}
-              <span className="flex items-center gap-2">
-                <Icon name="location_on" className="size-5 text-primary" />
-                {page.location}
-              </span>
+              {page.location && (
+                <span className="flex items-center gap-2">
+                  <Icon name="location_on" className="size-5 text-primary" />
+                  {page.location}
+                </span>
+              )}
             </div>
           )}
           {(currentEdition || ctas.length > 0) && (
@@ -244,7 +221,7 @@ export function ChampionshipView({ slug, lang, page, sections, currentEdition, a
               aria-label={lang === "pl" ? "Ścieżka nawigacji" : "Breadcrumb"}
               className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wider text-muted-foreground"
             >
-              <Link className="flex min-h-11 items-center hover:text-primary" href="/">
+              <Link className="flex min-h-11 items-center hover:text-primary" href={routes.home[lang]}>
                 {lang === "pl" ? "Strona główna" : "Home"}
               </Link>
               <Icon name="arrow_forward" className="size-3 text-muted-foreground" />
