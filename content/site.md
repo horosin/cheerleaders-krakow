@@ -76,7 +76,7 @@ newsIndex:
   eyebrow: Z życia klubu
   title: Aktualności
   description: Tu znajdziesz wyniki naszych zespołów i duetów, podsumowania
-    sezonów i ogłoszenia o naborach. O wolne miejsca zapytaj nas bezpośrednio.
+    sezonów i ogłoszenia o naborach.
 fundingIndex:
   eyebrow: Finansowanie publiczne
   title: Programy i dotacje
