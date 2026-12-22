@@ -1,0 +1,26 @@
+<svg viewBox="0 0 430 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="r-inside" x1="170" y1="391" x2="289" y2="-33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ed145a"/>
+      <stop offset=".17" stop-color="#ae0037"/>
+      <stop offset=".41" stop-color="#990238"/>
+      <stop offset=".65" stop-color="#f92964"/>
+      <stop offset="1" stop-color="#ff8e88"/>
+    </linearGradient>
+    <linearGradient id="r-outside" x1="165" y1="387" x2="434" y2="77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ed145a"/>
+      <stop offset=".24" stop-color="#d6004e"/>
+      <stop offset=".59" stop-color="#fc316d"/>
+      <stop offset="1" stop-color="#ff7391"/>
+    </linearGradient>
+    <linearGradient id="r-coral" x1="133" y1="84" x2="364" y2="511" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb193"/>
+      <stop offset=".75" stop-color="#ff8072"/>
+      <stop offset="1" stop-color="#ffb58a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#r-coral)" d="M166-21C341 116 116 336 463 489L463 428C184 330 346 91 166-21Z"/>
+  <path fill="url(#r-inside)" d="M8-31C190 52 345 133 301 270C278 341 202 406 158 389C224 438 327 357 358 227C390 94 310 13 218-41Z"/>
+  <path fill="url(#r-outside)" d="M158 389C94 342 272 171 458 98L457 4C236 114 57 350 158 389Z"/>
+  <path fill="none" stroke="#ff7093" stroke-width="1.4" d="M458 133C289 194 83 389 193 420C278 444 407 313 460 185"/>
+</svg>

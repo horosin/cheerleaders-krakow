@@ -1,4 +1,3 @@
-import { IntroRibbon } from "@/components/club-ribbon"
 import { cn } from "@/lib/utils"
 
 type HeadingProps = {
@@ -31,41 +30,40 @@ export function PageIntro({
   title,
   description,
   image,
+  imageAlt,
   compact = false,
-}: HeadingProps & { image?: string; compact?: boolean }) {
+}: HeadingProps & { image?: string; imageAlt?: string; compact?: boolean }) {
   return (
-    <section className="relative isolate overflow-hidden bg-background-soft">
-      {image ? (
-        <img
-          src={image}
-          alt=""
-          className="absolute inset-0 -z-10 size-full object-cover opacity-15"
-        />
-      ) : (
-        <IntroRibbon />
-      )}
-      <div className={cn("site-wrap text-center", compact ? "py-12 lg:py-16" : "py-16 lg:py-20")}>
-        {eyebrow && eyebrow !== title && (
-          <p className={cn("eyebrow mb-4", image && "text-primary-hover")}>{eyebrow}</p>
-        )}
-        <h1
-          className={cn(
-            "page-title mx-auto lg:w-[74vw]",
-            compact ? "max-w-4xl text-[clamp(2rem,4.25vw,3.5rem)] leading-[1.1]" : "max-w-5xl"
-          )}
-        >
-          {title}
-        </h1>
-        {description && (
-          <p
-            className={cn(
-              "mx-auto max-w-2xl leading-relaxed text-balance",
-              !image && "text-muted-foreground",
+    <section className={cn("ribbon-panel", image && "with-image")}>
+      <div className={cn(
+        "site-wrap flex flex-col items-center text-center",
+        compact ? "py-12 lg:py-16" : "py-14 lg:py-20",
+        image && "gap-8 md:flex-row md:justify-between md:gap-12 md:text-left"
+      )}>
+        <div className={cn(!image && "md:max-w-[76%]")}>
+          {eyebrow && eyebrow !== title && <p className="eyebrow mb-4">{eyebrow}</p>}
+          <h1 className={cn(
+            "page-title",
+            compact && "text-[clamp(2rem,4.25vw,3.5rem)] leading-[1.1]"
+          )}>
+            {title}
+          </h1>
+          {description && (
+            <p className={cn(
+              "max-w-2xl leading-relaxed text-balance text-muted-foreground",
+              !image && "mx-auto",
               compact ? "mt-4 md:text-lg" : "mt-5 text-lg"
-            )}
-          >
-            {description}
-          </p>
+            )}>
+              {description}
+            </p>
+          )}
+        </div>
+        {image && (
+          <img
+            src={image}
+            alt={imageAlt ?? ""}
+            className="aspect-[3/2] w-full shrink-0 rounded-xl object-cover object-[50%_39%] md:w-2/5"
+          />
         )}
       </div>
     </section>

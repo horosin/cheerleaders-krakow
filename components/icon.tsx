@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   BadgeCheck,
   Building,
@@ -40,7 +41,7 @@ import {
   ShieldCheck,
   Shirt,
   ShoppingBag,
-  Sparkles,
+  FileText,
   Star,
   Stars,
   Theater,
@@ -50,6 +51,7 @@ import {
 const iconMap: Record<string, LucideIcon> = {
   arrow_back: ArrowLeft,
   arrow_forward: ArrowRight,
+  arrow_upward: ArrowUp,
   arrow_downward: ArrowDown,
   arrow_outward: ArrowUpRight,
   badge: BadgeCheck,
@@ -76,6 +78,7 @@ const iconMap: Record<string, LucideIcon> = {
   menu: Menu,
   music_note: Music2,
   newsmode: Newspaper,
+  notes: FileText,
   phone: Phone,
   photo_library: Images,
   play_arrow: Play,
@@ -100,6 +103,6 @@ type IconProps = {
 } & LucideProps
 
 export function Icon({ name, ...props }: IconProps) {
-  const LucideIcon = iconMap[name] ?? Sparkles
+  const LucideIcon = iconMap[name] ?? FileText
   return <LucideIcon aria-hidden="true" {...props} />
 }

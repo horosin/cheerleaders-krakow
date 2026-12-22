@@ -1,10 +1,10 @@
 ---
 title: Podsumowanie sezonu startowego 2025/2026
 date: 2026-06-18
-excerpt: Sezon startowy 2025/2026 był dla naszych zawodników czasem intensywnej
-  pracy, sportowych wyzwań oraz wielu wartościowych doświadczeń. Nasi
-  reprezentanci brali udział zarówno w zawodach krajowych, jak i
-  międzynarodowych, godnie reprezentując klub i osiągając liczne sukcesy.
+excerpt: Dwa brązowe medale na ICCK w Krakowie i złoto w Bratysławie.
+  Sprawdź wyniki naszych zespołów i duetów z całego sezonu.
+heroImage: /uploads/championship/krakow-2026-spotlight.webp
+heroImageAlt: Zespół w czarnych strojach na oświetlonym parkiecie podczas ICCK 2026.
 ---
 Sezon startowy 2025/2026 był dla naszych zawodników czasem intensywnej pracy, sportowych wyzwań oraz wielu wartościowych doświadczeń. Nasi reprezentanci brali udział zarówno w zawodach krajowych, jak i międzynarodowych, godnie reprezentując klub i osiągając liczne sukcesy.
 

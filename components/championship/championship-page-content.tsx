@@ -8,7 +8,7 @@ import {
   getLatestChampionshipSlug,
 } from "@/lib/content"
 import { championshipPaths, dateLocales, type Locale } from "@/lib/i18n"
-import { renderMarkdown } from "@/lib/markdown"
+import { renderMarkdown, splitSectionHeading } from "@/lib/markdown"
 import { alternates } from "@/lib/site-url"
 
 export function getChampionshipParams() {
@@ -48,7 +48,7 @@ export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang:
     return (
       <main className="px-4 py-16 text-center">
         <meta httpEquiv="refresh" content={`0;url=${content.redirectUrl}`} />
-        <a className="font-semibold underline" href={content.redirectUrl}>
+        <a className="text-link" href={content.redirectUrl}>
           {content.redirectUrl}
         </a>
       </main>
@@ -56,7 +56,8 @@ export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang:
   }
 
   const { page, sections } = content
-  const richTextHtml = page.richText ? await renderMarkdown(page.richText) : ""
+  const { title: richTextTitle, body } = splitSectionHeading(page.richText)
+  const richTextHtml = body ? await renderMarkdown(body) : ""
   const renderedSections = await Promise.all(
     sections.map(async (section) => ({
       ...section,
@@ -75,6 +76,7 @@ export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang:
           dateLabel: page.dateStart
             ? formatDateRange(page.dateStart, page.dateEnd, dateLocales[lang])
             : "",
+          richTextTitle,
           richTextHtml,
         }}
         sections={renderedSections}

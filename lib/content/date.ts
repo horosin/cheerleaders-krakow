@@ -1,33 +1,21 @@
-const monthShort = [
-  "Sty",
-  "Lut",
-  "Mar",
-  "Kwi",
-  "Maj",
-  "Cze",
-  "Lip",
-  "Sie",
-  "Wrz",
-  "Paź",
-  "Lis",
-  "Gru",
-]
-
-export function getShortDateParts(dateString: string) {
+export function getPolishDateParts(dateString: string, month: "short" | "long" = "long") {
   const date = new Date(dateString)
   if (Number.isNaN(date.getTime())) {
     return null
   }
+  // Include the day so that Polish month names are inflected correctly.
+  const parts = new Intl.DateTimeFormat("pl-PL", {
+    day: "numeric", month, year: "numeric", timeZone: "UTC",
+  }).formatToParts(date)
   return {
-    iso: date.toISOString().slice(0, 10),
     day: date.getUTCDate(),
-    month: monthShort[date.getUTCMonth()],
+    month: parts.find(part => part.type === "month")?.value,
     year: date.getUTCFullYear(),
   }
 }
 
 export function formatDateShort(dateString: string) {
-  const parts = getShortDateParts(dateString)
+  const parts = getPolishDateParts(dateString, "short")
   if (!parts) {
     return dateString
   }

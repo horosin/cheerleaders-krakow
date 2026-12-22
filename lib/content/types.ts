@@ -29,6 +29,7 @@ export type SiteConfig = {
   contact: {
     email: string
     phone: string
+    mapUrl?: string
     addressLines: string[]
   }
   socials: ButtonLink[]
@@ -53,6 +54,7 @@ export type SiteFile = {
   contact: {
     email: string
     phone: string
+    mapUrl?: string
     addressLines?: Localized<string[]>
   }
   socials: ButtonLink[]
@@ -128,6 +130,7 @@ export type NewsPost = {
   category?: string
   excerpt: string
   heroImage?: string
+  heroImageAlt?: string
   body: string
 }
 

@@ -19,17 +19,9 @@ Serdecznie zapraszamy wszystkich członków.
 
 Sprawozdawczo-Wyborcze Walne Zgromadzenie Członków Stowarzyszenia Cheerleaders Kraków
 
-**** 
-
 Kraków 11.03.2022r. godzina 19:00 Sala Widowiskowa MDK Korczak os. Kalinowe 18
 
-**** 
-
-**** 
-
-++P O R Z Ą D E K   O B R A D++
-
- 
+#### Porządek obrad
 
 1.      Otwarcie obrad.
 

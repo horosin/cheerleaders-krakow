@@ -2,19 +2,19 @@ import Link from "next/link"
 
 import type { Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
-import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
-import { NewsCard, SponsorCard, TeamCard } from "@/components/cards"
+import { VideoPlayer } from "@/components/video-player"
+import { FundingCard, NewsCard, SponsorCard, TeamCard } from "@/components/cards"
 import { ChampionshipPromo } from "@/components/home/championship-promo"
 import { LogoCarousel } from "@/components/home/LogoCarousel"
 import {
-  formatDateShort,
   getAllNewsPosts,
   getChampionshipOverview,
   getFunding,
   getHomePage,
+  getVideosIndex,
 } from "@/lib/content"
 
 export function HomePage({ lang }: { lang: Locale }) {
@@ -22,6 +22,7 @@ export function HomePage({ lang }: { lang: Locale }) {
   const event = getChampionshipOverview(lang)
   const newsPosts = lang === "pl" ? getAllNewsPosts().slice(0, 3) : []
   const funding = lang === "pl" ? getFunding().slice(0, 3) : []
+  const film = getVideosIndex(lang).videos.find(video => video.youtubeId === home.youtubeId)
 
   const titleParts = home.hero.title.split(" ")
   const highlight = titleParts.pop() ?? ""
@@ -29,31 +30,23 @@ export function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <main>
-      <section className="relative isolate flex min-h-[30rem] items-center overflow-hidden bg-background-soft py-25 md:min-h-[34rem] lg:py-20">
-        <ClubRibbon
-          side="left"
-          className="-bottom-20 -left-[4%] w-[min(49vw,11.5rem)] md:-bottom-[6%] md:-left-[6%] md:w-[min(35vw,34rem)] lg:-left-[2%]"
-        />
-        <ClubRibbon
-          side="right"
-          className="-top-24 -right-[3%] w-[min(49vw,11.5rem)] md:-top-[10%] md:-right-[7%] md:w-[min(35vw,34rem)] lg:-right-[5%]"
-        />
+      <section className="ribbon-panel club-hero">
         <div className="site-wrap text-center">
           <h1 className="display-title">
             {prefix}{" "}
             <span className="block text-primary italic">{highlight}</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-lg text-lg leading-snug text-balance sm:text-xl lg:text-2xl">
+          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-snug text-balance sm:mt-7 sm:text-xl md:max-lg:max-w-sm lg:text-[21px]">
             {home.hero.subtitle}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <Button asChild size="lg" className="max-[360px]:w-48">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-4">
+            <Button asChild size="lg" className="max-[360px]:w-48 max-sm:px-3 max-sm:text-sm">
               <Link href={home.hero.primaryCta.href}>
                 {home.hero.primaryCta.label}
                 <Icon name="arrow_forward" className="size-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="max-[360px]:w-48">
+            <Button asChild size="lg" variant="outline" className="max-[360px]:w-48 max-sm:px-3 max-sm:text-sm">
               <Link href={home.hero.secondaryCta.href}>
                 {home.hero.secondaryCta.label}
                 <Icon name="arrow_downward" className="size-5" />
@@ -76,7 +69,7 @@ export function HomePage({ lang }: { lang: Locale }) {
 
       {event && <ChampionshipPromo event={event} lang={lang} />}
 
-      <section className="section-pad bg-background-soft">
+      <section className="section-pad">
         {lang === "pl" ? (
           <div className="site-wrap">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-x-3 lg:mb-8">
@@ -86,17 +79,8 @@ export function HomePage({ lang }: { lang: Locale }) {
                 <Icon name="arrow_forward" className="size-4" />
               </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 sm:max-lg:[&>article:first-child:nth-last-child(odd)]:col-span-2 lg:grid-cols-3 xl:gap-6">
-              {newsPosts.map((post) => (
-                <NewsCard
-                  key={post.slug}
-                  title={post.title}
-                  excerpt={post.excerpt}
-                  date={formatDateShort(post.date)}
-                  category={post.category}
-                  href={`/news/${post.slug}/`}
-                />
-              ))}
+            <div className="grid gap-x-6 gap-y-8 md:grid-cols-3 xl:gap-8">
+              {newsPosts.map(post => <NewsCard key={post.slug} post={post} />)}
             </div>
           </div>
         ) : (
@@ -120,7 +104,7 @@ export function HomePage({ lang }: { lang: Locale }) {
         )}
       </section>
 
-      <section className="section-pad">
+      <section className="section-pad bg-background-soft">
         <div className="site-wrap grid items-center gap-6 lg:grid-cols-[5fr_7fr] lg:gap-x-16">
           <div>
             <SectionHeading {...home.videoHighlight} />
@@ -129,15 +113,14 @@ export function HomePage({ lang }: { lang: Locale }) {
               <Icon name="arrow_forward" className="size-4" />
             </Link>
           </div>
-          <iframe
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="aspect-video w-full rounded-xl bg-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            src={`https://www.youtube.com/embed/${home.youtubeId}`}
-            title={home.videoHighlight.title}
-          />
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <VideoPlayer
+              lang={lang}
+              title={film?.title ?? home.videoHighlight.title}
+              youtubeId={home.youtubeId}
+              poster={film?.thumbnail}
+            />
+          </div>
           {!!event?.archive.length && (
             <nav
               id="archiwum-zawodow"
@@ -150,13 +133,13 @@ export function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section id="kontakt" className="section-pad bg-primary text-primary-foreground">
+      <section id="kontakt" className="ribbon-panel join-panel section-pad mt-(--edge) text-white">
         <div className="site-wrap text-center">
           <h2 className="section-title">{home.ctaBand.title}</h2>
-          <p className="mx-auto my-8 max-w-2xl text-lg leading-relaxed text-pretty">
+          <p className="mx-auto mt-5 mb-7 max-w-xl text-lg leading-relaxed text-balance">
             {home.ctaBand.description}
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="mx-auto flex flex-wrap justify-center gap-3 max-sm:max-w-xs max-sm:[&_a]:w-full">
             <Button asChild variant="inverse" size="lg">
               <Link href={home.ctaBand.primaryCta.href} hrefLang="pl">
                 {home.ctaBand.primaryCta.label}
@@ -166,6 +149,7 @@ export function HomePage({ lang }: { lang: Locale }) {
             <Button asChild size="lg" className="border-white/80 focus-visible:outline-white">
               <Link href={home.ctaBand.secondaryCta.href}>
                 {home.ctaBand.secondaryCta.label}
+                <Icon name="mail" className="size-5" />
               </Link>
             </Button>
           </div>
@@ -192,29 +176,9 @@ export function HomePage({ lang }: { lang: Locale }) {
               <Icon name="arrow_forward" className="size-4" />
             </Link>
           </div>
-          <div className="mt-9 grid gap-6 empty:hidden md:grid-cols-2 lg:grid-cols-3">
-            {funding.map((grant) => (
-              <article
-                key={`${grant.organization}-${grant.title}`}
-                className="rounded-xl bg-white p-6"
-              >
-                <div className="mb-4 flex items-center gap-4">
-                  <Icon
-                    name={grant.icon}
-                    className="size-7 shrink-0"
-                    style={{ color: grant.accentColor }}
-                  />
-                  <div>
-                    <h3 className="text-lg leading-tight font-bold tracking-tight">{grant.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{grant.organization}</p>
-                  </div>
-                </div>
-                <p className="mb-3 text-sm font-bold text-primary">
-                  {grant.period}
-                  {grant.supportAmount && ` · Wsparcie: ${grant.supportAmount}`}
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">{grant.summary}</p>
-              </article>
+          <div className="mt-10 grid gap-8 empty:hidden md:grid-cols-3">
+            {funding.map(grant => (
+              <FundingCard key={`${grant.organization}-${grant.title}`} {...grant} compact />
             ))}
           </div>
         </div>

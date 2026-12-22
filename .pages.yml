@@ -136,6 +136,9 @@ content:
             label: Telefon
             description: "Numer telefonu w formacie międzynarodowym, np. '+48 123 456 789'."
             type: string
+          - name: mapUrl
+            label: Link do miejsca treningów w Mapach Google
+            type: string
           - name: addressLines
             localized: true
             label: Linie adresu
@@ -567,10 +570,14 @@ content:
         type: text
       - name: heroImage
         label: Obraz główny
-        description: "Zdjęcie nagłówkowe wpisu. Zalecane proporcje poziome (min. 1200 px szerokości)."
+        description: "Zdjęcie w nagłówku wpisu i na liście aktualności. Wybierz poziomy kadr z najważniejszym elementem blisko środka."
         type: image
         options:
           rename: random
+      - name: heroImageAlt
+        label: Opis zdjęcia dla czytników ekranu
+        description: Uzupełnij, jeśli wpis zawiera obraz główny. Opisz krótko, kogo lub co widać na zdjęciu.
+        type: string
       - name: body
         label: Treść
         type: rich-text

@@ -1,20 +1,21 @@
 "use client"
 
-import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import type { ChampionshipPage, ChampionshipSection, NavItemChild } from "@/lib/content/types"
 import { routes, type Locale } from "@/lib/i18n"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
+import { Venue } from "@/components/championship/venue"
 import { Icon } from "@/components/icon"
+import { VideoPlayer } from "@/components/video-player"
 import { Button } from "@/components/ui/button"
-import { IntroRibbon } from "@/components/club-ribbon"
 
 type SectionView = ChampionshipSection & { bodyHtml: string }
 
 type ChampionshipPageView = ChampionshipPage & {
   dateLabel: string
+  richTextTitle?: string
   richTextHtml?: string
 }
 
@@ -26,7 +27,7 @@ type ChampionshipViewProps = {
   archive: NavItemChild[]
 }
 
-function getYouTubeEmbedUrl(videoUrl?: string) {
+function getYouTubeId(videoUrl?: string) {
   if (!videoUrl?.trim()) return null
 
   try {
@@ -47,8 +48,7 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
       }
     }
 
-    if (!videoId) return null
-    return `https://www.youtube.com/embed/${videoId}`
+    return videoId || null
   } catch {
     return null
   }
@@ -56,13 +56,11 @@ function getYouTubeEmbedUrl(videoUrl?: string) {
 
 export function ChampionshipView({ lang, page, sections, currentEdition, archive }: ChampionshipViewProps) {
   const pathname = usePathname()
-  const [copiedAddressSection, setCopiedAddressSection] = React.useState<
-    string | null
-  >(null)
   const ctas = page.ctas ?? []
+  const contentsLabel = lang === "pl" ? "Na tej stronie" : "On this page"
   const archiveLabel = lang === "pl" ? "Poprzednie edycje" : "Past editions"
   const activeYear = archive.find(({ href }) => href === pathname)?.label
-  const moreLabel = lang === "pl" ? "Więcej" : "More"
+  const moreLabel = page.richTextTitle ?? (lang === "pl" ? "Więcej" : "More")
   const videoLabel = lang === "pl" ? "Wideorelacja" : "Video report"
   const videoUnavailableLabel = currentEdition
     ? (lang === "pl" ? "W archiwum tej edycji nie ma nagrania." : "No video is available in this edition’s archive.")
@@ -70,13 +68,10 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
   const currentHref = currentEdition?.href
   const openOnYoutubeLabel =
     lang === "pl" ? "Otwórz na YouTube" : "Open on YouTube"
-  const addressLabel = lang === "pl" ? "Adres" : "Address"
-  const copyAddressLabel = lang === "pl" ? "Kopiuj adres" : "Copy address"
-  const copiedLabel = lang === "pl" ? "Skopiowano" : "Copied"
   const videoSectionId = "video-report"
   const configuredVideoUrl = page.videoUrl
-  const videoEmbedUrl = getYouTubeEmbedUrl(configuredVideoUrl)
-  const showVideo = !!videoEmbedUrl || !currentEdition
+  const youtubeId = getYouTubeId(configuredVideoUrl)
+  const showVideo = !!youtubeId || !currentEdition
 
   const navigationSections = [
     ...sections.map((section) => ({
@@ -91,40 +86,35 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
     ...(archive.length ? [{ id: "archiwum-zawodow", navLabel: archiveLabel, icon: "folder_zip" }] : []),
   ]
 
-  const copyAddress = React.useCallback(async (sectionId: string, text: string) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text)
-      } else {
-        const input = document.createElement("textarea")
-        input.value = text
-        document.body.appendChild(input)
-        input.select()
-        document.execCommand("copy")
-        document.body.removeChild(input)
-      }
-      setCopiedAddressSection(sectionId)
-      window.setTimeout(() => {
-        setCopiedAddressSection((current) =>
-          current === sectionId ? null : current
-        )
-      }, 1800)
-    } catch {
-      setCopiedAddressSection(null)
-    }
-  }, [])
+  const contents = (
+    <nav className="flex flex-col gap-1" aria-label={contentsLabel}>
+      {navigationSections.map(section => (
+        <a
+          key={section.id}
+          href={`#${section.id}`}
+          className="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold hover:bg-background-soft hover:text-primary"
+          onClick={event => {
+            const menu = event.currentTarget.closest("details")
+            if (menu) menu.open = false
+          }}
+        >
+          <Icon name={section.icon ?? "arrow_forward"} className="size-5 shrink-0 text-primary" />
+          {section.navLabel}
+        </a>
+      ))}
+    </nav>
+  )
 
   return (
     <div lang={lang}>
-      <section className="relative isolate overflow-hidden bg-background-soft">
-        <IntroRibbon />
+      <section className="ribbon-panel">
         <div className="site-wrap section-pad flex flex-col items-center gap-6 text-center">
           {page.eyebrow !== page.title && (
             <p className="eyebrow">{page.eyebrow}</p>
           )}
-          <h1 className="page-title max-w-5xl lg:w-[74vw]">
+          <h1 className="page-title md:max-w-[76%]">
             {page.title}
-            <span className="mt-3 block text-2xl text-primary min-[360px]:text-[28px] sm:text-[0.85em]">
+            <span className="mt-4 block text-xl font-bold tracking-tight text-primary min-[360px]:text-2xl sm:text-[clamp(1.625rem,3vw,2.25rem)]">
               {page.subtitle}
             </span>
           </h1>
@@ -175,28 +165,21 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
         </div>
       </section>
 
-      <div className="site-wrap section-pad">
+      <div className="site-wrap pb-16 lg:pt-14">
+        <details className="group border-b py-3 lg:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden">
+            {contentsLabel}
+            <Icon name="expand_more" className="size-5 text-primary transition-transform group-open:rotate-180" />
+          </summary>
+          {contents}
+        </details>
         <div className="flex flex-col lg:flex-row gap-16">
-          <aside className="hidden lg:block w-72 shrink-0">
+          <aside className="hidden w-64 shrink-0 lg:block">
             <div className="sticky top-32 flex flex-col gap-8">
-              <nav
-                className="flex flex-col gap-1"
-                aria-label={lang === "pl" ? "Na tej stronie" : "On this page"}
-              >
-                <p className="eyebrow mb-2 px-4">
-                  {lang === "pl" ? "Na tej stronie" : "On this page"}
-                </p>
-                {navigationSections.map((section) => (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold hover:bg-background-soft hover:text-primary"
-                  >
-                    <Icon name={section.icon ?? "arrow_forward"} className="size-5 text-primary" />
-                    {section.navLabel}
-                  </a>
-                ))}
-              </nav>
+              <div>
+                <p className="eyebrow mb-2 px-4">{contentsLabel}</p>
+                {contents}
+              </div>
               {page.sidebarHelp && (
                 <div className="rounded-xl bg-background-soft p-7">
                   <p className="mb-2 text-xl font-bold tracking-tight">
@@ -216,10 +199,10 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
             </div>
           </aside>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-14">
+          <div className="flex min-w-0 flex-1 flex-col gap-10 pt-5 lg:gap-14 lg:pt-0">
             <nav
               aria-label={lang === "pl" ? "Ścieżka nawigacji" : "Breadcrumb"}
-              className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wider text-muted-foreground"
+              className="-mb-6 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wider text-muted-foreground"
             >
               <Link className="flex min-h-11 items-center hover:text-primary" href={routes.home[lang]}>
                 {lang === "pl" ? "Strona główna" : "Home"}
@@ -244,7 +227,7 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
                 id={section.id}
                 className="scroll-mt-32"
               >
-                <h2 className="section-title mb-6">
+                <h2 className="section-title mb-5 lg:text-[2.5rem]">
                   {section.title}
                 </h2>
                 {section.bodyHtml && (
@@ -255,7 +238,7 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
                 )}
 
                 {section.cards && section.cards.length > 0 && (
-                  <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="mt-6 grid gap-4 md:grid-cols-2 lg:gap-5">
                     {section.cards.map((card) => {
                       const cardHref = card.file?.trim() || card.href?.trim()
                       if (!cardHref) return null
@@ -263,66 +246,31 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
                         <a
                           key={card.title}
                           href={cardHref}
-                          className="flex flex-col gap-3 rounded-xl border p-6 hover:border-primary"
+                          className="group flex flex-col gap-3 rounded-xl border p-5 transition-colors hover:border-primary hover:bg-background-soft focus-visible:bg-background-soft xl:p-6"
                         >
-                          <div className="flex items-center gap-3 text-primary">
+                          <div className="flex items-start gap-3">
                             {card.icon && (
-                              <Icon name={card.icon} className="size-8 text-primary" />
+                              <Icon name={card.icon} className="size-6 shrink-0 text-primary" />
                             )}
-                            <h3 className="text-xl leading-tight font-bold tracking-tight wrap-anywhere">
+                            <h3 className="text-xl leading-tight font-bold tracking-tight text-pretty wrap-anywhere group-hover:text-primary">
                               {card.title}
                             </h3>
                           </div>
                           <p className="text-muted-foreground text-sm leading-relaxed">
                             {card.description}
                           </p>
-                          {card.meta && (
-                            <span className="mt-auto text-xs uppercase tracking-widest text-muted-foreground font-bold">
-                              {card.meta}
-                            </span>
-                          )}
+                          <span className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs font-bold tracking-wider text-primary uppercase">
+                            {card.meta}
+                            <Icon name={cardHref.startsWith("/") ? "download" : "arrow_outward"} className="ml-auto size-4" />
+                          </span>
                         </a>
                       )
                     })}
                   </div>
                 )}
 
-                {section.mapEmbed && (
-                  <div className="mt-10 flex flex-col gap-4">
-                    {section.address && (
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border bg-white p-4">
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                            {addressLabel}
-                          </p>
-                          <p className="text-sm md:text-base text-text-dark">
-                            {section.address}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            section.address && copyAddress(section.id, section.address)
-                          }
-                          className="min-h-11 shrink-0 rounded-full bg-background-soft px-4 py-2 text-sm font-bold text-primary hover:bg-secondary"
-                        >
-                          {copiedAddressSection === section.id
-                            ? copiedLabel
-                            : copyAddressLabel}
-                        </button>
-                      </div>
-                    )}
-                    <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border">
-                      <iframe
-                        src={section.mapEmbed}
-                        className="w-full h-full"
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title={lang === "pl" ? "Mapa dojazdu" : "Venue map"}
-                      />
-                    </div>
-                  </div>
+                {(section.address || section.mapEmbed) && (
+                  <Venue lang={lang} address={section.address} mapEmbed={section.mapEmbed} />
                 )}
 
                 {section.image && (
@@ -341,18 +289,9 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
               <h2 className="section-title mb-6">
                 {videoLabel}
               </h2>
-              {videoEmbedUrl ? (
+              {youtubeId ? (
                 <div className="flex flex-col gap-4">
-                  <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border">
-                    <iframe
-                      src={videoEmbedUrl}
-                      className="w-full h-full"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      title={videoLabel}
-                    />
-                  </div>
+                  <VideoPlayer lang={lang} youtubeId={youtubeId} title={videoLabel} />
                   <a
                     href={configuredVideoUrl}
                     target="_blank"
@@ -372,7 +311,7 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
 
             {page.richTextHtml && (
               <section id="more" className="scroll-mt-32">
-                <h2 className="section-title mb-6">
+                <h2 className="section-title mb-5 lg:text-[2.5rem]">
                   {moreLabel}
                 </h2>
                 <div

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { PageIntro } from "@/components/section-heading"
 import { Icon } from "@/components/icon"
 import {
-  formatDateShort,
+  formatDateLong,
   getAllNewsPosts,
   getNewsPostBySlug,
 } from "@/lib/content"
@@ -45,8 +45,9 @@ export default async function NewsDetailPage({ params }: PageProps) {
       <PageIntro
         eyebrow={post.category}
         title={post.title}
-        description={formatDateShort(post.date)}
+        description={formatDateLong(post.date, "pl-PL")}
         image={post.heroImage}
+        imageAlt={post.heroImageAlt}
         compact
       />
 

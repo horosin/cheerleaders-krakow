@@ -2,13 +2,12 @@
 title: Cheerleaders Kraków
 logo: /uploads/logos/cheerleaders-krakow.svg
 tagline:
-  pl: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Kraków
-    na zawodach w Polsce i za granicą.
-  en: We train in Nowa Huta. Our teams and duos represent Kraków at competitions
-    in Poland and abroad.
+  pl: Nasze zespoły i duety reprezentują Kraków na zawodach w Polsce
+    i za granicą.
+  en: Our teams and duos represent Kraków at competitions in Poland and abroad.
 nav:
   pl:
-    - label: Strona Główna
+    - label: Strona główna
       href: /
     - label: Championship
       href: /championship/
@@ -73,7 +72,7 @@ footerColumns:
   pl:
     - title: Na skróty
       links:
-        - label: Strona Główna
+        - label: Strona główna
           href: /
         - label: Zawody ICCK
           href: /championship/
@@ -119,6 +118,7 @@ footerColumns:
 contact:
   email: cheerleaders.krakow@gmail.com
   phone: +48 690 278 117
+  mapUrl: https://www.google.com/maps/search/?api=1&query=MDK+im.+Janusza+Korczaka+os.+Kalinowe+18+Krakow
   addressLines:
     pl:
       - Treningi w sali gimnastycznej
@@ -253,7 +253,7 @@ videosIndex:
       category:
         pl: Występ
         en: Performance
-      thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/hqdefault.jpg
+      thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/maxresdefault.jpg
       youtubeId: 4PhnO9vL164
       order: 4
     - title:
@@ -273,7 +273,7 @@ videosIndex:
       category:
         pl: Relacja
         en: Highlights
-      thumbnail: https://i.ytimg.com/vi/r92KW5TyMhA/hqdefault.jpg
+      thumbnail: /uploads/championship/krakow-2024-film.jpg
       youtubeId: r92KW5TyMhA
       order: 6
 ---

@@ -3,7 +3,12 @@ import Link from "next/link"
 import { Icon } from "@/components/icon"
 import { PageIntro } from "@/components/section-heading"
 import { getAllNewsPosts, getNewsIndex } from "@/lib/content"
-import { getShortDateParts } from "@/lib/content/date"
+import { getPolishDateParts } from "@/lib/content/date"
+
+export function generateMetadata() {
+  const { title, description } = getNewsIndex()
+  return { title: `${title} | Cheerleaders Kraków`, description }
+}
 
 export default function NewsPage() {
   const newsIndex = getNewsIndex()
@@ -13,17 +18,17 @@ export default function NewsPage() {
     <main>
       <PageIntro {...newsIndex} compact />
 
-      <section className="site-wrap max-w-4xl divide-y py-4 md:py-6">
+      <section className="site-wrap max-w-5xl divide-y py-4 md:py-6">
         {posts.map((post) => {
-          const date = getShortDateParts(post.date)
+          const date = getPolishDateParts(post.date)
           return (
             <article
               key={post.slug}
-              className="news-entry flex flex-col gap-3 py-7 md:flex-row md:gap-10 md:py-10"
+              className="news-entry flex flex-col items-start gap-3 py-7 md:flex-row md:gap-8 md:py-10 lg:gap-12"
             >
-              <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm md:w-32 md:flex-col md:items-start md:gap-3">
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm md:w-32 md:flex-col md:items-start md:gap-3">
                 {date && (
-                  <time dateTime={date.iso} className="flex items-center gap-1 font-bold text-primary tabular-nums md:flex-col md:items-start">
+                  <time dateTime={post.date} className="flex items-center gap-1 font-bold text-primary tabular-nums md:flex-col md:items-start">
                     <span className="md:text-5xl md:leading-none md:font-extrabold">{date.day}</span>
                     <span>{date.month} {date.year}</span>
                   </time>
@@ -32,7 +37,7 @@ export default function NewsPage() {
                   <span className="text-balance text-muted-foreground">{post.category}</span>
                 )}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 grow">
                 <h2 className="mb-3 text-2xl leading-tight font-bold tracking-tight text-pretty md:text-3xl">
                   <Link href={`/news/${post.slug}/`}>{post.title}</Link>
                 </h2>
@@ -44,6 +49,11 @@ export default function NewsPage() {
                   <Icon name="arrow_forward" className="size-4" />
                 </span>
               </div>
+              {post.heroImage && (
+                <div className="news-photo hidden aspect-[3/2] w-[25%] shrink-0 md:block">
+                  <img src={post.heroImage} alt="" loading="lazy" />
+                </div>
+              )}
             </article>
           )
         })}

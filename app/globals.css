@@ -54,7 +54,9 @@
 :root {
   --font-sans: "DM Sans Variable", Arial, sans-serif;
   --gutter: clamp(1rem, 5vw, 2.5rem);
-  --header-height: 4rem;
+  --edge: clamp(0.625rem, 1.3vw, 1.5rem);
+  --panel-radius: clamp(1rem, 1.5vw, 1.5rem);
+  --header-height: 4.25rem;
   --reading-width: 42rem;
   --reading-size: clamp(1.0625rem, 1.5vw, 1.125rem);
   --radius: 0.75rem;
@@ -164,6 +166,105 @@
     padding-block: clamp(3rem, 6vw, 5.5rem);
   }
 
+  .ribbon-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-inline: var(--edge);
+    border-radius: var(--panel-radius);
+    background: linear-gradient(185deg, var(--background-soft), #ffeaf0);
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      width: min(23vw, 24rem);
+      aspect-ratio: 43 / 56;
+      background-size: 100% 100%;
+    }
+
+    &::before {
+      bottom: 0;
+      left: -5%;
+      background-image: url("/brand/ribbon-left.svg");
+    }
+
+    &::after {
+      top: 0;
+      right: -5%;
+      background-image: url("/brand/ribbon-right.svg");
+    }
+
+    @media (width < 48rem) {
+      &::before { bottom: -4.25rem; left: -2rem; width: 7rem; }
+      &::after { top: -4.25rem; right: -2rem; width: 7rem; }
+    }
+  }
+
+  .with-image::before, .with-image::after { content: none; }
+
+  .club-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(28rem, 39.4vw, 40rem);
+    padding-block: clamp(4rem, 5.25vw, 6rem);
+
+    &::before, &::after {
+      height: 100%;
+      width: 30%;
+    }
+
+    &::before { left: -1%; bottom: -2%; }
+    &::after { right: -2%; top: 0; width: 33%; }
+
+    @media (48rem <= width < 64rem) {
+      &::before { left: -5%; }
+      &::after { right: -6%; }
+    }
+
+    @media (width < 48rem) {
+      padding-block: clamp(7rem, 30vw, 9rem);
+
+      &::before, &::after {
+        height: clamp(12rem, 54vw, 15rem);
+        width: min(60%, 19rem);
+      }
+
+      &::before { left: -7%; bottom: -3.75rem; }
+      &::after { right: -10%; top: -4rem; }
+    }
+  }
+
+  .join-panel {
+    background: var(--primary);
+    --ring: white;
+
+    &::before, &::after {
+      width: min(33%, 34rem);
+      opacity: 0.6;
+      mix-blend-mode: soft-light;
+    }
+
+    @media (width < 64rem) {
+      &::before, &::after { width: 10rem; }
+    }
+  }
+
+  /* The folds unfurl once. The text and controls stay in place. */
+  @media (prefers-reduced-motion: no-preference) {
+    .club-hero::before, .club-hero::after {
+      animation: unfurl 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .club-hero::before { transform-origin: bottom left; }
+    .club-hero::after { transform-origin: top right; }
+  }
+
+  @keyframes unfurl {
+    from { transform: scale(0.86, 0.94); }
+  }
+
   .display-title, .page-title, .section-title {
     font-weight: 800;
     line-height: 1.06;
@@ -173,21 +274,22 @@
   }
 
   .display-title {
-    font-size: clamp(2.5rem, 13.7vw, 5rem);
+    font-size: clamp(2.5rem, 13.45vw, 5rem);
     line-height: 0.96;
-    letter-spacing: -0.052em;
+    letter-spacing: -0.06em;
 
     @media (min-width: 48rem) {
-      font-size: clamp(4.5rem, 9.25vw, 7.625rem);
+      font-size: clamp(3.75rem, 8vw, 7.25rem);
     }
   }
 
   .page-title {
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 5vw, 4.25rem);
   }
 
   .section-title {
-    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-size: clamp(2rem, 3.35vw, 3rem);
+    letter-spacing: -0.05em;
   }
 
   .eyebrow {
@@ -195,7 +297,7 @@
     font-size: 0.75rem;
     line-height: 1.4;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.11em;
     color: var(--primary);
   }
 
@@ -209,13 +311,19 @@
 
     &:is(:hover, :focus-visible) {
       color: var(--primary-hover);
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
     }
 
     &:active {
       opacity: 0.8;
     }
+  }
+
+  .text-link, [data-slot="button"] {
+    svg { transition: transform 180ms ease-out; }
+    &:is(:hover, :focus-visible) .lucide-arrow-right { transform: translateX(0.2rem); }
+    &:is(:hover, :focus-visible) .lucide-arrow-up-right { transform: translate(0.125rem, -0.125rem); }
+    &:is(:hover, :focus-visible) .lucide-arrow-down { transform: translateY(0.15rem); }
+    &:is(:hover, :focus-visible) .lucide-arrow-left { transform: translateX(-0.2rem); }
   }
 
   .championship-promo {
@@ -285,6 +393,29 @@
       }
     }
   }
+
+  .news-photo, .video-still {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--background-soft);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 280ms ease-out;
+    }
+  }
+
+  .news-photo img { object-position: 50% 40%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .news-entry:is(:hover, :focus-within) img,
+    a:is(:hover, :focus-visible) .video-still img {
+      transform: scale(1.035);
+    }
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -339,8 +470,13 @@
 
 .prose a {
   color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 650;
+  border-radius: 0.175rem;
+}
+
+.prose a:is(:hover, :focus-visible, :active) {
+  color: var(--primary-hover);
+  background-color: var(--background-soft);
 }
 
 /* Long-form news and club documents share a narrower reading column. */
@@ -383,14 +519,4 @@
   .prose :is(ul, ol):has(+ :is(ul, ol)) { margin-bottom: 0.6em; }
   .prose li::marker { font-weight: 650; }
   .prose hr { margin-block: 2.5rem; }
-
-  .prose a {
-    font-weight: 550;
-    text-decoration-thickness: 1px;
-  }
-
-  .prose a:is(:hover, :focus-visible, :active) {
-    color: var(--primary-hover);
-    text-decoration-thickness: 2px;
-  }
 }

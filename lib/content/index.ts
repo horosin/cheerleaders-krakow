@@ -249,35 +249,30 @@ export function getNewsIndex(): NewsIndex {
   )
 }
 
+function readNewsPost(filePath: string): NewsPost {
+  const { data, content } = readMarkdownFile<Omit<NewsPost, "slug" | "body" | "date"> & {
+    date: string | Date
+  }>(filePath)
+  // Pages CMS writes both quoted dates and unquoted YAML dates.
+  return {
+    ...data,
+    slug: path.basename(filePath, ".md"),
+    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date,
+    body: content,
+  }
+}
+
 export function getAllNewsPosts(): NewsPost[] {
   const dirPath = path.join(contentRoot, "news")
   return getMarkdownFiles(dirPath)
     .filter((file) => file !== "index.md")
-    .map((file) => {
-      const slug = file.replace(/\.md$/, "")
-      const { data, content } = readMarkdownFile<Omit<NewsPost, "slug">>(
-        path.join(dirPath, file)
-      )
-      return {
-        slug,
-        ...data,
-        body: content,
-      }
-    })
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .map((file) => readNewsPost(path.join(dirPath, file)))
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export function getNewsPostBySlug(slug: string): NewsPost | null {
   const filePath = path.join(contentRoot, "news", `${slug}.md`)
-  if (!fs.existsSync(filePath)) {
-    return null
-  }
-  const { data, content } = readMarkdownFile<Omit<NewsPost, "slug">>(filePath)
-  return {
-    slug,
-    ...data,
-    body: content,
-  }
+  return fs.existsSync(filePath) ? readNewsPost(filePath) : null
 }
 
 export function getChampionshipSlugs() {
