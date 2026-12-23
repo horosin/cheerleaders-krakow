@@ -7,9 +7,14 @@ import { polishOnly, routes, type Locale } from "@/lib/i18n"
 import type { SiteConfig } from "@/lib/content/types"
 
 export function SiteFooter({ site, lang }: { site: SiteConfig; lang: Locale }) {
-  const { email, phone, addressLines, mapUrl } = site.contact
-  const lines = addressLines.filter(line => line.trim())
-  const address = lines.map(line => <span key={line} className="block">{line}</span>)
+  const { email, phone, trainingVenue, mapUrl } = site.contact
+  const address = trainingVenue && (
+    <>
+      <span className="block font-bold text-foreground">{lang === "pl" ? "Miejsce treningów" : "Training venue"}</span>
+      <span className="block">{trainingVenue.name}</span>
+      <span className="block">{trainingVenue.address}</span>
+    </>
+  )
 
   return (
     <footer className="mt-auto border-t bg-white pt-12 pb-6 text-sm text-muted-foreground lg:pt-16">
@@ -56,7 +61,7 @@ export function SiteFooter({ site, lang }: { site: SiteConfig; lang: Locale }) {
                 {phone}
               </a>
             )}
-            {lines.length > 0 && (
+            {address && (
               <div className="mt-3 flex items-start gap-3 leading-relaxed">
                 <Icon name="location_on" className="mt-0.5 size-5 shrink-0 text-primary" />
                 {mapUrl ? (

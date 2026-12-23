@@ -15,6 +15,12 @@ Polska strona działa pod `/`, a angielska pod `/en/`. W [Pages CMS](https://pag
 
 Po zapisaniu zmian na głównej gałęzi wybierz **Publikuj stronę** w Pages CMS.
 
+## Informacje dla wyszukiwarek
+
+- W sekcji **Strona główna** wpisz tytuł i krótki opis dla każdego języka. Nazwa klubu pojawi się na końcu tytułu automatycznie. Przy zapisach podaj, kto może dołączyć i co ćwiczymy.
+- Miejsce treningów edytuj w sekcji **Ogólne** w danych kontaktowych. Ten sam adres pojawia się przy zapisach, w stopce i w danych strukturalnych klubu. Adres zawodów podaj we wpisie mistrzostw.
+- W aktualnościach napisz zajawkę odpowiadającą na najważniejsze pytanie czytelnika. Na stronach stowarzyszenia i pozostałych stronach możesz dodać osobny opis. Gdy zabraknie zajawki lub opisu, strona użyje pierwszego akapitu. W archiwum mistrzostw opis pochodzi z pierwszego akapitu sekcji opisującej zawody.
+
 ## Basic setup
 
 ```bash
@@ -36,3 +42,5 @@ npm run lint
 npm test
 npm run build
 ```
+
+`npm run build` generates WebP versions of the news photos, club photo and sponsor logos in `out/images/` and checks the exported HTML, sitemap and robots.txt before deployment. Use the full npm command so both postbuild steps run.

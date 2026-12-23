@@ -1,5 +1,6 @@
 ---
 title: "1,5% podatku"
+description: Jak przekazać 1,5% podatku na Cheerleaders Kraków? Sprawdź numer KRS fundacji i cel szczegółowy do wpisania w zeznaniu PIT.
 navLabel: "1.5% podatku"
 order: 1
 ---

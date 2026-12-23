@@ -1,25 +1,41 @@
 import Link from "next/link"
 
-import type { Locale } from "@/lib/i18n"
+import { routes, type Locale } from "@/lib/i18n"
+import { imageSrcSet } from "@/lib/static-images.mjs"
+import { pageMetadata } from "@/lib/site-url"
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { ClubRibbon } from "@/components/club-ribbon"
 import { SectionHeading } from "@/components/section-heading"
+import { ClubData } from "@/components/structured-data"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
 import { VideoPlayer } from "@/components/video-player"
 import { FundingCard, NewsCard, SponsorCard, TeamCard } from "@/components/cards"
 import { ChampionshipPromo } from "@/components/home/championship-promo"
+import { Training } from "@/components/home/training"
 import { LogoCarousel } from "@/components/home/LogoCarousel"
 import {
   getAllNewsPosts,
   getChampionshipOverview,
   getFunding,
   getHomePage,
+  getSiteConfig,
   getVideosIndex,
 } from "@/lib/content"
 
+export function getHomeMetadata(lang: Locale) {
+  const { hero, teamsSection } = getHomePage(lang)
+  return pageMetadata({
+    lang,
+    path: routes.home,
+    title: hero.metaTitle?.trim() || teamsSection.title,
+    description: hero.metaDescription?.trim() || hero.subtitle,
+  })
+}
+
 export function HomePage({ lang }: { lang: Locale }) {
   const home = getHomePage(lang)
+  const site = getSiteConfig(lang)
   const event = getChampionshipOverview(lang)
   const newsPosts = lang === "pl" ? getAllNewsPosts().slice(0, 3) : []
   const funding = lang === "pl" ? getFunding().slice(0, 3) : []
@@ -31,6 +47,7 @@ export function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <main>
+      <ClubData site={site} teams={home.teams} />
       <section className="ribbon-panel club-hero">
         <ClubRibbon
           side="left"
@@ -98,6 +115,8 @@ export function HomePage({ lang }: { lang: Locale }) {
               <img
                 className="aspect-4/3 w-full rounded-xl object-cover object-[50%_39%]"
                 src={home.clubSection.image}
+                srcSet={imageSrcSet(home.clubSection.image, "club")}
+                sizes="(min-width: 1280px) 568px, (min-width: 768px) 44vw, 90vw"
                 alt={home.clubSection.imageAlt ?? ""}
                 loading="lazy"
               />
@@ -142,30 +161,7 @@ export function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section id="kontakt" className="ribbon-panel join-panel section-pad mt-(--edge) text-white">
-        <ClubRibbon side="left" className="-bottom-12 -left-[5%] lg:bottom-0" />
-        <ClubRibbon side="right" className="-top-12 -right-[5%] lg:top-0" />
-        <div className="site-wrap text-center">
-          <h2 className="section-title">{home.ctaBand.title}</h2>
-          <p className="mx-auto mt-5 mb-7 max-w-xl text-lg leading-relaxed text-balance">
-            {home.ctaBand.description}
-          </p>
-          <div className="mx-auto flex flex-wrap justify-center gap-3 max-sm:max-w-xs max-sm:[&_a]:w-full">
-            <Button asChild variant="inverse" size="lg">
-              <Link href={home.ctaBand.primaryCta.href} hrefLang="pl">
-                {home.ctaBand.primaryCta.label}
-                <Icon name="arrow_outward" className="size-5" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" className="border-white/80 focus-visible:outline-white">
-              <Link href={home.ctaBand.secondaryCta.href}>
-                {home.ctaBand.secondaryCta.label}
-                <Icon name="mail" className="size-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Training lang={lang} signup={home.ctaBand} contact={site.contact} />
 
       <LogoCarousel
         lang={lang}

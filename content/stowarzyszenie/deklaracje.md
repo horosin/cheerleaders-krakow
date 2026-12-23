@@ -1,5 +1,6 @@
 ---
 title: Deklaracje członkowskie
+description: Pobierz deklarację członkowską Stowarzyszenia Cheerleaders Kraków dla osoby dorosłej lub niepełnoletniej i sprawdź, kto powinien ją podpisać.
 navLabel: Deklaracje
 order: 3
 ---

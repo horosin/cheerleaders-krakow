@@ -70,6 +70,23 @@ test("Pages CMS shares the championship photo and localizes the invitation and m
   assert.ok(highlight.fields.some(({ name }) => name === "mediaLabel"))
 })
 
+test("Editors can update search descriptions and the bilingual training answers", () => {
+  const entries = Object.fromEntries(cms.content.map(entry => [entry.name, entry]))
+  const field = (parent, name) => parent.fields.find(item => item.name === name)
+  const hero = field(entries.home, "hero")
+  assert.ok(hero.localized && field(hero, "metaTitle") && field(hero, "metaDescription"))
+  const signup = field(entries.home, "ctaBand")
+  assert.ok(field(signup, "audience").localized && field(signup, "practice").localized)
+  const venue = field(field(entries.site_settings, "contact"), "trainingVenue")
+  assert.ok(field(venue, "name").localized)
+  for (const key of ["street", "postalCode", "city"]) {
+    assert.ok(field(venue, key).required && !field(venue, key).localized, key)
+  }
+  for (const entry of [entries.association_pages, entries.other_pages]) {
+    assert.ok(field(entry, "description"), entry.path)
+  }
+})
+
 test("News covers have descriptions and the editor exposes both fields", () => {
   const { fields } = cms.content.find(entry => entry.name === "news_posts")
   assert.ok(fields.some(field => field.name === "heroImage" && field.type === "image"))

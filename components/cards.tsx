@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon"
 import type { Locale } from "@/lib/i18n"
 import { VideoPoster } from "@/components/video-player"
 import { formatDateLong } from "@/lib/content/date"
+import { imageSrcSet } from "@/lib/static-images.mjs"
 import type { FundingGrant, NewsPost, Team } from "@/lib/content/types"
 import { cn } from "@/lib/utils"
 
@@ -50,7 +51,9 @@ export function SponsorCard({
       {logo ? (
         <img
           src={logo}
+          srcSet={imageSrcSet(logo, "sponsor")}
           alt={`${name} logo`}
+          loading="lazy"
           draggable={false}
           className="h-24 w-full object-contain"
         />
@@ -84,7 +87,13 @@ export function NewsCard({ post }: { post: NewsPost }) {
     <article className="news-entry flex flex-col gap-3">
       {post.heroImage && (
         <div className="news-photo mb-2 aspect-[3/2]">
-          <img src={post.heroImage} alt="" loading="lazy" />
+          <img
+            src={post.heroImage}
+            srcSet={imageSrcSet(post.heroImage, "news")}
+            sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, 90vw"
+            alt=""
+            loading="lazy"
+          />
         </div>
       )}
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -105,12 +114,14 @@ export function NewsCard({ post }: { post: NewsPost }) {
 export function VideoCard({
   title,
   date,
+  dateLabel,
   category,
   thumbnail,
   youtubeId,
 }: {
   title: string
   date: string
+  dateLabel: string
   category: string
   thumbnail: string
   youtubeId: string
@@ -125,7 +136,7 @@ export function VideoCard({
       >
         <VideoPoster src={thumbnail} />
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted-foreground">
-          <span className="font-bold text-primary">{date}</span>
+          <time dateTime={date} className="font-bold text-primary">{dateLabel}</time>
           {category && <span>{category}</span>}
         </div>
         <h2 className="mt-2 flex items-start justify-between gap-3 text-2xl leading-tight font-bold tracking-tight text-pretty group-hover:text-primary">

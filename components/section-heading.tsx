@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 type HeadingProps = {
   eyebrow?: string
   title: string
-  description?: string
+  description?: React.ReactNode
 }
 
 export function SectionHeading({
@@ -31,9 +31,10 @@ export function PageIntro({
   title,
   description,
   image,
+  imageSrcSet,
   imageAlt,
   compact = false,
-}: HeadingProps & { image?: string; imageAlt?: string; compact?: boolean }) {
+}: HeadingProps & { image?: string; imageSrcSet?: string; imageAlt?: string; compact?: boolean }) {
   return (
     <section className="ribbon-panel">
       {!image && <IntroRibbon />}
@@ -63,6 +64,9 @@ export function PageIntro({
         {image && (
           <img
             src={image}
+            srcSet={imageSrcSet}
+            sizes="(min-width: 1280px) 480px, (min-width: 768px) 36vw, 86vw"
+            fetchPriority="high"
             alt={imageAlt ?? ""}
             className="aspect-[3/2] w-full shrink-0 rounded-xl object-cover object-[50%_39%] md:w-2/5"
           />

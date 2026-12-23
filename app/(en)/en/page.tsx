@@ -1,8 +1,8 @@
-import { HomePage } from "@/components/home/home-page"
-import { routes } from "@/lib/i18n"
-import { alternates } from "@/lib/site-url"
+import { HomePage, getHomeMetadata } from "@/components/home/home-page"
 
-export const metadata = { alternates: alternates(routes.home, "en") }
+export function generateMetadata() {
+  return getHomeMetadata("en")
+}
 
 export default function Page() {
   return <HomePage lang="en" />

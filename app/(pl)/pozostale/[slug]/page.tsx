@@ -2,7 +2,8 @@ import { notFound } from "next/navigation"
 
 import { SimplePage } from "@/components/simple-page"
 import { getPozostalePageBySlug, getPozostalePages } from "@/lib/content"
-import { renderMarkdown } from "@/lib/markdown"
+import { markdownSummary, renderMarkdown } from "@/lib/markdown"
+import { pageMetadata } from "@/lib/site-url"
 
 export const dynamicParams = false
 export const dynamic = "force-static"
@@ -19,9 +20,12 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
   const page = getPozostalePageBySlug(slug)
   if (!page) return {}
-  return {
-    title: `${page.title} | Cheerleaders Kraków`,
-  }
+  return pageMetadata({
+    lang: "pl",
+    path: `/pozostale/${page.slug}/`,
+    title: page.title,
+    description: page.description?.trim() || markdownSummary(page.body) || page.title,
+  })
 }
 
 export default async function PozostalePage({ params }: PageProps) {
