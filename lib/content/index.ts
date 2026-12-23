@@ -17,9 +17,15 @@ import type {
   SiteFile,
 } from "@/lib/content/types"
 import { championshipPaths, locales, type Locale, type Localized } from "@/lib/i18n"
+import { markdownSummary } from "@/lib/markdown"
 import { formatDateLong, formatDateRange, formatDateShort } from "./date"
 
 const contentRoot = path.join(process.cwd(), "content")
+
+// Pages CMS writes both quoted strings and unquoted YAML dates.
+function calendarDate(value: string | Date) {
+  return value instanceof Date ? value.toISOString().slice(0, 10) : value
+}
 
 function readMarkdownFile<T>(filePath: string) {
   const raw = fs.readFileSync(filePath, "utf-8")
@@ -36,12 +42,7 @@ function getMarkdownFiles(dirPath: string) {
     .filter((file) => file.endsWith(".md"))
 }
 
-type SimplePageFrontmatter = {
-  slug?: string
-  title: string
-  navLabel?: string
-  order?: number
-}
+type SimplePageFrontmatter = Omit<SimplePage, "slug" | "body"> & { slug?: string }
 
 type FixedChampionshipSections = {
   description?: Omit<ChampionshipSection, "id">
@@ -94,6 +95,7 @@ function getSimplePageEntries(dirName: string): SimplePage[] {
     return {
       slug: getSimplePageSlug(file, data),
       title: data.title,
+      description: data.description,
       navLabel: data.navLabel,
       order: data.order,
       body: content,
@@ -173,10 +175,8 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
           details[field] = url.href
         }
       }
-      // Pages CMS can save unquoted dates, which gray-matter parses as Date objects.
       for (const key of ["dateStart", "dateEnd"] as const) {
-        const value: unknown = data[key]
-        if (value instanceof Date) data[key] = value.toISOString().slice(0, 10)
+        data[key] = calendarDate(data[key])
       }
       const dateYear = Number(data.dateStart?.slice(0, 4))
       return {
@@ -200,6 +200,7 @@ function readSiteFile() {
 
 export function getSiteConfig(lang: Locale): SiteConfig {
   const site = readSiteFile()
+  const venue = site.contact?.trainingVenue
   return {
     title: site.title,
     logo: site.logo,
@@ -207,8 +208,15 @@ export function getSiteConfig(lang: Locale): SiteConfig {
     nav: site.nav[lang],
     cta: site.cta?.[lang],
     footerColumns: site.footerColumns[lang],
-    contact: { ...site.contact, addressLines: site.contact?.addressLines?.[lang] ?? [] },
-    socials: site.socials,
+    contact: {
+      ...site.contact,
+      trainingVenue: venue?.name?.[lang] && venue.street && venue.postalCode && venue.city ? {
+        ...venue,
+        name: venue.name[lang],
+        address: `${venue.street}, ${venue.postalCode.replace("-", "‑")} ${venue.city}${lang === "en" ? ", Poland" : ""}`,
+      } : undefined,
+    },
+    socials: site.socials ?? [],
     legal: { copyright: site.legal?.copyright?.[lang] || `© {{year}} ${site.title}` },
   }
 }
@@ -230,6 +238,8 @@ export function getHomePage(lang: Locale) {
     ctaBand: {
       title: title[lang],
       description: description[lang],
+      audience: home.ctaBand.audience?.[lang],
+      practice: home.ctaBand.practice?.[lang],
       primaryCta: { ...primaryCta, label: primaryCta.label[lang] },
       secondaryCta: { ...secondaryCta, label: secondaryCta.label[lang] },
     },
@@ -253,11 +263,11 @@ function readNewsPost(filePath: string): NewsPost {
   const { data, content } = readMarkdownFile<Omit<NewsPost, "slug" | "body" | "date"> & {
     date: string | Date
   }>(filePath)
-  // Pages CMS writes both quoted dates and unquoted YAML dates.
   return {
     ...data,
     slug: path.basename(filePath, ".md"),
-    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date,
+    date: calendarDate(data.date),
+    excerpt: data.excerpt?.trim() || markdownSummary(content) || data.title,
     body: content,
   }
 }
@@ -354,11 +364,12 @@ export function getChampionshipContentBySlug(slug: string, lang: Locale) {
   const entries = getChampionshipEntries()
   const entry = entries.find((item) => item.slug === slug)
   if (!entry) return null
-  const { redirectUrl } = entry.data.details[lang]
-  if (redirectUrl) return { redirectUrl }
+  const { redirectUrl, title, subtitle } = entry.data.details[lang]
+  if (redirectUrl) return { redirectUrl, title, subtitle }
   const latest = entries[0]
   return {
     ...normalizeChampionshipContent(entry.data, lang),
+    bilingual: locales.every(locale => !entry.data.details[locale].redirectUrl),
     archive: archiveLinks(entries, lang),
     currentEdition: entry === latest ? null : championshipLink(latest, lang),
   }
@@ -373,7 +384,7 @@ export function getVideosIndex(lang: Locale) {
     videos: (data?.videos ?? [])
       .flatMap((video) => {
         const title = video.title?.[lang]?.trim()
-        return title ? [{ ...video, title, category: video.category?.[lang] ?? "" }] : []
+        return title ? [{ ...video, title, date: calendarDate(video.date), category: video.category?.[lang] ?? "" }] : []
       })
       .sort((a, b) => a.order - b.order),
   }

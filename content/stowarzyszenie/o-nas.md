@@ -1,5 +1,6 @@
 ---
 title: O nas
+description: Poznaj zarząd Stowarzyszenia Cheerleaders Kraków. Znajdziesz tu numer konta, statut, deklaracje członkowskie i standardy ochrony małoletnich.
 navLabel: O nas
 order: 1
 ---

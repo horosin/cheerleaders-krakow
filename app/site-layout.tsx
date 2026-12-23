@@ -6,6 +6,10 @@ import { SiteFooter } from "@/components/site-footer"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { getChampionshipOverview, getPozostalePages, getSiteConfig } from "@/lib/content"
 import { routes, type Locale } from "@/lib/i18n"
+import { toAbsoluteUrl } from "@/lib/site-url"
+
+// Next uses the origin to keep our trailing slash policy off external URLs.
+export const metadata = { metadataBase: new URL(toAbsoluteUrl("/")) }
 
 export function SiteLayout({ children, lang }: { children: React.ReactNode; lang: Locale }) {
   const site = getSiteConfig(lang)

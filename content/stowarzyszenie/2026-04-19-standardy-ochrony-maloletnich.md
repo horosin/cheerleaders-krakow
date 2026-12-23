@@ -1,6 +1,7 @@
 ---
 slug: standardy-ochrony-maloletnich
 title: Standardy Ochrony Małoletnich
+description: Zasady bezpiecznych relacji trenerów z dziećmi, ochrony wizerunku i reagowania na krzywdzenie w Stowarzyszeniu Cheerleaders Kraków.
 navLabel: Standardy Ochrony Małoletnich
 order: 1000
 ---

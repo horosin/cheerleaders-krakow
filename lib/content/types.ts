@@ -16,6 +16,13 @@ export type NavItemChild = {
   lang?: Locale
 }
 
+type TrainingVenue = {
+  name: Localized<string>
+  street: string
+  postalCode: string
+  city: string
+}
+
 export type SiteConfig = {
   title: string
   logo?: string
@@ -30,7 +37,7 @@ export type SiteConfig = {
     email: string
     phone: string
     mapUrl?: string
-    addressLines: string[]
+    trainingVenue?: Omit<TrainingVenue, "name"> & { name: string; address: string }
   }
   socials: ButtonLink[]
   legal: {
@@ -55,7 +62,7 @@ export type SiteFile = {
     email: string
     phone: string
     mapUrl?: string
-    addressLines?: Localized<string[]>
+    trainingVenue?: TrainingVenue
   }
   socials: ButtonLink[]
   legal?: { copyright?: Localized<string> }
@@ -73,6 +80,8 @@ export type HomeFile = {
   hero: Localized<{
     title: string
     subtitle: string
+    metaTitle?: string
+    metaDescription?: string
     primaryCta: ButtonLink
     secondaryCta: ButtonLink
   }>
@@ -96,6 +105,8 @@ export type HomeFile = {
   ctaBand: {
     title: Localized<string>
     description: Localized<string>
+    audience?: Localized<string>
+    practice?: Localized<string>
     primaryCta: SharedLink
     secondaryCta: SharedLink
   }
@@ -218,6 +229,7 @@ export type BrandFile = {
 export type SimplePage = {
   slug: string
   title: string
+  description?: string
   navLabel?: string
   order?: number
   body: string

@@ -1,0 +1,43 @@
+import { mkdir, readdir } from "node:fs/promises"
+import path from "node:path"
+import matter from "gray-matter"
+import sharp from "sharp"
+import { imageVariants } from "../lib/static-images.mjs"
+
+async function exportImages(src, kind) {
+  const variants = imageVariants(src, kind)
+  if (!variants.length) return
+  const image = sharp(path.join("public", decodeURIComponent(src))).autoOrient()
+
+  if (kind !== "sponsor") {
+    // Match object-cover and the 39% vertical focal point in the page layout.
+    const { width, height } = (await image.metadata()).autoOrient
+    const ratio = kind === "news" ? 3 / 2 : 4 / 3
+    const cropWidth = Math.min(width, Math.round(height * ratio))
+    const cropHeight = Math.round(cropWidth / ratio)
+    image.extract({
+      width: cropWidth,
+      height: cropHeight,
+      left: Math.round((width - cropWidth) / 2),
+      top: Math.round((height - cropHeight) * 0.39),
+    })
+  }
+
+  for (const { file, width } of variants) {
+    const destination = path.join("out", file)
+    await mkdir(path.dirname(destination), { recursive: true })
+    const variant = width
+      ? image.clone().resize({ width }).webp({ quality: 82 })
+      : image.clone().resize({ height: 240, withoutEnlargement: true }).webp({ nearLossless: true, quality: 90 })
+    await variant.toFile(destination)
+  }
+}
+
+for (const file of await readdir("content/news")) {
+  if (file === "index.md" || !file.endsWith(".md")) continue
+  await exportImages(matter.read(path.join("content/news", file)).data.heroImage, "news")
+}
+
+const home = matter.read("content/home.md").data
+await exportImages(home.clubSection.en.image, "club")
+for (const { logo } of home.sponsors ?? []) await exportImages(logo, "sponsor")

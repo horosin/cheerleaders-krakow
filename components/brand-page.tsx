@@ -1,16 +1,13 @@
 import { Icon } from "@/components/icon"
 import { PageIntro, SectionHeading } from "@/components/section-heading"
+import { BreadcrumbData } from "@/components/structured-data"
 import { getBrandPage, getHomePage, getSiteConfig } from "@/lib/content"
 import { routes, type Locale } from "@/lib/i18n"
-import { alternates } from "@/lib/site-url"
+import { pageMetadata } from "@/lib/site-url"
 
 export function getBrandMetadata(lang: Locale) {
   const { title, description } = getBrandPage(lang)
-  return {
-    title: `${title} | Cheerleaders Kraków`,
-    description,
-    alternates: alternates(routes.brand, lang),
-  }
+  return pageMetadata({ lang, path: routes.brand, title, description })
 }
 
 export function BrandPage({ lang }: { lang: Locale }) {
@@ -21,6 +18,7 @@ export function BrandPage({ lang }: { lang: Locale }) {
 
   return (
     <main>
+      <BreadcrumbData lang={lang} title={brand.title} />
       <PageIntro {...brand} />
       <section className="site-wrap section-pad">
         <SectionHeading {...brand.guidelines} />

@@ -2,7 +2,10 @@
 hero:
   pl:
     title: Cheerleaders Kraków
-    subtitle: Od 25 lat kształtujemy scenę polskiego cheerleadingu.
+    subtitle: Od 25 lat trenujemy cheerleading w Krakowie.
+    metaTitle: Treningi cheerleadingu i zapisy
+    metaDescription: W Cheerleaders Kraków trenują dzieci od 5 lat, młodzież i dorośli.
+      Poznaj zespoły i zapisz się na trening w MDK im. Janusza Korczaka na os. Kalinowym.
     primaryCta:
       label: Dołącz do nas
       href: /#kontakt
@@ -11,7 +14,10 @@ hero:
       href: /#teams
   en:
     title: Cheerleaders Kraków
-    subtitle: We’ve helped shape cheerleading in Poland for 25 years.
+    subtitle: We’ve been coaching cheerleading in Kraków for 25 years.
+    metaTitle: Cheerleading classes and teams
+    metaDescription: Cheerleading in Kraków for children aged five and up, teens and adults.
+      Train in freestyle pom and cheer jazz at the Janusz Korczak Youth Cultural Centre.
     primaryCta:
       label: Join us
       href: /en/#kontakt
@@ -86,13 +92,23 @@ videoHighlight:
 youtubeId: r92KW5TyMhA
 ctaBand:
   title:
-    pl: Dołącz do nas!
-    en: Come to practice!
+    pl: Jak zapisać się na trening?
+    en: How do I join Cheerleaders Kraków?
   description:
-    pl: Lubisz tańczyć? Przyjdź na trening, poznaj naszą drużynę
-      i spróbuj swoich sił w cheerleadingu!
-    en: If you love to dance, come and try cheerleading with us. Fill in the form
-      or email us to find out which group to join and when to come along.
+    pl: Wypełnij formularz lub napisz do nas. Pomożemy Ci wybrać grupę
+      i ustalić termin pierwszego treningu.
+    en: Fill in the form or email us. We’ll help you choose a team and
+      arrange your first practice.
+  audience:
+    pl: Zapraszamy dzieci od 5. roku życia, młodzież i dorosłych,
+      także osoby po trzydziestce.
+    en: Children can start at five. We also welcome teens and adults,
+      including dancers over 30.
+  practice:
+    pl: Tańczymy freestyle pom i cheer jazz. Na treningach ćwiczymy też
+      gimnastykę i akrobatykę.
+    en: We practise freestyle pom and cheer jazz. We also work on
+      gymnastics and acrobatics.
   primaryCta:
     label:
       pl: Wypełnij formularz

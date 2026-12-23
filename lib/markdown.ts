@@ -1,5 +1,6 @@
 import { defaultSchema } from "hast-util-sanitize"
 import type { Root } from "mdast"
+import { toString } from "mdast-util-to-string"
 import { remark } from "remark"
 import remarkGfm from "remark-gfm"
 import remarkHtml from "remark-html"
@@ -11,6 +12,12 @@ const sanitize = {
     ...defaultSchema.protocols,
     href: [...(defaultSchema.protocols?.href ?? []), "tel"],
   },
+}
+
+// Extract text, not Markdown links, formatting, headings or embedded HTML.
+export function markdownSummary(markdown = "") {
+  const paragraph = remark().parse(markdown).children.find(node => node.type === "paragraph")
+  return paragraph ? toString(paragraph, { includeHtml: false }).replace(/\s+/g, " ").trim() : ""
 }
 
 // Archive pages can use a leading plain heading as the section and menu label.

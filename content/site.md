@@ -113,15 +113,13 @@ contact:
   email: cheerleaders.krakow@gmail.com
   phone: +48 690 278 117
   mapUrl: https://www.google.com/maps/search/?api=1&query=MDK+im.+Janusza+Korczaka+os.+Kalinowe+18+Krakow
-  addressLines:
-    pl:
-      - Treningi w sali gimnastycznej
-      - MDK im. Janusza Korczaka
-      - os. Kalinowe 18, 31-814 Kraków
-    en:
-      - Training at the gym
-      - Janusz Korczak Youth Cultural Centre
-      - os. Kalinowe 18, 31-814 Kraków, Poland
+  trainingVenue:
+    name:
+      pl: Sala gimnastyczna MDK im. Janusza Korczaka
+      en: Gym at the Janusz Korczak Youth Cultural Centre
+    street: os. Kalinowe 18
+    postalCode: 31-814
+    city: Kraków
 socials:
   - label: Facebook
     href: https://www.facebook.com/cheerleaderskrakow1/
@@ -203,12 +201,10 @@ videosIndex:
     pl: Występy naszych zespołów
     en: Watch our teams perform
   description:
-    pl: Zobacz dwa układy Mini Stars, występy Chilli, Małych Gwiazdek
-      i V.I.P oraz skrót z mistrzostw w Krakowie. Pod każdym filmem znajdziesz
-      datę publikacji na YouTube.
-    en: Watch two Mini Stars routines, performances by Chilli, Małe Gwiazdki
-      and V.I.P, and highlights from the championship in Kraków.
-      The dates show when each video was published on YouTube.
+    pl: Zobacz występy Mini Stars, Chilli, Małych Gwiazdek i V.I.P oraz skrót
+      z mistrzostw w Krakowie. Daty pod filmami to daty publikacji na YouTube.
+    en: Watch Mini Stars, Chilli, Małe Gwiazdki and V.I.P perform and see
+      highlights from the Kraków championship. Dates show when videos went live on YouTube.
   videos:
     - title:
         pl: Mini Stars (freestyle pom)

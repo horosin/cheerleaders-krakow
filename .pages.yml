@@ -139,14 +139,28 @@ content:
           - name: mapUrl
             label: Link do miejsca treningów w Mapach Google
             type: string
-          - name: addressLines
-            localized: true
-            label: Linie adresu
-            description: "Każdy wpis to osobna linia adresu."
-            type: string
-            list:
-              collapsible:
-                collapsed: true
+          - name: trainingVenue
+            label: Miejsce treningów
+            description: "Ten adres pojawia się przy zapisach i w stopce. Adres zawodów podaj osobno w sekcji Mistrzostwa."
+            type: object
+            fields:
+              - name: name
+                localized: true
+                label: Nazwa miejsca
+                type: string
+                required: true
+              - name: street
+                label: Ulica lub osiedle i numer
+                type: string
+                required: true
+              - name: postalCode
+                label: Kod pocztowy
+                type: string
+                required: true
+              - name: city
+                label: Miejscowość
+                type: string
+                required: true
       - name: socials
         label: Media społecznościowe
         type: object
@@ -311,6 +325,13 @@ content:
           - name: subtitle
             label: Podtytuł
             type: text
+          - name: metaTitle
+            label: Tytuł w wyszukiwarkach
+            description: "Nazwa klubu pojawi się na końcu tytułu automatycznie."
+            type: string
+          - name: metaDescription
+            label: Opis w wyszukiwarkach i mediach społecznościowych
+            type: text
           - name: primaryCta
             label: Przycisk główny
             type: object
@@ -461,6 +482,14 @@ content:
             required: true
             label: Opis
             type: text
+          - name: audience
+            localized: true
+            label: Kto może dołączyć?
+            type: text
+          - name: practice
+            localized: true
+            label: Co ćwiczymy?
+            type: text
           - name: primaryCta
             label: Przycisk główny
             type: object
@@ -567,6 +596,7 @@ content:
         type: string
       - name: excerpt
         label: Zajawka
+        description: "Podsumuj wpis w jednym lub dwóch zdaniach. Zajawka jest też opisem strony w wyszukiwarkach i mediach społecznościowych."
         type: text
       - name: heroImage
         label: Obraz główny
@@ -807,6 +837,10 @@ content:
       - name: title
         label: Tytuł
         type: string
+      - name: description
+        label: Opis w wyszukiwarkach i mediach społecznościowych
+        description: "Jeśli pole jest puste, użyjemy pierwszego akapitu strony."
+        type: text
       - name: navLabel
         label: Etykieta nawigacji
         description: "Krótka nazwa używana w menu nawigacji."
@@ -834,6 +868,10 @@ content:
       - name: title
         label: Tytuł
         type: string
+      - name: description
+        label: Opis w wyszukiwarkach i mediach społecznościowych
+        description: "Jeśli pole jest puste, użyjemy pierwszego akapitu strony."
+        type: text
       - name: navLabel
         label: Etykieta nawigacji
         description: "Krótka nazwa używana w menu nawigacji."

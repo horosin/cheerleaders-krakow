@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 
 import { ChampionshipView } from "@/components/championship/ChampionshipView"
+import { BreadcrumbData } from "@/components/structured-data"
 import {
   formatDateRange,
   getChampionshipContentBySlug,
@@ -8,8 +9,8 @@ import {
   getLatestChampionshipSlug,
 } from "@/lib/content"
 import { championshipPaths, dateLocales, type Locale } from "@/lib/i18n"
-import { renderMarkdown, splitSectionHeading } from "@/lib/markdown"
-import { alternates } from "@/lib/site-url"
+import { markdownSummary, renderMarkdown, splitSectionHeading } from "@/lib/markdown"
+import { pageMetadata } from "@/lib/site-url"
 
 export function getChampionshipParams() {
   return getChampionshipSlugs().map((slug) => ({ slug }))
@@ -18,19 +19,30 @@ export function getChampionshipParams() {
 export function getChampionshipMetadata(lang: Locale, slug = getLatestChampionshipSlug()) {
   if (!slug) return {}
   const content = getChampionshipContentBySlug(slug, lang)
-  if (!content || content.redirectUrl !== undefined) return {}
-
-  const { title, subtitle } = content.page
-  const archiveDescription = lang === "en"
-    ? "Competition report and original materials from the Cheerleaders Kraków archive."
-    : "Relacja z zawodów i materiały z archiwum Cheerleaders Kraków."
-  return {
-    title: [title, subtitle, "Cheerleaders Kraków"].filter(Boolean).join(" | "),
-    description: content.currentEdition
-      ? [subtitle, archiveDescription].filter(Boolean).join(". ")
-      : [title, subtitle].filter(Boolean).join(". "),
-    alternates: alternates(championshipPaths(slug), lang),
+  if (!content) return {}
+  if (content.redirectUrl !== undefined) {
+    return {
+      title: [content.title, content.subtitle].filter(Boolean).join(" | "),
+      alternates: { canonical: content.redirectUrl },
+      robots: { index: false, follow: true },
+    }
   }
+
+  const { title, subtitle, dateStart, eyebrow } = content.page
+  const paths = championshipPaths(slug)
+  const intro = content.sections.find(section => section.id === "description")?.body
+  // Distinguish editions in short previews. The early local competitions predate ICCK.
+  const year = dateStart?.slice(0, 4)
+  const edition = year && eyebrow?.includes("ICCK")
+    ? `ICCK ${year} | ${title}`
+    : [title, year || subtitle].filter(Boolean).join(" ")
+  return pageMetadata({
+    lang,
+    path: content.bilingual ? paths : paths[lang],
+    title: edition,
+    includeSiteName: false,
+    description: markdownSummary(intro) || [title, subtitle].filter(Boolean).join(". "),
+  })
 }
 
 export function LatestChampionshipPage({ lang }: { lang: Locale }) {
@@ -49,7 +61,7 @@ export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang:
       <main className="px-4 py-16 text-center">
         <meta httpEquiv="refresh" content={`0;url=${content.redirectUrl}`} />
         <a className="text-link" href={content.redirectUrl}>
-          {content.redirectUrl}
+          {content.title}
         </a>
       </main>
     )
@@ -67,6 +79,7 @@ export async function ChampionshipYearPage({ slug, lang }: { slug: string; lang:
 
   return (
     <main>
+      <BreadcrumbData lang={lang} title={[page.title, page.subtitle].filter(Boolean).join(", ")} />
       <ChampionshipView
         lang={lang}
         currentEdition={content.currentEdition}

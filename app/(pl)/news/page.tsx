@@ -2,12 +2,15 @@ import Link from "next/link"
 
 import { Icon } from "@/components/icon"
 import { PageIntro } from "@/components/section-heading"
+import { BreadcrumbData } from "@/components/structured-data"
 import { getAllNewsPosts, getNewsIndex } from "@/lib/content"
 import { getPolishDateParts } from "@/lib/content/date"
+import { imageSrcSet } from "@/lib/static-images.mjs"
+import { pageMetadata } from "@/lib/site-url"
 
 export function generateMetadata() {
   const { title, description } = getNewsIndex()
-  return { title: `${title} | Cheerleaders Kraków`, description }
+  return pageMetadata({ lang: "pl", path: "/news/", title, description })
 }
 
 export default function NewsPage() {
@@ -16,6 +19,7 @@ export default function NewsPage() {
 
   return (
     <main>
+      <BreadcrumbData lang="pl" title={newsIndex.title} />
       <PageIntro {...newsIndex} compact />
 
       <section className="site-wrap max-w-5xl divide-y py-4 md:py-6">
@@ -51,7 +55,7 @@ export default function NewsPage() {
               </div>
               {post.heroImage && (
                 <div className="news-photo hidden aspect-[3/2] w-[25%] shrink-0 md:block">
-                  <img src={post.heroImage} alt="" loading="lazy" />
+                  <img src={post.heroImage} srcSet={imageSrcSet(post.heroImage, "news")} sizes="(max-width: 767px) 0px, 256px" alt="" loading="lazy" />
                 </div>
               )}
             </article>

@@ -2,8 +2,8 @@
 title: V Mistrzostwa Polski w Cheerleadingu Sportowym
 date: 2022-04-03
 category: Mistrzostwa Polski
-excerpt: Turniej w Józefowie zakończyliśmy z miejscem na najwyższym stopniu
-  podium oraz kolejnymi finałowymi rezultatami.
+excerpt: Mini Stars Kids wygrały we freestyle pom w kategorii dzieci
+  na mistrzostwach Polski w Józefowie w 2022 roku. Sprawdź też wyniki Mini Stars i Chilli.
 ---
 V Mistrzostwa Polski w Cheerleadingu Sportowym odbyły się w **Józefowie** w dniach **1-3 kwietnia 2022**.
 

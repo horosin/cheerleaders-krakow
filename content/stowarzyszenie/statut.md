@@ -1,5 +1,6 @@
 ---
 title: Statut
+description: Pobierz statut Stowarzyszenia Cheerleaders Kraków w formacie PDF. Dokument zawiera tekst jednolity z 5 czerwca 2023 r.
 navLabel: Statut
 order: 2
 ---

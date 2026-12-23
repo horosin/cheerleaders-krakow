@@ -2,8 +2,8 @@
 title: VIII Mistrzostwa Polski w Cheerleadingu Sportowym
 date: 2025-04-06
 category: Mistrzostwa Polski
-excerpt: Tegoroczne mistrzostwa w Grodzisku Mazowieckim przyniosły naszej
-  drużynie miejsca na podium w kilku konkurencjach.
+excerpt: Na mistrzostwach Polski w 2025 roku Dagmara i Gaja wygrały w cheer jazz,
+  Chilli zajęły drugie miejsce we freestyle pom, a Mini Stars dwa razy były trzecie.
 ---
 VIII Mistrzostwa Polski w Cheerleadingu Sportowym odbyły się w **Grodzisku Mazowieckim** w dniach **4-6 kwietnia 2025**.
 

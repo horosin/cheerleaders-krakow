@@ -1,5 +1,6 @@
 ---
 title: Walne zgromadzenie
+description: Terminy i miejsce walnych zebrań członków Stowarzyszenia Cheerleaders Kraków, ogłoszenia zarządu i archiwalne porządki obrad.
 navLabel: Walne zgromadzenie
 order: 4
 ---
