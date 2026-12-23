@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import test from "node:test"
 import matter from "gray-matter"
 
@@ -70,12 +70,43 @@ test("Pages CMS shares the championship photo and localizes the invitation and m
   assert.ok(highlight.fields.some(({ name }) => name === "mediaLabel"))
 })
 
-test("English navigation links directly to the Polish news and association pages", () => {
+test("News covers have descriptions and the editor exposes both fields", () => {
+  const { fields } = cms.content.find(entry => entry.name === "news_posts")
+  assert.ok(fields.some(field => field.name === "heroImage" && field.type === "image"))
+  assert.ok(fields.some(field => field.name === "heroImageAlt" && field.type === "string"))
+  for (const file of readdirSync(new URL("../content/news/", import.meta.url))) {
+    if (!file.endsWith(".md")) continue
+    const news = frontmatter(`news/${file.slice(0, -3)}`)
+    if (!news.heroImage) continue
+    assert.ok(news.heroImageAlt?.trim(), file)
+    if (news.heroImage.startsWith("/")) {
+      assert.ok(existsSync(new URL(`../public${news.heroImage}`, import.meta.url)), file)
+    }
+  }
+})
+
+test("Locally hosted video posters exist in the static export source", () => {
+  const { videosIndex } = frontmatter("site")
+  for (const { thumbnail } of videosIndex.videos) {
+    if (thumbnail?.startsWith("/")) {
+      assert.ok(existsSync(new URL(`../public${thumbnail}`, import.meta.url)), thumbnail)
+    }
+  }
+})
+
+test("Both headers keep news accessible and leave association pages to the footer", () => {
   const { nav, footerColumns } = frontmatter("site")
-  const links = nav.en.flatMap((item) => item.children ?? [item])
-  for (const path of ["/news/", "/stowarzyszenie/o-nas/"]) {
-    assert.ok(links.some(({ href }) => href === path), path)
-    assert.ok(footerColumns.en.some(({ links }) => links?.some(({ href }) => href === path)), path)
+  const slugs = ["o-nas", "statut", "deklaracje", "walne-zgromadzenie", "standardy-ochrony-maloletnich"]
+  for (const lang of locales) {
+    const header = nav[lang].flatMap(item => [item, ...(item.children ?? [])])
+    const footer = footerColumns[lang].flatMap(column => column.links ?? [])
+    assert.ok(header.some(link => link.href === "/news/"), lang)
+    assert.ok(footer.some(link => link.href === "/news/"), lang)
+    assert.ok(!header.some(link => link.href?.startsWith("/stowarzyszenie/")), lang)
+    for (const slug of slugs) {
+      const path = `/stowarzyszenie/${slug}/`
+      assert.equal(footer.filter(link => link.href === path).length, 1, `${lang} ${path}`)
+    }
   }
 })
 

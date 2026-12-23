@@ -2,39 +2,28 @@
 title: Nabór do grup turniejowych
 date: 2026-04-19
 category: Nabory
-excerpt: Zdobądź z nami szczyty i dołącz do drużyny Wicemistrzyń Polski 2026
+excerpt: Lubisz tańczyć i chcesz występować na zawodach? Sprawdź, jak dołączyć do grupy turniejowej.
 heroImage: /uploads/cheer.jpg
+heroImageAlt: Zespół Chilli z medalami i pucharem na podium mistrzostw Polski.
 ---
-**Zdobądź z nami szczyty i dołącz do drużyny Wicemistrzyń Polski 2025**  
-**Poszukujemy nowych pełnych energii osób w wieku od 5 lat do 30+, które chcą:**  
-- rozwijać umiejętności taneczne, gimnastyczne i akrobatyczne   
-- występować na turniejach i pokazach sportowych  
-- przeżywać niesamowite emocje w zgranym zespole
+**Zdobądź z nami szczyty i dołącz do drużyny Wicemistrzyń Polski 2025**
 
-  
-**CO OFERUJEMY**  
--profesjonalne treningi  prowadzone przez  wykwalifikowanych instruktorów  
--możliwość startów w zawodach krajowych i zagranicznych  
-- przyjazną, motywująca atmosferę i niezapomniane wspomnienia   
-- udział w obozach sportowych- letnim i zimowym
+Zapraszamy dzieci od 5. roku życia, młodzież i dorosłych, także osoby po trzydziestce.
 
-  
-**MIEJSCE TRENINGÓW**  
-os. Kalinowe 18 - sala gimnastyczna
+## Co oferujemy
 
-  
-**WYPEŁNIJ  ANKIETĘ ZAPISU**
+- Treningi tańca, gimnastyki i akrobatyki pod okiem wykwalifikowanych instruktorów
+- Występy na pokazach sportowych i starty w zawodach w Polsce i za granicą
+- Udział w obozach sportowych latem i zimą
+- Przyjazną atmosferę w zgranym zespole
 
-++[https://forms.gle/VwvemV7gYxaPT1ga7](https://forms.gle/VwvemV7gYxaPT1ga7)++
+## Jak się zapisać
 
+[Wypełnij ankietę zapisu](https://forms.gle/VwvemV7gYxaPT1ga7) i [sprawdź terminy castingów na Instagramie](https://www.instagram.com/cheerleaders_krakow/).
 
+## Treningi i kontakt
 
-**TERMINY CASTINGÓW**
+Sala gimnastyczna, os. Kalinowe 18. Porozmawiaj z nami podczas zajęć w środy i piątki od 15:30 do 20:00.
 
-[https://www.instagram.com/cheerleaders_krakow/](https://www.instagram.com/cheerleaders_krakow/)
-
-  
-**INFO**   
-telefonicznie 690278117  
-mailowo  [cheerleaders.krakow@gmail.com](mailto:cheerleaders.krakow@gmail.com)  
-osobiście podczas zajęć  - środa, piątek od 15:30- 20:00 sala gimnastyczna    
+- Telefon [690 278 117](tel:+48690278117)
+- E-mail [cheerleaders.krakow@gmail.com](mailto:cheerleaders.krakow@gmail.com)

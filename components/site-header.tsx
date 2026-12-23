@@ -8,6 +8,7 @@ import { Globe2, X } from "lucide-react"
 
 import { ChampionshipArchive } from "@/components/championship/ChampionshipArchive"
 import { Icon } from "@/components/icon"
+import { SocialLinks } from "@/components/social-links"
 import { Button } from "@/components/ui/button"
 import type { NavItem, SiteConfig } from "@/lib/content/types"
 import { polishOnly, routes, translatedPaths, type Locale } from "@/lib/i18n"
@@ -17,9 +18,9 @@ function NavLabel({ item, compact = false }: { item: NavItem; compact?: boolean 
   return (
     <>
       <span lang={item.autoChildren === "championship" ? "en" : undefined}>
-        {compact && <span className="min-[380px]:hidden">ICCK </span>}
-        <span className={compact ? "max-[380px]:sr-only" : undefined}>{item.label}</span>
-        {item.year && <span className={compact ? "max-[468px]:sr-only" : undefined}> {item.year}</span>}
+        {compact && <span aria-hidden="true" className="sm:hidden">ICCK</span>}
+        <span className={compact ? "max-sm:sr-only" : undefined}>{item.label}</span>
+        {item.year && <span className={compact ? "max-[360px]:sr-only" : undefined}> {item.year}</span>}
       </span>
       {item.href?.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
       {item.badge && (
@@ -28,29 +29,6 @@ function NavLabel({ item, compact = false }: { item: NavItem; compact?: boolean 
         </span>
       )}
     </>
-  )
-}
-
-function SocialLinks({ site }: { site: SiteConfig }) {
-  if (!site.socials?.length) return null
-  return (
-    <div className="flex items-center">
-      {site.socials.map(({ label, href }) => {
-        const name = label.trim().toLowerCase()
-        return (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={label}
-            className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-background-soft hover:text-primary"
-          >
-            <Icon name={name === "tiktok" ? "music_note" : name} className="size-[18px]" />
-          </a>
-        )
-      })}
-    </div>
   )
 }
 
@@ -128,18 +106,18 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
   return (
     <header
       ref={header}
-      className="sticky top-0 z-50 bg-white shadow-[0_1px_0_var(--border)]"
+      className="sticky top-0 z-50 bg-white"
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           closeMenu()
         }
       }}
     >
-      <div className="mx-auto flex h-(--header-height) max-w-[1424px] items-center justify-between gap-2 px-(--gutter)">
+      <div className="site-wrap flex h-(--header-height) items-center justify-between gap-2 max-sm:w-[calc(100%-1.75rem)]">
         <Link
           href={routes.home[lang]}
           onClick={closeMenu}
-          className="relative z-10 flex h-full w-[min(36vw,10.25rem)] shrink-0 items-center lg:w-51"
+          className="relative z-10 flex h-full w-[min(33vw,8.75rem)] items-center lg:w-44"
         >
           {site.logo ? (
             <img
@@ -147,7 +125,7 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
               alt={site.title}
               width={204}
               height={114}
-              className="pointer-events-none absolute -top-1.5 aspect-[767/430] w-full object-contain min-[360px]:-top-2.5 lg:-top-3.5"
+              className="pointer-events-none absolute aspect-[767/430] w-full object-contain"
             />
           ) : (
             <span className="text-xl font-extrabold tracking-tight">{site.title}</span>
@@ -164,7 +142,7 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
             if (value !== dismissedMenu.current) setDesktopMenu(value)
           }}
         >
-          <NavigationMenu.List className="flex items-center gap-[clamp(1rem,1.5vw,2rem)]">
+          <NavigationMenu.List className="flex items-center gap-3 min-[1216px]:gap-5 xl:gap-7">
             {nav.map((item, index) => {
               const menuId = `item-${index}`
               const allowOpen = () => {
@@ -178,7 +156,7 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
                   value={menuId}
                   className={cn(
                     "relative flex items-center text-sm font-semibold whitespace-nowrap",
-                    active && "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary"
+                    active && "text-primary"
                   )}
                 >
                   {item.href && (
@@ -219,7 +197,7 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
                               href={href}
                               lang={linkLang}
                               hrefLang={polishOnly(href) ? "pl" : linkLang}
-                              className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium whitespace-normal hover:bg-background-soft hover:text-primary aria-current:text-primary"
+                              className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium whitespace-normal hover:bg-background-soft hover:text-primary aria-[current=page]:text-primary"
                             >
                               {label}
                               {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
@@ -241,11 +219,8 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
         </NavigationMenu.Root>
 
         <div className="flex items-center gap-0 sm:gap-2 xl:gap-3">
-          <div className="hidden min-[1392px]:block">
-            <SocialLinks site={site} />
-          </div>
           {competition?.href && (
-            <Button asChild className="gap-1 px-2 text-xs min-[410px]:px-3 min-[410px]:text-[13px] sm:px-6 sm:text-sm min-[1152px]:hidden">
+            <Button asChild className="gap-1 px-3 text-xs min-[410px]:px-4 min-[410px]:text-[13px] sm:px-6 sm:text-sm min-[1152px]:hidden">
               <Link href={competition.href} onClick={closeMenu}>
                 <NavLabel item={competition} compact />
               </Link>
@@ -269,7 +244,7 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
             ref={toggle}
             size="icon"
             variant="ghost"
-            className="-mr-2 min-[1152px]:hidden"
+            className="min-[1152px]:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? closeMenuLabel : openMenu}
@@ -283,52 +258,72 @@ export function SiteHeader({ site, lang }: { site: SiteConfig; lang: Locale }) {
         id="mobile-nav"
         hidden={!menuOpen}
         aria-label={mainNavigation}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto bg-white px-(--gutter) py-6 shadow-(--shadow-menu) min-[1152px]:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain border-t bg-white px-(--gutter) pt-3 pb-5 shadow-(--shadow-menu) min-[1152px]:hidden"
       >
-        {nav.map((item, index) => (
-          <div key={item.label} className="border-b py-1 last:mb-2">
-            <div className="flex flex-wrap items-center justify-between gap-x-3">
-              {item.href ? (
+        {nav.map(item => {
+          const nested = !!item.children?.length || !!item.archive?.length
+          const current = item.children?.some(child => isActive(child.href)) ||
+            item.archive?.some(child => isActive(child.href))
+          return (
+            <div key={item.label} className="relative border-b py-1">
+              {item.href && (
                 <Link
                   href={item.href}
-                  className="flex min-h-11 grow items-center gap-2 font-bold aria-current:text-primary"
+                  className={cn(
+                    "flex min-h-12 items-center gap-2 font-bold hover:text-primary aria-[current=page]:text-primary",
+                    nested && "mr-14",
+                    current && "text-primary"
+                  )}
                   onClick={closeMenu}
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   <NavLabel item={item} />
                 </Link>
-              ) : (
-                <p className="py-2 font-bold">{item.label}</p>
               )}
-              {index === 0 && competition && site.cta && (
-                <a className="text-link text-sm" href={site.cta.href} onClick={closeMenu}>
-                  {site.cta.label}
-                  <Icon name="arrow_forward" className="size-4" />
-                </a>
+              {nested && (
+                <details key={String(menuOpen)} className="group" open={menuOpen && current}>
+                  <summary
+                    className={cn(
+                      "flex min-h-12 cursor-pointer list-none items-center justify-between font-bold hover:text-primary [&::-webkit-details-marker]:hidden",
+                      item.href ? "absolute top-1 right-0 w-12 justify-center" : "pr-3.5",
+                      current && "text-primary"
+                    )}
+                  >
+                    <span className={item.href ? "sr-only" : undefined}>{item.label}</span>
+                    <Icon name="expand_more" className="size-5 transition-transform group-open:rotate-180" />
+                  </summary>
+                  {item.children?.map(({ href, label, lang: linkLang }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      lang={linkLang}
+                      hrefLang={polishOnly(href) ? "pl" : linkLang}
+                      className="flex min-h-11 items-center gap-2 pl-4 text-sm font-medium text-muted-foreground hover:text-primary aria-[current=page]:text-primary"
+                      onClick={closeMenu}
+                      aria-current={isActive(href, true) ? "page" : undefined}
+                    >
+                      {label}
+                      {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
+                    </Link>
+                  ))}
+                  {!!item.archive?.length && (
+                    <div className="pt-2 pl-4">
+                      <ChampionshipArchive editions={item.archive} pathname={pathname} language={lang} menu="mobile" onNavigate={closeMenu} />
+                    </div>
+                  )}
+                </details>
               )}
             </div>
-            {item.children?.map(({ href, label, lang: linkLang }) => (
-              <Link
-                key={href}
-                href={href}
-                lang={linkLang}
-                hrefLang={polishOnly(href) ? "pl" : linkLang}
-                className="flex min-h-11 items-center gap-2 pl-4 text-sm text-muted-foreground hover:text-primary aria-current:text-primary"
-                onClick={closeMenu}
-                aria-current={isActive(href, true) ? "page" : undefined}
-              >
-                {label}
-                {href.startsWith("https://") && <Icon name="arrow_outward" className="size-4" />}
-              </Link>
-            ))}
-            {!!item.archive?.length && (
-              <div className="pt-2 pl-4">
-                <ChampionshipArchive editions={item.archive} pathname={pathname} language={lang} menu="mobile" onNavigate={closeMenu} />
-              </div>
-            )}
-          </div>
-        ))}
-        <SocialLinks site={site} />
+          )
+        })}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
+          <SocialLinks socials={site.socials} />
+          {competition && site.cta && (
+            <Button asChild>
+              <a href={site.cta.href} onClick={closeMenu}>{site.cta.label}</a>
+            </Button>
+          )}
+        </div>
       </nav>
     </header>
   )

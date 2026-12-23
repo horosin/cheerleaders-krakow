@@ -22,7 +22,7 @@ export function VideosPage({ lang }: { lang: Locale }) {
       <PageIntro {...videosIndex} />
 
       {videos.length > 0 && (
-        <section className="site-wrap section-pad grid gap-x-12 gap-y-20 md:grid-cols-2">
+        <section className="site-wrap section-pad grid gap-x-10 gap-y-12 md:grid-cols-2">
           {videos.map((video) => (
             <VideoCard
               key={video.youtubeId}

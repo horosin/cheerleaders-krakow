@@ -12,8 +12,8 @@ export const metadata = { title: "404 | Cheerleaders Kraków" }
 export default function GlobalNotFound() {
   return (
     <html lang="pl">
-      <body>
-        <main className="relative isolate grid min-h-dvh place-items-center overflow-hidden bg-background-soft">
+      <body className="font-sans antialiased">
+        <main className="ribbon-panel club-hero my-(--edge) min-h-[calc(100dvh-2*var(--edge))]">
           <IntroRibbon />
           <div className="site-wrap section-pad text-center">
             <p className="eyebrow">Cheerleaders Kraków</p>

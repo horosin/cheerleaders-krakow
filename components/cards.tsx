@@ -3,7 +3,10 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/icon"
 import type { Locale } from "@/lib/i18n"
-import type { Team } from "@/lib/content/types"
+import { VideoPoster } from "@/components/video-player"
+import { formatDateLong } from "@/lib/content/date"
+import type { FundingGrant, NewsPost, Team } from "@/lib/content/types"
+import { cn } from "@/lib/utils"
 
 export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Locale }) {
   return (
@@ -14,7 +17,7 @@ export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Local
             src={logo}
             alt={name}
             draggable={false}
-            className="h-20 w-full max-w-32 object-contain xl:h-24 xl:max-w-36"
+            className="h-20 w-full max-w-[min(85%,8rem)] object-contain xl:h-21"
           />
         ) : (
           <>
@@ -24,7 +27,7 @@ export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Local
         )}
       </h3>
       <p className="text-sm font-medium text-balance max-[350px]:max-w-[12ch]">
-        <span className="mb-0.5 block text-xs font-medium text-muted-foreground">{lang === "pl" ? "Trener" : "Coach"}</span>
+        <span className="mb-0.5 block text-xs font-medium text-muted-foreground">{lang === "pl" ? "Trenerka" : "Coach"}</span>
         {coach}
       </p>
     </article>
@@ -76,35 +79,25 @@ export function SponsorCard({
   )
 }
 
-export function NewsCard({
-  title,
-  excerpt,
-  date,
-  category,
-  href,
-}: {
-  title: string
-  excerpt: string
-  date: string
-  category?: string
-  href: string
-}) {
+export function NewsCard({ post }: { post: NewsPost }) {
   return (
-    <article className="news-entry flex flex-col rounded-xl bg-card p-5 sm:p-6 xl:p-7">
-      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        <span className="font-bold text-primary tabular-nums">{date}</span>
-        {category && <span className="text-muted-foreground">{category}</span>}
+    <article className="news-entry flex flex-col gap-3">
+      {post.heroImage && (
+        <div className="news-photo mb-2 aspect-[3/2]">
+          <img src={post.heroImage} alt="" loading="lazy" />
+        </div>
+      )}
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+        <time dateTime={post.date} className="font-bold text-primary">
+          {formatDateLong(post.date, "pl-PL")}
+        </time>
+        {post.category && <span className="text-muted-foreground">{post.category}</span>}
       </div>
-      <h3 className="mb-3 text-[1.375rem] leading-tight font-bold tracking-tight text-pretty xl:text-2xl">
-        <Link href={href}>{title}</Link>
+      <h3 className="flex items-start justify-between gap-3 text-[1.375rem] leading-tight font-bold tracking-tight text-pretty xl:text-2xl">
+        <Link href={`/news/${post.slug}/`}>{post.title}</Link>
+        <Icon name="arrow_forward" className="mt-1 size-5 shrink-0 text-primary" />
       </h3>
-      <p className="mb-4 line-clamp-3 leading-relaxed text-pretty text-muted-foreground sm:line-clamp-4">
-        {excerpt}
-      </p>
-      <span className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-primary" aria-hidden="true">
-        Czytaj więcej
-        <Icon name="arrow_forward" className="size-4" />
-      </span>
+      <p className="line-clamp-4 leading-relaxed text-pretty text-muted-foreground">{post.excerpt}</p>
     </article>
   )
 }
@@ -123,39 +116,24 @@ export function VideoCard({
   youtubeId: string
 }) {
   return (
-    <article className="group cursor-pointer flex flex-col gap-6">
+    <article>
       <a
         href={`https://www.youtube.com/watch?v=${youtubeId}`}
         target="_blank"
         rel="noreferrer"
-        className="relative aspect-video overflow-hidden rounded-xl bg-muted"
+        className="group block rounded-xl"
       >
-        <img
-          src={thumbnail}
-          alt={title}
-          className="h-full w-full object-cover transition-transform motion-safe:group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-300" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex size-16 items-center justify-center rounded-full bg-primary group-hover:bg-primary-hover">
-            <Icon name="play_arrow" className="size-8 text-white" />
-          </div>
+        <VideoPoster src={thumbnail} />
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted-foreground">
+          <span className="font-bold text-primary">{date}</span>
+          {category && <span>{category}</span>}
         </div>
-      </a>
-      <div className="flex flex-col gap-3 px-1">
-        <div className="flex items-center gap-4 text-xs font-bold tracking-[0.15em] text-muted-foreground uppercase">
-          <span className="text-primary">{date}</span>
-          {category && (
-            <>
-              <span className="w-1 h-1 rounded-full bg-input" />
-              <span>{category}</span>
-            </>
-          )}
-        </div>
-        <h2 className="text-2xl font-bold tracking-tight group-hover:text-primary">
+        <h2 className="mt-2 flex items-start justify-between gap-3 text-2xl leading-tight font-bold tracking-tight text-pretty group-hover:text-primary">
           {title}
+          <span className="sr-only"> (YouTube)</span>
+          <Icon name="arrow_outward" className="mt-1 size-5 shrink-0 text-primary" />
         </h2>
-      </div>
+      </a>
     </article>
   )
 }
@@ -169,65 +147,50 @@ export function FundingCard({
   supportAmount,
   accentColor,
   icon,
-}: {
-  organization: string
-  period: string
-  title: string
-  summary: string
-  reportUrl?: string
-  supportAmount?: string
-  accentColor: string
-  icon: string
-}) {
+  compact = false,
+}: FundingGrant & { compact?: boolean }) {
+  const Heading = compact ? "h3" : "h2"
   return (
-    <div className="mb-8 rounded-xl bg-background-soft p-6 last:mb-0 md:p-10">
-      <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
-        <div className="hidden size-44 shrink-0 items-center justify-center rounded-xl bg-white p-5 md:flex">
-          <div className="text-center">
-            <Icon
-              name={icon}
-              className="mx-auto mb-2 size-12"
-              style={{ color: accentColor }}
-              strokeWidth={1.5}
-            />
-            <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-              {organization}
-            </div>
-          </div>
-        </div>
-        <div className="flex-1">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <span className="eyebrow">
-              {organization}
-            </span>
-            <span className="text-sm whitespace-nowrap text-muted-foreground">
-              Realizacja: {period}
-            </span>
-          </div>
-          <h2 className="mb-4 text-2xl leading-tight font-bold tracking-tight md:text-3xl">
-            {title}
-          </h2>
-          {supportAmount && (
-            <div className="mb-5 inline-flex flex-col rounded-lg bg-white px-4 py-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                Kwota wsparcia
-              </span>
-              <span className="text-lg font-bold text-primary">
-                {supportAmount}
-              </span>
-            </div>
-          )}
-          <p className="leading-relaxed text-muted-foreground">{summary}</p>
-          {reportUrl && (
-            <Button asChild className="mt-6">
-              <a href={reportUrl}>
-                <Icon name="download" className="size-4" />
-                Pobierz sprawozdanie
-              </a>
-            </Button>
-          )}
-        </div>
+    <article className={cn(
+      "grid content-start gap-4",
+      compact ? "border-t border-input pt-5 md:row-span-4 md:grid-rows-subgrid" : "gap-x-10 py-8 md:grid-cols-[1fr_auto] md:py-12"
+    )}>
+      <div className="grid grid-cols-[auto_1fr_auto] items-start gap-2 text-sm font-semibold text-muted-foreground">
+        <Icon name={icon} className="size-5" style={{ color: accentColor }} />
+        <span>{organization}</span>
+        <span className="tabular-nums">{period}</span>
       </div>
-    </div>
+      <Heading className={cn(
+        "text-xl leading-tight font-bold tracking-tight text-pretty",
+        !compact && "md:col-start-1 md:text-3xl"
+      )}>
+        {title}
+      </Heading>
+      {supportAmount && (
+        <p className={cn(
+          "font-medium text-muted-foreground",
+          compact
+            ? "flex flex-wrap items-baseline gap-x-2 text-sm"
+            : "text-xs md:col-start-2 md:row-span-3 md:row-start-1 md:min-w-48 md:text-right"
+        )}>
+          Kwota wsparcia{" "}
+          <span className={cn(
+            "font-bold whitespace-nowrap text-primary tabular-nums",
+            !compact && "mt-0.5 block text-lg"
+          )}>{supportAmount}</span>
+        </p>
+      )}
+      <div className={compact ? "text-sm md:row-start-4" : "md:col-start-1"}>
+        <p className="leading-relaxed text-pretty text-muted-foreground">{summary}</p>
+        {reportUrl && (
+          <Button asChild className="mt-4">
+            <a href={reportUrl}>
+              <Icon name="download" />
+              Pobierz sprawozdanie
+            </a>
+          </Button>
+        )}
+      </div>
+    </article>
   )
 }

@@ -2,12 +2,12 @@
 hero:
   pl:
     title: Cheerleaders Kraków
-    subtitle: Kształtujemy scenę polskiego cheerleadingu już od 25 lat
+    subtitle: Od 25 lat kształtujemy scenę polskiego cheerleadingu.
     primaryCta:
       label: Dołącz do nas
       href: /#kontakt
     secondaryCta:
-      label: Poznaj nas
+      label: Poznaj zespoły
       href: /#teams
   en:
     title: Cheerleaders Kraków
@@ -46,15 +46,14 @@ clubSection:
   pl:
     eyebrow: Z życia klubu
     title: Aktualności
-    ctaLabel: Archiwum
+    ctaLabel: Wszystkie aktualności
     ctaHref: /news/
   en:
     eyebrow: About the club
-    title: At home in Nowa Huta
-    description: We train at the Janusz Korczak Youth Cultural Centre in Kraków’s
-      Nowa Huta district. Our youngest dancers start at five. We practise pom
-      and jazz routines, go to training camps and compete in teams and pairs
-      across Poland and abroad.
+    title: Cheerleading in Kraków
+    description: Our youngest dancers start at five. We practise freestyle pom
+      and cheer jazz at the Janusz Korczak Youth Cultural Centre. We compete
+      in teams and pairs across Poland and abroad.
     image: /uploads/cheer.jpg
     imageAlt: Chilli celebrating with their medals and trophy at the Polish championships
     ctaLabel: Club news and results (in Polish)

@@ -54,10 +54,16 @@ export function SiteLayout({ children, lang }: { children: React.ReactNode; lang
 
   return (
     <html lang={lang}>
-      <body className="min-h-screen font-sans antialiased selection:bg-primary selection:text-primary-foreground">
+      <body id="top" className="flex min-h-screen flex-col font-sans antialiased selection:bg-primary selection:text-primary-foreground">
         <GoogleAnalytics />
+        <a
+          href="#content"
+          className="sr-only z-[60] rounded-full bg-primary font-bold text-white focus:fixed focus:top-3 focus:left-4 focus:not-sr-only focus:px-6 focus:py-3"
+        >
+          {lang === "pl" ? "Przejdź do treści" : "Skip to content"}
+        </a>
         <SiteHeader lang={lang} site={{ ...site, nav }} />
-        {children}
+        <div id="content" tabIndex={-1} className="focus:outline-none">{children}</div>
         <SiteFooter lang={lang} site={{ ...site, footerColumns }} />
       </body>
     </html>

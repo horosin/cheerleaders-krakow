@@ -108,7 +108,10 @@ export function LogoCarousel({ lang, id, eyebrow, title, children }: LogoCarouse
         <SectionHeading
           eyebrow={eyebrow}
           title={title}
-          className="max-[375px]:[&_h2]:text-[1.75rem]"
+          className={cn(
+            "max-[375px]:[&_h2]:text-[1.75rem]",
+            teams && "lg:[&_h2]:text-[clamp(2rem,2.7vw,2.5rem)]"
+          )}
         />
         {scrollable && (
           <div className="grid shrink-0 grid-cols-2 items-center gap-x-2 gap-y-1 sm:flex">

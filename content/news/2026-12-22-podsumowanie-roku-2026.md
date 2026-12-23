@@ -2,9 +2,10 @@
 title: Podsumowanie roku 2026
 date: 2026-12-22
 category: Podsumowanie roku
-excerpt: Kończymy kolejny rok pełen tańca, emocji i pięknych wspomnień!
-  Zobacz jesienne wyniki zespołów Chilli i Teen Dancers oraz podziękowania
-  dla zawodniczek, rodziców i instytucji, które nas wspierają.
+excerpt: Jesienne wyniki Chilli i Teen Dancers, występy w Krakowie
+  i podziękowania dla osób, które nas wspierają.
+heroImage: /uploads/championship/krakow-2026-trophies.webp
+heroImageAlt: Statuetki dla zawodników na mistrzostwach ICCK 2026 w Krakowie.
 ---
 **Kończymy kolejny rok pełen tańca, emocji i pięknych wspomnień!**
 

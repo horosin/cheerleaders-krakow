@@ -2,31 +2,18 @@
 title: Cheerleaders Kraków
 logo: /uploads/logos/cheerleaders-krakow.svg
 tagline:
-  pl: Trenujemy w Nowej Hucie. W zespołach i duetach reprezentujemy Kraków
-    na zawodach w Polsce i za granicą.
-  en: We train in Nowa Huta. Our teams and duos represent Kraków at competitions
-    in Poland and abroad.
+  pl: Nasze zespoły i duety reprezentują Kraków na zawodach w Polsce
+    i za granicą.
+  en: Our teams and duos represent Kraków at competitions in Poland and abroad.
 nav:
   pl:
-    - label: Strona Główna
+    - label: Strona główna
       href: /
     - label: Championship
       href: /championship/
       autoChildren: championship
     - label: Aktualności
       href: /news/
-    - label: Stowarzyszenie
-      children:
-        - label: O nas
-          href: /stowarzyszenie/o-nas/
-        - label: Statut
-          href: /stowarzyszenie/statut/
-        - label: Deklaracje
-          href: /stowarzyszenie/deklaracje/
-        - label: Walne zgromadzenie
-          href: /stowarzyszenie/walne-zgromadzenie/
-        - label: Standardy Ochrony Małoletnich
-          href: /stowarzyszenie/standardy-ochrony-maloletnich/
     - label: Pozostałe
       autoChildren: pozostale
       children:
@@ -48,16 +35,6 @@ nav:
       children:
         - label: Club news
           href: /news/
-        - label: About the association
-          href: /stowarzyszenie/o-nas/
-        - label: Statutes
-          href: /stowarzyszenie/statut/
-        - label: Membership forms
-          href: /stowarzyszenie/deklaracje/
-        - label: General meeting
-          href: /stowarzyszenie/walne-zgromadzenie/
-        - label: Child safeguarding
-          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: Public funding
           href: /finansowanie/
         - label: Donate 1.5% of your tax
@@ -73,7 +50,7 @@ footerColumns:
   pl:
     - title: Na skróty
       links:
-        - label: Strona Główna
+        - label: Strona główna
           href: /
         - label: Zawody ICCK
           href: /championship/
@@ -83,10 +60,20 @@ footerColumns:
           href: /news/
         - label: Filmy
           href: /filmy/
-    - title: Informacje
-      links:
         - label: Materiały marki
           href: /marka/
+    - title: Stowarzyszenie
+      links:
+        - label: O nas
+          href: /stowarzyszenie/o-nas/
+        - label: Statut
+          href: /stowarzyszenie/statut/
+        - label: Deklaracje
+          href: /stowarzyszenie/deklaracje/
+        - label: Walne zgromadzenie
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Standardy ochrony małoletnich
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: 1,5% podatku
           href: /pozostale/1-5-podatku/
         - label: Finansowanie
@@ -100,18 +87,24 @@ footerColumns:
           href: /championship/en/
         - label: Past editions
           href: /en/#archiwum-zawodow
+        - label: Club news (in Polish)
+          href: /news/
         - label: Videos
           href: /en/videos/
         - label: Brand assets
           href: /en/brand/
-    - title: In Polish
+    - title: Association (PL)
       links:
-        - label: Club news
-          href: /news/
-        - label: About the association
+        - label: About us
           href: /stowarzyszenie/o-nas/
+        - label: Statutes
+          href: /stowarzyszenie/statut/
         - label: Membership forms
           href: /stowarzyszenie/deklaracje/
+        - label: General meeting
+          href: /stowarzyszenie/walne-zgromadzenie/
+        - label: Child safeguarding
+          href: /stowarzyszenie/standardy-ochrony-maloletnich/
         - label: Public funding
           href: /finansowanie/
         - label: Donate 1.5% of your tax
@@ -119,6 +112,7 @@ footerColumns:
 contact:
   email: cheerleaders.krakow@gmail.com
   phone: +48 690 278 117
+  mapUrl: https://www.google.com/maps/search/?api=1&query=MDK+im.+Janusza+Korczaka+os.+Kalinowe+18+Krakow
   addressLines:
     pl:
       - Treningi w sali gimnastycznej
@@ -157,7 +151,7 @@ fundingIndex:
       title: Cheerleading sportem dla wszystkich 2026
       summary: Konkurs projektów dla klubów sportowych na realizację zadania własnego
         Gminy Miejskiej Kraków w zakresie sprzyjania rozwojowi sportu w 2026
-        roku. Wartość projektu wynosi 138 300 zł.
+        roku. Wartość projektu wynosi 138 300 zł.
       supportAmount: 37 000 zł
       accentColor: "#1e3a8a"
       icon: location_city
@@ -165,7 +159,7 @@ fundingIndex:
       period: "2026"
       title: Cheerleading sportem dla wszystkich 2026
       summary: Projekt realizowany przy wsparciu finansowym Województwa Małopolskiego.
-        Wartość projektu wynosi 19 500 zł.
+        Wartość projektu wynosi 19 500 zł.
       supportAmount: 10 000 zł
       accentColor: "#ec4899"
       icon: badge
@@ -173,7 +167,7 @@ fundingIndex:
       period: "2026"
       title: Program "Klub" 2026
       summary: Projekt dofinansowany ze środków Budżetu Państwa. Wartość projektu
-        wynosi 13 000 zł.
+        wynosi 13 000 zł.
       supportAmount: 12 000 zł
       accentColor: "#b91c1c"
       icon: policy
@@ -181,8 +175,8 @@ fundingIndex:
       period: "2025"
       title: Rządowy Program "KLUB" - edycja 2025
       summary: Działalność stowarzyszenia jest dofinansowana dzięki Rządowemu
-        Programowi "KLUB" - edycja 2025. Wartość wsparcia to 12 000 zł, a
-        całkowita kwota projektu wynosi 12 635 zł.
+        Programowi "KLUB" - edycja 2025. Wartość wsparcia to 12 000 zł, a
+        całkowita kwota projektu wynosi 12 635 zł.
       supportAmount: 12 000 zł
       accentColor: "#b91c1c"
       icon: policy
@@ -253,7 +247,7 @@ videosIndex:
       category:
         pl: Występ
         en: Performance
-      thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/hqdefault.jpg
+      thumbnail: https://i.ytimg.com/vi/4PhnO9vL164/maxresdefault.jpg
       youtubeId: 4PhnO9vL164
       order: 4
     - title:
@@ -273,7 +267,7 @@ videosIndex:
       category:
         pl: Relacja
         en: Highlights
-      thumbnail: https://i.ytimg.com/vi/r92KW5TyMhA/hqdefault.jpg
+      thumbnail: /uploads/championship/krakow-2024-film.jpg
       youtubeId: r92KW5TyMhA
       order: 6
 ---

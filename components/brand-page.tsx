@@ -24,20 +24,20 @@ export function BrandPage({ lang }: { lang: Locale }) {
       <PageIntro {...brand} />
       <section className="site-wrap section-pad">
         <SectionHeading {...brand.guidelines} />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {marks.map(({ name, logo }) => logo && (
             <a
               key={name}
               href={logo}
               download
-              className="group rounded-xl border p-5 hover:border-primary"
+              className="group flex flex-col rounded-xl border p-4 hover:border-primary first:sm:max-lg:col-span-2"
             >
               <div className="flex h-36 items-center justify-center">
                 <img src={logo} alt="" className="h-28 w-[85%] object-contain" />
               </div>
-              <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm font-bold group-hover:text-primary">
+              <div className="mt-4 flex grow items-center justify-between gap-2 border-t pt-4 text-sm font-bold group-hover:text-primary">
                 {name}
-                <span className="flex items-center gap-2 text-primary">
+                <span className="flex shrink-0 items-center gap-2 text-primary">
                   <span className="sr-only">{lang === "pl" ? "Pobierz logo" : "Download logo"}</span>
                   {logo.split(".").pop()?.toUpperCase()}
                   <Icon name="download" className="size-4" />
