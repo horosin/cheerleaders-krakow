@@ -6,6 +6,8 @@ import matter from "gray-matter"
 const config = readFileSync(new URL("../.pages.yml", import.meta.url), "utf8")
 const { data: cms } = matter(`---\n${config}\n---`)
 const locales = cms.i18n.locales.map(({ code }) => code)
+const entries = Object.fromEntries(cms.content.map(entry => [entry.name, entry]))
+const field = (parent, name) => parent.fields.find(item => item.name === name)
 
 function frontmatter(file) {
   return matter(readFileSync(new URL(`../content/${file}.md`, import.meta.url), "utf8")).data
@@ -14,14 +16,14 @@ function frontmatter(file) {
 test("Pages CMS keeps Polish publishing independent of the bilingual pages", () => {
   assert.equal(cms.i18n.default, "pl")
   assert.deepEqual(locales, ["pl", "en"])
-  const entries = Object.fromEntries(cms.content.map((entry) => [entry.name, entry]))
+  assert.equal(Object.keys(entries).length, cms.content.length, "CMS entry names must be unique")
   for (const name of ["site_settings", "home", "brand", "championship"]) {
     assert.equal(entries[name].i18n.scheme, "fields", name)
   }
   for (const name of ["news_posts", "association_pages", "other_pages"]) {
     assert.equal(entries[name].i18n, undefined, name)
   }
-  const details = entries.championship.fields.find(({ name }) => name === "details")
+  const details = field(entries.championship, "details")
   assert.equal(details.localized, true)
   assert.equal(details.required, true)
 })
@@ -56,23 +58,19 @@ for (const entry of cms.content.filter((entry) => entry.type === "file" && entry
 }
 
 test("Pages CMS shares the championship photo and localizes the invitation and media link", () => {
-  const { fields } = cms.content.find(({ name }) => name === "championship")
-  const photo = fields.find(({ name }) => name === "promoImage")
+  const photo = field(entries.championship, "promoImage")
   assert.equal(photo.type, "image")
   assert.ok(!photo.localized)
-  const details = fields.find(({ name }) => name === "details")
+  const details = field(entries.championship, "details")
   for (const key of ["promoText", "mediaUrl"]) {
-    assert.ok(details.fields.some(({ name }) => name === key), key)
+    assert.ok(field(details, key), key)
   }
-  const home = cms.content.find(({ name }) => name === "home")
-  const highlight = home.fields.find(({ name }) => name === "eventHighlight")
+  const highlight = field(entries.home, "eventHighlight")
   assert.equal(highlight.localized, true)
-  assert.ok(highlight.fields.some(({ name }) => name === "mediaLabel"))
+  assert.ok(field(highlight, "mediaLabel"))
 })
 
 test("Editors can update search descriptions and the bilingual training answers", () => {
-  const entries = Object.fromEntries(cms.content.map(entry => [entry.name, entry]))
-  const field = (parent, name) => parent.fields.find(item => item.name === name)
   const hero = field(entries.home, "hero")
   assert.ok(hero.localized && field(hero, "metaTitle") && field(hero, "metaDescription"))
   const signup = field(entries.home, "ctaBand")
@@ -88,9 +86,8 @@ test("Editors can update search descriptions and the bilingual training answers"
 })
 
 test("News covers have descriptions and the editor exposes both fields", () => {
-  const { fields } = cms.content.find(entry => entry.name === "news_posts")
-  assert.ok(fields.some(field => field.name === "heroImage" && field.type === "image"))
-  assert.ok(fields.some(field => field.name === "heroImageAlt" && field.type === "string"))
+  assert.equal(field(entries.news_posts, "heroImage")?.type, "image")
+  assert.equal(field(entries.news_posts, "heroImageAlt")?.type, "string")
   for (const file of readdirSync(new URL("../content/news/", import.meta.url))) {
     if (!file.endsWith(".md")) continue
     const news = frontmatter(`news/${file.slice(0, -3)}`)

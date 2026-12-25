@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n"
 import { VideoPoster } from "@/components/video-player"
 import { formatDateLong } from "@/lib/content/date"
 import { imageSrcSet } from "@/lib/static-images.mjs"
-import type { FundingGrant, NewsPost, Team } from "@/lib/content/types"
+import type { FundingGrant, NewsPost, Sponsor, Team } from "@/lib/content/types"
 import { cn } from "@/lib/utils"
 
 export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Locale }) {
@@ -35,17 +35,7 @@ export function TeamCard({ name, coach, logo, icon, lang }: Team & { lang: Local
   )
 }
 
-export function SponsorCard({
-  lang,
-  name,
-  logo,
-  href,
-}: {
-  lang: Locale
-  name: string
-  logo?: string
-  href?: string
-}) {
+export function SponsorCard({ lang, name, logo, href }: Sponsor & { lang: Locale }) {
   const content = (
     <div className="flex min-h-24 items-center justify-center px-2 lg:px-4">
       {logo ? (

@@ -7,7 +7,6 @@ import type {
   BrandFile,
   ChampionshipPage,
   ChampionshipSection,
-  FundingGrant,
   FundingIndex,
   HomeFile,
   NewsIndex,
@@ -18,7 +17,8 @@ import type {
 } from "@/lib/content/types"
 import { championshipPaths, locales, type Locale, type Localized } from "@/lib/i18n"
 import { markdownSummary } from "@/lib/markdown"
-import { formatDateLong, formatDateRange, formatDateShort } from "./date"
+
+export { formatDateLong, formatDateRange } from "./date"
 
 const contentRoot = path.join(process.cwd(), "content")
 
@@ -127,16 +127,12 @@ function normalizeChampionshipContent(data: ChampionshipRecord, lang: Locale) {
   const { details, dateStart, dateEnd, videoUrl } = data
   const { sections, ...page } = details[lang]
   const fixedOrder = ["description", "files", "venue"] as const
-  const normalizedSections = Array.isArray(sections)
-    ? (fixedOrder
-        .map((id) => sections.find((section) => section.id === id) ?? null)
-        .filter(Boolean) as ChampionshipSection[])
-    : (fixedOrder
-        .map((id) => {
-          const section = sections?.[id]
-          return section ? { id, ...section } : null
-        })
-        .filter(Boolean) as ChampionshipSection[])
+  const normalizedSections = fixedOrder.flatMap((id) => {
+    const section = Array.isArray(sections)
+      ? sections.find((item) => item.id === id)
+      : sections?.[id]
+    return section ? [{ id, ...section }] : []
+  })
 
   return {
     page: {
@@ -191,8 +187,6 @@ function getChampionshipEntries(): ChampionshipFileEntry[] {
       b.slug.localeCompare(a.slug)
     )
 }
-
-export { formatDateLong, formatDateRange, formatDateShort }
 
 function readSiteFile() {
   return readMarkdownFile<SiteFile>(path.join(contentRoot, "site.md")).data
@@ -399,11 +393,6 @@ export function getFundingIndex(): FundingIndex {
     description: data?.description ?? "",
     entries: data?.entries ?? [],
   }
-}
-
-export function getFunding(): FundingGrant[] {
-  const site = readSiteFile()
-  return site.fundingIndex?.entries ?? []
 }
 
 export function getBrandPage(lang: Locale) {

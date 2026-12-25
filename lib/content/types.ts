@@ -49,7 +49,8 @@ export type SiteConfig = {
 type ButtonLink = { label: string; href: string }
 type SharedLink = { label: Localized<string>; href: string }
 type Heading = { eyebrow: string; title: string }
-type Highlight = Heading & { description: string; ctaLabel: string; ctaHref: string }
+type SectionIntro = Heading & { description: string }
+type Highlight = SectionIntro & { ctaLabel: string; ctaHref: string }
 
 export type SiteFile = {
   title: string
@@ -128,11 +129,7 @@ export type Sponsor = {
   href?: string
 }
 
-export type NewsIndex = {
-  eyebrow: string
-  title: string
-  description: string
-}
+export type NewsIndex = SectionIntro
 
 export type NewsPost = {
   slug: string
@@ -191,12 +188,7 @@ type VideoEntry = {
   order: number
 }
 
-export type FundingIndex = {
-  eyebrow: string
-  title: string
-  description: string
-  entries: FundingGrant[]
-}
+export type FundingIndex = SectionIntro & { entries: FundingGrant[] }
 
 export type FundingGrant = {
   organization: string
