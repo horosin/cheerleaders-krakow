@@ -1,13 +1,39 @@
-import { mkdir, readdir } from "node:fs/promises"
+import { createHash } from "node:crypto"
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import matter from "gray-matter"
 import sharp from "sharp"
 import { imageVariants } from "../lib/static-images.mjs"
 
+// Keep one entry per output path. Hash the recipe, source and encoded bytes
+// together so edited uploads, encoder upgrades and partial writes all miss.
+const recipe = createHash("sha256")
+  .update(await readFile(new URL(import.meta.url)))
+  .update(JSON.stringify(sharp.versions))
+
+async function cachedVariant(file, input, encode) {
+  const cache = path.join(".next/cache/static-images", file)
+  const checksum = bytes => input.copy().update(bytes).digest("hex")
+  try {
+    const bytes = await readFile(cache)
+    if (checksum(bytes) === await readFile(cache + ".sha256", "utf8")) return bytes
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error
+  }
+
+  const bytes = await encode()
+  await mkdir(path.dirname(cache), { recursive: true })
+  await writeFile(cache, bytes)
+  await writeFile(cache + ".sha256", checksum(bytes))
+  return bytes
+}
+
 async function exportImages(src, kind) {
   const variants = imageVariants(src, kind)
   if (!variants.length) return
-  const image = sharp(path.join("public", decodeURIComponent(src))).autoOrient()
+  const source = await readFile(path.join("public", decodeURIComponent(src)))
+  const input = recipe.copy().update(source)
+  const image = sharp(source).autoOrient()
 
   if (kind !== "sponsor") {
     // Match object-cover and the 39% vertical focal point in the page layout.
@@ -29,7 +55,9 @@ async function exportImages(src, kind) {
     const variant = width
       ? image.clone().resize({ width }).webp({ quality: 82 })
       : image.clone().resize({ height: 240, withoutEnlargement: true }).webp({ nearLossless: true, quality: 90 })
-    await variant.toFile(destination)
+    const key = input.copy().update(JSON.stringify([kind, width]))
+    const bytes = await cachedVariant(file, key, () => variant.toBuffer())
+    await writeFile(destination, bytes)
   }
 }
 
