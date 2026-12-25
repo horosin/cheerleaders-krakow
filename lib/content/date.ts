@@ -1,12 +1,19 @@
-export function getPolishDateParts(dateString: string, month: "short" | "long" = "long") {
+function dateFormatter(locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
+export function getPolishDateParts(dateString: string) {
   const date = new Date(dateString)
   if (Number.isNaN(date.getTime())) {
     return null
   }
   // Include the day so that Polish month names are inflected correctly.
-  const parts = new Intl.DateTimeFormat("pl-PL", {
-    day: "numeric", month, year: "numeric", timeZone: "UTC",
-  }).formatToParts(date)
+  const parts = dateFormatter("pl-PL").formatToParts(date)
   return {
     day: date.getUTCDate(),
     month: parts.find(part => part.type === "month")?.value,
@@ -14,25 +21,12 @@ export function getPolishDateParts(dateString: string, month: "short" | "long" =
   }
 }
 
-export function formatDateShort(dateString: string) {
-  const parts = getPolishDateParts(dateString, "short")
-  if (!parts) {
-    return dateString
-  }
-  return `${parts.day} ${parts.month} ${parts.year}`
-}
-
 export function formatDateLong(dateString: string, locale: string) {
   const date = new Date(dateString)
   if (Number.isNaN(date.getTime())) {
     return dateString
   }
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date)
+  return dateFormatter(locale).format(date)
 }
 
 export function formatDateRange(
@@ -46,10 +40,5 @@ export function formatDateRange(
     return `${start} - ${end}`
   }
 
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).formatRange(startDate, endDate)
+  return dateFormatter(locale).formatRange(startDate, endDate)
 }

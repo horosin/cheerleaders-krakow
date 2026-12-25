@@ -23,13 +23,9 @@ export function VideosPage({ lang }: { lang: Locale }) {
         <section className="site-wrap section-pad grid gap-x-10 gap-y-12 md:grid-cols-2">
           {videos.map((video) => (
             <VideoCard
+              {...video}
               key={video.youtubeId}
-              title={video.title}
-              date={video.date}
               dateLabel={formatDateLong(video.date, dateLocales[lang])}
-              category={video.category}
-              thumbnail={video.thumbnail}
-              youtubeId={video.youtubeId}
             />
           ))}
         </section>

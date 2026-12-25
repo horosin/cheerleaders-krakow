@@ -17,7 +17,7 @@ import { LogoCarousel } from "@/components/home/LogoCarousel"
 import {
   getAllNewsPosts,
   getChampionshipOverview,
-  getFunding,
+  getFundingIndex,
   getHomePage,
   getSiteConfig,
   getVideosIndex,
@@ -38,7 +38,7 @@ export function HomePage({ lang }: { lang: Locale }) {
   const site = getSiteConfig(lang)
   const event = getChampionshipOverview(lang)
   const newsPosts = lang === "pl" ? getAllNewsPosts().slice(0, 3) : []
-  const funding = lang === "pl" ? getFunding().slice(0, 3) : []
+  const funding = lang === "pl" ? getFundingIndex().entries.slice(0, 3) : []
   const film = getVideosIndex(lang).videos.find(video => video.youtubeId === home.youtubeId)
 
   const titleParts = home.hero.title.split(" ")

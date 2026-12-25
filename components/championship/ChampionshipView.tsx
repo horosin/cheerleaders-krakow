@@ -29,27 +29,17 @@ type ChampionshipViewProps = {
 }
 
 function getYouTubeId(videoUrl?: string) {
-  if (!videoUrl?.trim()) return null
+  if (!videoUrl) return null
 
   try {
-    const parsed = new URL(videoUrl.trim())
-    const hostname = parsed.hostname.replace(/^www\./, "")
-    let videoId = ""
+    const { hostname, pathname, searchParams } = new URL(videoUrl.trim())
+    const host = hostname.replace(/^www\./, "")
+    if (host === "youtu.be") return pathname.split("/").find(Boolean) ?? null
+    if (host !== "youtube.com" && host !== "m.youtube.com") return null
+    if (pathname === "/watch") return searchParams.get("v") || null
 
-    if (hostname === "youtu.be") {
-      videoId = parsed.pathname.split("/").filter(Boolean)[0] ?? ""
-    } else if (hostname === "youtube.com" || hostname === "m.youtube.com") {
-      if (parsed.pathname === "/watch") {
-        videoId = parsed.searchParams.get("v") ?? ""
-      } else if (
-        parsed.pathname.startsWith("/embed/") ||
-        parsed.pathname.startsWith("/shorts/")
-      ) {
-        videoId = parsed.pathname.split("/")[2] ?? ""
-      }
-    }
-
-    return videoId || null
+    const [, kind, id] = pathname.split("/")
+    return (kind === "embed" || kind === "shorts") && id ? id : null
   } catch {
     return null
   }
@@ -66,7 +56,6 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
   const videoUnavailableLabel = currentEdition
     ? (lang === "pl" ? "W archiwum tej edycji nie ma nagrania." : "No video is available in this edition’s archive.")
     : (lang === "pl" ? "Wideorelacja będzie dostępna wkrótce." : "Video coverage will be available soon.")
-  const currentHref = currentEdition?.href
   const openOnYoutubeLabel =
     lang === "pl" ? "Otwórz na YouTube" : "Open on YouTube"
   const videoSectionId = "video-report"
@@ -74,18 +63,10 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
   const youtubeId = getYouTubeId(configuredVideoUrl)
   const showVideo = !!youtubeId || !currentEdition
 
-  const navigationSections = [
-    ...sections.map((section) => ({
-      id: section.id,
-      navLabel: section.navLabel ?? section.title,
-      icon: section.icon,
-    })),
-    ...(showVideo ? [{ id: videoSectionId, navLabel: videoLabel, icon: "play_circle" }] : []),
-    ...(page.richTextHtml
-      ? [{ id: "more", navLabel: moreLabel, icon: "notes" }]
-      : []),
-    ...(archive.length ? [{ id: "archiwum-zawodow", navLabel: archiveLabel, icon: "folder_zip" }] : []),
-  ]
+  const navigationSections: ChampionshipSection[] = [...sections]
+  if (showVideo) navigationSections.push({ id: videoSectionId, title: videoLabel, icon: "play_circle" })
+  if (page.richTextHtml) navigationSections.push({ id: "more", title: moreLabel, icon: "notes" })
+  if (archive.length) navigationSections.push({ id: "archiwum-zawodow", title: archiveLabel, icon: "folder_zip" })
 
   const contents = (
     <nav className="flex flex-col gap-1" aria-label={contentsLabel}>
@@ -100,7 +81,7 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
           }}
         >
           <Icon name={section.icon ?? "arrow_forward"} className="size-5 shrink-0 text-primary" />
-          {section.navLabel}
+          {section.navLabel ?? section.title}
         </a>
       ))}
     </nav>
@@ -138,11 +119,11 @@ export function ChampionshipView({ lang, page, sections, currentEdition, archive
           )}
           {(currentEdition || ctas.length > 0) && (
             <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              {currentEdition && currentHref && (
+              {currentEdition && (
                 <Button asChild size="lg">
-                  <a href={currentHref}>
+                  <a href={currentEdition.href}>
                     {lang === "pl" ? `Zawody ${currentEdition.label}` : `${currentEdition.label} event details`}
-                    <Icon name={currentHref.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-5" />
+                    <Icon name={currentEdition.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-5" />
                   </a>
                 </Button>
               )}

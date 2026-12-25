@@ -25,8 +25,6 @@ function ArchiveLink({ menu, ...props }: Pick<Props, "menu"> & React.ComponentPr
 }
 
 export function ChampionshipArchive({ editions, menu, pathname, language, onNavigate }: Props) {
-  if (!editions.length) return null
-
   const years = menu ? editions.slice(0, recentYears) : editions
   const onArchivePage = editions.some(({ href }) => href === pathname)
 
