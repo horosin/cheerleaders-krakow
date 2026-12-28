@@ -1,10 +1,41 @@
 ---
 title: Walne zgromadzenie
-description: Terminy i miejsce walnych zebrań członków Stowarzyszenia Cheerleaders Kraków, ogłoszenia zarządu i archiwalne porządki obrad.
+description: Protokoły, terminy i miejsce walnych zebrań członków Stowarzyszenia Cheerleaders Kraków, ogłoszenia zarządu i archiwalne porządki obrad.
 navLabel: Walne zgromadzenie
 order: 4
 ---
-### Nadzwyczajne Walne Zebranie Członków Stowarzyszenia (28.12.2026 r.)
+### Protokół z Nadzwyczajnego Walnego Zebrania Członków (28.12.2026 r.)
+
+[Pobierz protokół (PDF, 3 strony)](/uploads/stowarzyszenie/protokol-nwzc-2026-12-28.pdf)
+
+Zebranie odbyło się 28 grudnia 2026 r. w drugim terminie w MDK im. Janusza Korczaka, os. Kalinowe 18. Wzięły w nim udział 24 osoby uprawnione do głosowania.
+
+Zebranie podjęło uchwały:
+
+- nr 1/2026 i 2/2026 w sprawie absolutorium dla Zarządu za 2025 r. i 2026 r.,
+- nr 3/2026 i 4/2026 w sprawie absolutorium dla Komisji Rewizyjnej za 2025 r. i 2026 r.,
+- nr 5/2026 i 6/2026 w sprawie wygaśnięcia mandatów dotychczasowych członków Zarządu i Komisji Rewizyjnej,
+- nr 7/2026 o powołaniu nowego Zarządu,
+- nr 8/2026 o powołaniu nowej Komisji Rewizyjnej.
+
+#### Zarząd
+
+- Prezes Agnieszka Tarkowska
+- Wiceprezes Magdalena Piziorska
+- Sekretarz Marta Świerk
+- Skarbnik Elżbieta Styczeń
+
+#### Komisja Rewizyjna
+
+- Przewodnicząca Katarzyna Żaba
+- Członkini Marika Jasińska-Karawaj
+- Członkini Olga Kwiatkowska
+
+---
+
+### Archiwum
+
+#### Zwołanie Nadzwyczajnego Walnego Zebrania Członków (28.12.2026 r.)
 
 Na wniosek Zarządu Stowarzyszenia Cheerleaders Kraków (Uchwała Zarządu nr 4/12/2026 z dnia 16.12.2026) zwołuję w dniu **28.12.2026 r. o godzinie 17:30** Nadzwyczajne Walne Zebranie Członków Stowarzyszenia.
 
@@ -16,9 +47,7 @@ Serdecznie zapraszamy wszystkich członków.
 
 ---
 
-### Archiwum
-
-Sprawozdawczo-Wyborcze Walne Zgromadzenie Członków Stowarzyszenia Cheerleaders Kraków
+#### Sprawozdawczo-Wyborcze Walne Zgromadzenie Członków Stowarzyszenia Cheerleaders Kraków (11.03.2022 r.)
 
 Kraków 11.03.2022r. godzina 19:00 Sala Widowiskowa MDK Korczak os. Kalinowe 18
 
