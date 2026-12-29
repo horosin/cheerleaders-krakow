@@ -149,6 +149,20 @@ test("Both headers keep news accessible and leave association pages to the foote
   }
 })
 
+test("Editors can group footer links independently in each language", () => {
+  const columns = field(entries.site_settings, "footerColumns")
+  assert.ok(columns.localized && columns.list)
+  assert.ok(field(columns, "title").required)
+  assert.equal(field(columns, "collapsible").type, "boolean")
+  assert.ok(!field(columns, "collapsible").required)
+  for (const sections of Object.values(frontmatter("site").footerColumns)) {
+    for (const section of sections) {
+      if (section.collapsible != null) assert.equal(typeof section.collapsible, "boolean")
+      if (section.collapsible) assert.ok(section.title.trim())
+    }
+  }
+})
+
 test("Home page lists are shared and section links stay in the current language", () => {
   const home = frontmatter("home")
   const site = frontmatter("site")

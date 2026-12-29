@@ -122,6 +122,11 @@ content:
           - name: title
             label: Tytuł
             type: string
+            required: true
+          - name: collapsible
+            label: Rozwijana lista pod kolumnami
+            description: Pokaż linki pod kolumnami stopki po kliknięciu tytułu.
+            type: boolean
           - name: links
             label: Linki
             description: "Lista linków widocznych w danej kolumnie stopki."

@@ -31,6 +31,7 @@ export type SiteConfig = {
   cta?: ButtonLink
   footerColumns: Array<{
     title: string
+    collapsible?: boolean
     links?: NavItemChild[]
   }>
   contact: {
