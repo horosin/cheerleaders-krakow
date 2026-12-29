@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { toAbsoluteUrl } from "@/lib/site-url"
-import { locales, routes } from "@/lib/i18n"
+import { clubPages, locales, routes } from "@/lib/i18n"
 import {
   getAllNewsPosts,
   getLocalChampionshipPaths,
@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...translated,
+    ...clubPages.map(slug => `/${slug}/`),
     ...getLocalChampionshipPaths(),
     "/news/",
     "/finansowanie/",

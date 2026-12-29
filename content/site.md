@@ -78,6 +78,23 @@ footerColumns:
           href: /pozostale/1-5-podatku/
         - label: Finansowanie
           href: /finansowanie/
+    - title: Treningi i klub
+      collapsible: true
+      links:
+        - label: Zapisy na trening
+          href: /zapisy/
+        - label: Pierwszy trening
+          href: /pierwszy-trening/
+        - label: Zespoły i trenerki
+          href: /zespoly/
+        - label: Co ćwiczymy?
+          href: /cheerleading/
+        - label: Dla rodziców
+          href: /dla-rodzicow/
+        - label: Zawody i pokazy
+          href: /zawody-i-pokazy/
+        - label: Kontakt i dojazd
+          href: /kontakt/
   en:
     - title: Explore
       links:
@@ -87,6 +104,8 @@ footerColumns:
           href: /championship/en/
         - label: Past editions
           href: /en/#archiwum-zawodow
+        - label: Training sign-up (in Polish)
+          href: /zapisy/
         - label: Club news (in Polish)
           href: /news/
         - label: Videos
