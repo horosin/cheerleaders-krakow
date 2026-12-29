@@ -21,6 +21,20 @@ i18n:
     - code: en
       label: English
 
+components:
+  club_title:
+    label: Tytuł strony
+    type: string
+    required: true
+  club_description:
+    label: Wprowadzenie i opis w wyszukiwarkach
+    type: text
+    required: true
+  club_body:
+    label: Treść strony
+    type: rich-text
+    required: true
+
 content:
   - name: site_settings
     label: Ogólne
@@ -141,7 +155,7 @@ content:
             type: string
           - name: trainingVenue
             label: Miejsce treningów
-            description: "Ten adres pojawia się przy zapisach i w stopce. Adres zawodów podaj osobno w sekcji Mistrzostwa."
+            description: "Ten adres pojawia się przy zapisach, w stopce, na stronie kontaktu i przy pierwszym treningu. Adres zawodów podaj osobno w sekcji Mistrzostwa."
             type: object
             fields:
               - name: name
@@ -827,6 +841,102 @@ content:
           - name: richText
             label: Dodatkowa treść
             type: rich-text
+
+  - name: club_guides
+    label: Treningi i klub (tylko PL)
+    type: group
+    items:
+      - name: club_zapisy
+        label: Zapisy na trening
+        type: file
+        path: content/klub/zapisy.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
+      - name: club_pierwszy_trening
+        label: Pierwszy trening
+        type: file
+        path: content/klub/pierwszy-trening.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
+      - name: club_zespoly
+        label: Zespoły i trenerki
+        type: file
+        path: content/klub/zespoly.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
+      - name: club_cheerleading
+        label: Co ćwiczymy?
+        type: file
+        path: content/klub/cheerleading.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
+      - name: club_dla_rodzicow
+        label: Dla rodziców
+        type: file
+        path: content/klub/dla-rodzicow.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
+      - name: club_kontakt
+        label: Kontakt i dojazd
+        type: file
+        path: content/klub/kontakt.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: questions
+            label: Pytania do klubu
+            description: Gotowe pytania do wyboru w formularzu. Gdy lista jest pusta, formularz znika.
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Temat
+                type: string
+                required: true
+              - name: text
+                label: Pytanie do wiadomości
+                type: text
+                required: true
+          - name: body
+            component: club_body
+      - name: club_zawody_i_pokazy
+        label: Zawody i pokazy
+        type: file
+        path: content/klub/zawody-i-pokazy.md
+        fields:
+          - name: title
+            component: club_title
+          - name: description
+            component: club_description
+          - name: body
+            component: club_body
 
   - name: association_pages
     label: Strony stowarzyszenia (tylko PL)

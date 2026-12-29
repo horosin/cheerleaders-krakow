@@ -22,6 +22,24 @@ const titles = new Set()
 const descriptions = new Set()
 let articles = 0
 
+const home = parse(read("index.html"))
+const navigation = new Set(home.querySelectorAll("header a, footer a").map(link => link.getAttribute("href")))
+for (const file of readdirSync("content/klub").filter(file => file.endsWith(".md"))) {
+  const guide = file.slice(0, -3) + "/"
+  assert.ok(pages.has(root + guide), `Missing club guide in sitemap: ${guide}`)
+  assert.ok(navigation.has("/" + guide), `Missing club guide in navigation: ${guide}`)
+  const main = parse(read(guide + "index.html")).querySelector("main")
+  assert.ok(main?.querySelector(".prose")?.text.trim(), `Empty guide: ${guide}`)
+  for (const link of main.querySelectorAll("a[href]")) {
+    const href = link.getAttribute("href")
+    if (!href.startsWith("/")) continue
+    const target = new URL(href, root)
+    const filePath = decodeURIComponent(target.pathname) + (target.pathname.endsWith("/") ? "index.html" : "")
+    assert.ok(existsSync(join("out", filePath)), `Broken link from ${guide} to ${href}`)
+    if (target.hash) assert.ok(parse(read(filePath)).getElementById(target.hash.slice(1)), href)
+  }
+}
+
 for (const url of urls) {
   assert.ok(url.startsWith(root) && url.endsWith("/"), url)
   const path = decodeURIComponent(url.slice(root.length))

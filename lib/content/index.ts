@@ -15,7 +15,7 @@ import type {
   SiteConfig,
   SiteFile,
 } from "@/lib/content/types"
-import { championshipPaths, locales, type Locale, type Localized } from "@/lib/i18n"
+import { championshipPaths, locales, type clubPages, type Locale, type Localized } from "@/lib/i18n"
 import { markdownSummary } from "@/lib/markdown"
 
 export { formatDateLong, formatDateRange } from "./date"
@@ -410,6 +410,15 @@ export function getBrandPage(lang: Locale) {
     },
     guidelines: data.guidelines[lang],
   }
+}
+
+export function getClubPage(slug: typeof clubPages[number]) {
+  const { data, content } = readMarkdownFile<{
+    title: string
+    description: string
+    questions?: { label: string; text: string }[]
+  }>(path.join(contentRoot, "klub", `${slug}.md`))
+  return { ...data, body: content, path: `/${slug}/` }
 }
 
 export function getStowarzyszeniePages(): SimplePage[] {

@@ -10,6 +10,8 @@ Polska strona działa pod `/`, a angielska pod `/en/`. W [Pages CMS](https://pag
 
 - **Strona główna** i **Ogólne** mają osobne teksty, menu i stopki. W sekcji „Z życia klubu” na polskiej stronie pojawiają się najnowsze wpisy, a na angielskiej opis i zdjęcie klubu.
 - **Aktualności**, **strony stowarzyszenia**, **pozostałe strony** i **finansowanie** publikuj tylko po polsku. Link do ważnej nowej podstrony możesz dodać w angielskim menu „In Polish”. Na stronach bez tłumaczenia przycisk EN prowadzi do angielskiej strony głównej.
+- **Treningi i klub (tylko PL)** zawiera siedem niezależnych stron. Każda ma stały adres, tytuł, wprowadzenie i własną treść. W sekcji **Ogólne** możesz zmieniać etykiety, linki i kolejność w menu. Adres sali i kontakt pochodzą z sekcji **Ogólne**, a zespoły i odnośnik do zapisów ze **Strony głównej**.
+- Na stronie **Kontakt i dojazd** możesz zmienić listę pytań. Formularz przygotowuje tekst w przeglądarce. Wiadomość użytkownik wysyła sam w swojej poczcie. Aby ukryć formularz, usuń wszystkie pytania.
 - **Filmy** dodawaj raz w sekcji „Ogólne”. Film pojawi się w każdym języku, w którym wpiszesz tytuł.
 - **Mistrzostwa** dodawaj jako jeden wpis z tytułem w obu językach. Nazwa pliku, daty, zdjęcie i film są wspólne. W najnowszej edycji uzupełnij zaproszenie na stronę główną oraz linki do strony zawodów, zgłoszeń drużyn i materiałów dla mediów osobno dla każdego języka. Zachowaj adresy w formacie `/championship-2026/` i `/championship-2026/en/`.
 
