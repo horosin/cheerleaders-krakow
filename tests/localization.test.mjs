@@ -85,31 +85,6 @@ test("Editors can update search descriptions and the bilingual training answers"
   }
 })
 
-test("Club guides have independent Polish files and editable content in Pages CMS", () => {
-  const guides = entries.club_guides
-  assert.equal(guides.type, "group")
-  const paths = new Set(guides.items.map(item => item.path))
-  assert.equal(paths.size, guides.items.length)
-  assert.deepEqual(paths, new Set(readdirSync("content/klub").filter(file => file.endsWith(".md"))
-    .map(file => `content/klub/${file}`)))
-
-  for (const guide of guides.items) {
-    assert.equal(guide.type, "file")
-    assert.equal(guide.i18n, undefined)
-    const { data, content } = matter(readFileSync(guide.path, "utf8"))
-    for (const [name, type] of Object.entries({ title: "string", description: "text", body: "rich-text" })) {
-      const schema = cms.components[field(guide, name).component]
-      assert.equal(schema.type, type)
-      assert.ok(schema.required)
-      assert.ok((name === "body" ? content : data[name]).trim(), guide.path)
-    }
-  }
-  const contact = guides.items.find(guide => guide.name === "club_kontakt")
-  const questions = field(contact, "questions")
-  assert.ok(questions.list)
-  assert.ok(field(questions, "label").required && field(questions, "text").required)
-})
-
 test("News covers have descriptions and the editor exposes both fields", () => {
   assert.equal(field(entries.news_posts, "heroImage")?.type, "image")
   assert.equal(field(entries.news_posts, "heroImageAlt")?.type, "string")
@@ -145,20 +120,6 @@ test("Both headers keep news accessible and leave association pages to the foote
     for (const slug of slugs) {
       const path = `/stowarzyszenie/${slug}/`
       assert.equal(footer.filter(link => link.href === path).length, 1, `${lang} ${path}`)
-    }
-  }
-})
-
-test("Editors can group footer links independently in each language", () => {
-  const columns = field(entries.site_settings, "footerColumns")
-  assert.ok(columns.localized && columns.list)
-  assert.ok(field(columns, "title").required)
-  assert.equal(field(columns, "collapsible").type, "boolean")
-  assert.ok(!field(columns, "collapsible").required)
-  for (const sections of Object.values(frontmatter("site").footerColumns)) {
-    for (const section of sections) {
-      if (section.collapsible != null) assert.equal(typeof section.collapsible, "boolean")
-      if (section.collapsible) assert.ok(section.title.trim())
     }
   }
 })

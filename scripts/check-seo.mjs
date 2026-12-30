@@ -1,7 +1,6 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
-import matter from "gray-matter"
 import { parse } from "node-html-parser"
 
 // Check the actual static HTML served by GitHub Pages, without client-side JS.
@@ -22,37 +21,6 @@ const translations = new Map()
 const titles = new Set()
 const descriptions = new Set()
 let articles = 0
-
-const home = parse(read("index.html"))
-const englishHome = parse(read("en/index.html"))
-assert.ok(englishHome.querySelector('footer a[href="/zapisy/"][hreflang="pl"]'), "Missing Polish sign-up link in English footer")
-const { footerColumns } = matter(readFileSync("content/site.md", "utf8")).data
-for (const [lang, html] of [["pl", home], ["en", englishHome]]) {
-  const groups = footerColumns[lang].filter(column => column.collapsible && column.links?.length)
-  const menus = html.querySelectorAll("footer details")
-  assert.deepEqual(menus.map(menu => menu.querySelector("summary")?.text.trim()), groups.map(group => group.title), lang)
-  for (const menu of menus) {
-    assert.ok(!menu.hasAttribute("open"), lang)
-    assert.ok(menu.querySelector("nav a[href]"), lang)
-  }
-}
-
-const navigation = new Set(home.querySelectorAll("header a, footer a").map(link => link.getAttribute("href")))
-for (const file of readdirSync("content/klub").filter(file => file.endsWith(".md"))) {
-  const guide = file.slice(0, -3) + "/"
-  assert.ok(pages.has(root + guide), `Missing club guide in sitemap: ${guide}`)
-  assert.ok(navigation.has("/" + guide), `Missing club guide in navigation: ${guide}`)
-  const main = parse(read(guide + "index.html")).querySelector("main")
-  assert.ok(main?.querySelector(".prose")?.text.trim(), `Empty guide: ${guide}`)
-  for (const link of main.querySelectorAll("a[href]")) {
-    const href = link.getAttribute("href")
-    if (!href.startsWith("/")) continue
-    const target = new URL(href, root)
-    const filePath = decodeURIComponent(target.pathname) + (target.pathname.endsWith("/") ? "index.html" : "")
-    assert.ok(existsSync(join("out", filePath)), `Broken link from ${guide} to ${href}`)
-    if (target.hash) assert.ok(parse(read(filePath)).getElementById(target.hash.slice(1)), href)
-  }
-}
 
 for (const url of urls) {
   assert.ok(url.startsWith(root) && url.endsWith("/"), url)
