@@ -4,10 +4,6 @@ description: Protokoły, terminy i miejsce walnych zebrań członków Stowarzysz
 navLabel: Walne zgromadzenie
 order: 4
 ---
-Znajdziesz tu terminy spotkań, porządki obrad i protokoły z walnych zebrań członków. Najnowsze materiały są na początku strony. Jeśli szukasz konkretnej uchwały, sprawdź datę spotkania i numer uchwały w protokole.
-
-Zasady zwoływania zebrania i zakres jego decyzji opisuje [§ 20 statutu stowarzyszenia](/stowarzyszenie/statut/). [Skład zarządu i komisji rewizyjnej](/stowarzyszenie/o-nas/) znajdziesz w zakładce „O nas”.
-
 ### Protokół z Nadzwyczajnego Walnego Zebrania Członków (28.12.2026 r.)
 
 [Pobierz protokół (PDF, 3 strony)](/uploads/stowarzyszenie/protokol-nwzc-2026-12-28.pdf)

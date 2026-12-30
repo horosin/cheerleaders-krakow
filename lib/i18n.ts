@@ -23,18 +23,6 @@ export function translatedPaths(pathname: string, lang: Locale, slug?: string) {
   return pages.find((page) => page[lang] === path)
 }
 
-export const clubPages = [
-  "zapisy",
-  "pierwszy-trening",
-  "zespoly",
-  "cheerleading",
-  "dla-rodzicow",
-  "kontakt",
-  "zawody-i-pokazy",
-] as const
-
 export function polishOnly(href: string) {
-  const path = href.split(/[?#]/, 1)[0].replace(/\/$/, "")
-  return /^\/(news|stowarzyszenie|pozostale|finansowanie)(\/|$)/.test(path)
-    || clubPages.some(slug => path === `/${slug}`)
+  return /^\/(news|stowarzyszenie|pozostale|finansowanie)(\/|$)/.test(href)
 }
