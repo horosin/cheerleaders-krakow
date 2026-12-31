@@ -13,6 +13,7 @@ export const routes = {
   home: { pl: "/", en: "/en/" },
   videos: { pl: "/filmy/", en: "/en/videos/" },
   brand: { pl: "/marka/", en: "/en/brand/" },
+  shirts: { pl: "/championship/koszulki/", en: "/championship/en/t-shirts/" },
   championship: championshipPaths("championship"),
 }
 

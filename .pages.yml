@@ -22,6 +22,24 @@ i18n:
       label: English
 
 content:
+  - name: shirts
+    label: Koszulki ICCK 2027
+    type: file
+    path: content/shirts.md
+    i18n:
+      scheme: fields
+    fields:
+      - {name: title, label: Tytuł, type: string, localized: true, required: true}
+      - {name: description, label: Opis i odbiór, type: text, localized: true, required: true}
+      - {name: payment, label: Płatność, type: text, localized: true, required: true}
+      - name: pricePLN
+        label: Cena brutto w złotych za sztukę
+        type: number
+        required: true
+        options:
+          min: 1
+      - {name: black, label: Czarna koszulka, type: image, required: true}
+      - {name: white, label: Biała koszulka, type: image, required: true}
   - name: site_settings
     label: Ogólne
     type: file

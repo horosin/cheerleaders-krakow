@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.home[lang],
     routes.videos[lang],
     routes.brand[lang],
+    routes.shirts[lang],
   ])
 
   return [

@@ -89,10 +89,10 @@ export function ChampionshipPromo({ event, lang }: Props) {
                 <Icon name={event.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} />
               </Link>
             </Button>
-            {[event.registration, event.media].map((link) => link && (
+            {[event.registration, event.shirts, event.media].map((link) => link && (
               <a key={link.href} className="text-link text-[15px]" href={link.href}>
                 {link.label}
-                <Icon name="arrow_outward" className="size-4" />
+                <Icon name={link.href.startsWith("/") ? "arrow_forward" : "arrow_outward"} className="size-4" />
               </a>
             ))}
           </div>

@@ -15,7 +15,7 @@ import type {
   SiteConfig,
   SiteFile,
 } from "@/lib/content/types"
-import { championshipPaths, locales, type Locale, type Localized } from "@/lib/i18n"
+import { championshipPaths, locales, routes, type Locale, type Localized } from "@/lib/i18n"
 import { markdownSummary } from "@/lib/markdown"
 
 export { formatDateLong, formatDateRange } from "./date"
@@ -329,6 +329,9 @@ export function getChampionshipOverview(lang: Locale) {
   return {
     ...latest,
     year: current.year,
+    shirts: current.year === 2027
+      ? { label: lang === "pl" ? "Koszulki ICCK" : "ICCK T-shirts", href: routes.shirts[lang] }
+      : null,
     title: page.title,
     promoImage: current.data.promoImage,
     promoText: page.promoText,
@@ -428,4 +431,24 @@ export function getPozostalePages(): SimplePage[] {
 
 export function getPozostalePageBySlug(slug: string): SimplePage | null {
   return getSimplePageBySlug("pozostale", slug)
+}
+
+export function getShirts(lang: Locale) {
+  const { data } = readMarkdownFile<{
+    title: Localized<string>
+    description: Localized<string>
+    payment: Localized<string>
+    pricePLN: number
+    black: string
+    white: string
+  }>(path.join(contentRoot, "shirts.md"))
+  if (!Number.isSafeInteger(data.pricePLN) || data.pricePLN <= 0) {
+    throw new Error("Shirt price must be a positive whole number in PLN")
+  }
+  return {
+    ...data,
+    title: data.title[lang],
+    description: data.description[lang],
+    payment: data.payment[lang],
+  }
 }

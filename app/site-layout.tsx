@@ -33,6 +33,7 @@ export function SiteLayout({ children, lang }: { children: React.ReactNode; lang
         href,
         children: [
           ...(registration ? [registration] : []),
+          ...(championship.shirts ? [championship.shirts] : []),
           ...(english ? [english] : []),
           ...(englishRegistration ? [englishRegistration] : []),
           ...(item.children ?? []),
